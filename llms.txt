@@ -1,0 +1,15 @@
+# C3 Anchor — public knowledge reference v0.1 R3
+
+> Dated editorial reference, Japanese canonical authority unchanged. No discovery guarantee, new license or execution permission. Website bodies and evidence originals are reference-only.
+
+- [English overview](README.md)
+- [日本語](README_JA.md)
+- [Compact reference](llms-core.txt)
+- [Consolidated editorial summaries and source references](llms-full.txt)
+- [Japanese corpus](llms-full-ja.txt)
+- [English corpus](llms-full-en.txt)
+- [Source catalogue](registry/source-index.md)
+- [Evidence references](evidence/README.md)
+- [Verification](verification/README.md)
+- [Rights](RIGHTS.md)
+- [Canonical site](https://www.c3-anchor.jp/)

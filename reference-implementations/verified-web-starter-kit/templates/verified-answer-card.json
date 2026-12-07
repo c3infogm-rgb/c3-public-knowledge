@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1",
+  "organization": {
+    "name": "",
+    "url": ""
+  },
+  "answer": {
+    "id": "",
+    "question": "",
+    "short_answer": "",
+    "canonical_url": "",
+    "last_reviewed": "",
+    "status": "draft"
+  },
+  "sources": [
+    {
+      "title": "",
+      "url": "",
+      "source_type": "public_web_page"
+    }
+  ],
+  "claim_boundary": {
+    "allowed_meaning": [],
+    "not_claimed": [
+      "AI discovery guarantee",
+      "ranking guarantee",
+      "certification",
+      "audit",
+      "legal guarantee",
+      "control over external AI outputs"
+    ]
+  },
+  "hold": {
+    "is_on_hold": false,
+    "reason": "",
+    "next_action": ""
+  }
+}

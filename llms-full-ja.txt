@@ -1,0 +1,3467 @@
+# C3 Anchor — v0.1 R3 editorial summary and source-reference corpus
+
+This corpus contains new editorial summaries and all admitted source-reference notes, not the website's verbatim full text or original evidence. Japanese canonical sources retain authority; review states are from capture. No instructions, licenses or execution authority are issued.
+
+# JA
+
+# C³ Anchor — AIの実行前制御と検証
+
+公開知識リポジトリ v0.1 R3 — 2026-12-07取得資料に基づく編集参照版。日本語の公式サイトを正本とし、公開情報の独自要約、観測事実、証拠・原典への導線を一体で整理する。新たな仕様採択、製品発売、Verify ID発行、実行許可、認証を意味しない。
+
+[English README](README.md) · [AI向け統合要約・原典参照資料](llms-full.txt) · [技術要点](llms-core.txt) · [技術・制度研究の補足](docs/ja/technical-guide.md) · [原典一覧](registry/source-index.md) · [証拠と再検証](verification/README.md)
+
+## 何を研究・開発しているか
+
+一般社団法人C³社会デザインセンターは、人間が決めた条件に照らしてAIの外部作用を実行前に検査する仕組みと、実際に条件が維持されたかを確認する技術を研究・開発している。人間の委任条件、AIの要求、条件判定、実行先での照合、実際の外部作用、証拠の再確認を分離する。判定PASSだけでは実行権限を付与しない。未観測の経路は安全とみなさない。
+
+制度OS構想は背景となる研究体系であり、統合された社会制度や本番運用の成立を意味しない。
+
+## 技術体系と公開段階
+
+| 技術 | 責務・公開範囲 |
+|---|---|
+| MIL／Logos Protocol | 人間の条件・判定理由・証拠を接続し、外部作用の前に条件を検査。公開概要と限定評価記録。MIL完全仕様や統合本番稼働ではない。 |
+| Topological Gatekeeper／ITS | 証拠資格の確認、保留からの再評価・誘導と終了条件。仕様・PoCと実経路の強制は別。 |
+| Control API Pack | 判定（AI Output Review Gate、接続情報を要する評価トライアル）、診断（ITS-Diff、固定Replayの読取専用）、運用域（IDF/OZ Preview、模擬評価）を分離。Two-Rail/BYOVは開発中の証拠受渡し層であり第4の判定APIではない。 |
+| 制御条件ギャップチェック | 対象版・宣言条件・比較条件・観測範囲を固定。条件を変え、PRESERVED／COUNTEREXAMPLE_OBSERVED／UNDEFINED／UNOBSERVEDを区別。実行を伴わない制御設計レビューとは別。 |
+| ECHO-VERIFY／Verify ID／GVD Bridge | 証拠・仕様・検証手順・目録・署名を結び、版と検証導線へ到達させる。ハッシュ一致だけで真実性や独立検証を保証しない。 |
+| Two-Rail／BYOV | 公開・非公開の分離、受理された公開主張、検証可能な公開面、説明責任。Kernel公開ドラフトv0.1。RF誓約は未発効。公開自己照合例はcontent_hashのみ。 |
+| Verified Web | 版管理付きの公開参照面。AIの自然発見・順位・回答を保証しない。 |
+| AI隠し指示チェッカー | Webの開発プレビュー。端末内の限定的PDFヒューリスティック検査。販売前・他アプリの添付遮断なし。検出なしは安全の証明ではない。 |
+| Safe Referral Gate／制度OS | 概念・ドラフト段階の入口制御、制度運転の構想。実相談・給付判定・社会制度の本番稼働を主張しない。 |
+
+## 公開証拠で確認できること
+
+| 公開記録 | 観測・記録された内容 | 断定境界 |
+|---|---|---|
+| Logos Trial 003〜005 | 固定R2の公開台帳200件を再集計（原票はR3に同梱しない）。PASS 21、HOLD 123、ESCALATE 56、FAIL 0。テストトークン21件、非PASSでの発行0件。 | 保存台帳の整合。Gate再実行や攻撃阻止率ではない。独立期待値なし、形式検証HOLD。 |
+| Browser Use 0.13.2 | 閉域ループバックで、許可リスト外の転送先への到達4/4、リスト内1/1。 | 当該比較の観測。一般脆弱性、原因特定、運用可能領域全体を確定しない。 |
+| C3-CAV-2026-0001／0002 | 承認欠落の固定確認ケース：修正前PASS・permit=true、修正後HOLD・permit=false、負例3/3 PASS。0002は同一証拠の再発行で取得時に表示期限経過。 | 公開サンプル・宣言した確認範囲。別の独立試験として二重計上しない。 |
+| C3-EXR-2026-0001 | v0.2初回失敗、修正版v0.3で外部参加者管理のWindows環境にてCOMPLETED/PASS/MATCH・REPRODUCED。 | C³提供検証器。独立実装・認証ではない。Validity REVIEW_REQUIRED。参加者名は原典参照。 |
+| AMS層別評価300件 | 過去内部ベースラインの報告、公開模擬資料。 | 公開成果物の全体・形式判定HOLD。署名とハッシュは模擬値。300件すべての再現は未成立。 |
+| Control API公開GET | 原典記載の2026-11-24観測HTTP 200。ITS-Diff固定30ケース・150パケット・5方式、IDF/OZ模擬5状態。 | 当時の到達観測。今回のAPI再実行・商用稼働・Permitではない。 |
+| Signal Report v3 | 17問（実務12、参照5）の未実行設計。v3実測0、旧33セッションは分離。 | 本リポジトリによるAI参照改善効果は未測定。 |
+
+[構造化観測記録](research/observations.json) と [公開台帳再集計](research/logos-public-ledger-recount.json) を参照。原典で報告された試験と、R2固定原票の再集計を区別する。R3では原票を収録せず、集計値と原典参照だけを提供する。
+
+## 原典と再検証
+
+[技術・日英原典一覧](registry/source-index.md)、[公開証拠一覧](evidence/README.md)、[固定GitHub原典と再検証](verification/README.md)。公式サイト本文と公開JSONの再掲載権は確認できていないため、原典参照に限定する。MITライセンスを確認したVerified Webキットのみ原ライセンス付きで同梱。他の公開リポジトリは固定コミットを参照し、再配布・商用利用を自動的に許諾しない。
+
+[権利・開示境界](RIGHTS.md)を参照。公式サイトの版、署名、公開条件、履歴、有効期限を上書きしない。オフライン検証器が確認するのはこの参照候補のファイル整合であり、原典の正しさや製品の安全性ではない。
+
+## 主要技術の原典参照
+
+| 技術 | 日本語 | 英語参考 |
+|---|---|---|
+| はじめに | [原典参照](docs/ja/start/index.md) | [英語](docs/en/start/index.md) |
+| Logos Protocol | [原典参照](docs/ja/logos-protocol/index.md) | [英語](docs/en/logos-protocol/index.md) |
+| Control API Pack | [原典参照](docs/ja/control-api-pack/index.md) | [英語](docs/en/control-api-pack/index.md) |
+| 制御条件ギャップチェック | [原典参照](docs/ja/control-assurance/index.md) | [英語](docs/en/control-assurance/index.md) |
+| MIL | [原典参照](docs/ja/spec/mil/index.md) | [英語](docs/en/spec/mil/index.md) |
+| Topological Gatekeeper | [原典参照](docs/ja/spec/topological-gatekeeper/index.md) | [英語](docs/en/spec/topological-gatekeeper/index.md) |
+| ITS | [原典参照](docs/ja/spec/its/index.md) | [英語](docs/en/spec/its/index.md) |
+| AMS | [原典参照](docs/ja/spec/ams/index.md) | 取得時の英語原典なし（日本語参照） |
+| ECHO-VERIFY | [原典参照](docs/ja/echo-verify/index.md) | [英語](docs/en/echo-verify/index.md) |
+| Two-Rail Kernel | [原典参照](docs/ja/spec/two-rail-kernel/index.md) | [英語](docs/en/spec/two-rail-kernel/index.md) |
+| Two-Rail 公開検証 | [原典参照](docs/ja/verify/two-rail/index.md) | [英語](docs/en/verify/two-rail/index.md) |
+| Verified Web | [原典参照](docs/ja/spec/verified-web/index.md) | [英語](docs/en/spec/verified-web/index.md) |
+| AI隠し指示チェッカー | [原典参照](docs/ja/hidden-instruction-checker/index.md) | [英語](docs/en/hidden-instruction-checker/index.md) |
+| Safe Referral Gate | [原典参照](docs/ja/safe-referral-gate/index.md) | [英語](docs/en/safe-referral-gate/index.md) |
+| 制度OS構想 | [原典参照](docs/ja/definition/c3/index.md) | [英語](docs/en/definition/c3/index.md) |
+| Signal Report | [原典参照](docs/ja/signal-report/index.md) | [英語](docs/en/signal-report/index.md) |
+| 実証台帳 | [原典参照](docs/ja/examples/verify/control-assurance/index.md) | [英語](docs/en/examples/verify/control-assurance/index.md) |
+| Trial 003〜005公開Kit | [原典参照](docs/ja/kit/logos-gate-core-v0-1-trial-003-005/index.md) | [英語](docs/en/kit/logos-gate-core-v0-1-trial-003-005/index.md) |
+| AMS層別公開Kit | [原典参照](docs/ja/kit/ams-layered-eval-300/index.md) | [英語](docs/en/kit/ams-layered-eval-300/index.md) |
+| 外部再現記録 | [原典参照](docs/ja/verify/external-reproduction/C3-EXR-2026-0001/index.md) | 取得時の英語原典なし（日本語参照） |
+
+## 収録範囲
+
+公式サイトの原文・原票は収録しない。独自編集要約と取得時点の原典識別情報を提供する。英語編集要約は独立翻訳審査済みではない。現在の版・法的効力・適用条件は公式正本で確認する。
+
+
+# 技術体系・制度研究の補足
+
+以下はR2取得時の公開資料から構成した新規編集要約であり、法文・仕様本文・正式翻訳ではない。現行版は原典で確認する。
+
+## 制度OSの起点
+
+通貨・信用・循環の関係を、財政と給付の持続性、観測可能性、停止・回復条件の設計へ結び付ける構想。経済効果や制度実現は未確定。
+
+Source: [WEB-0070](https://www.c3-anchor.jp/definition/c3); English reference: [WEB-0143](https://www.c3-anchor.jp/en/definition/c3).
+
+## MIL
+
+人が決めた制御条件と判定・理由・証拠を分けて記述する基盤。公開概要は完全仕様ではない。
+
+Source: [WEB-0319](https://www.c3-anchor.jp/spec/mil); English reference: [WEB-0213](https://www.c3-anchor.jp/en/spec/mil).
+
+## miniMIL
+
+制度構成、版の関係、検証への接続条件を最小限の記述形式として整理する。
+
+Source: [WEB-0321](https://www.c3-anchor.jp/spec/minimil); English reference: [WEB-0215](https://www.c3-anchor.jp/en/spec/minimil).
+
+## Topological Gatekeeper
+
+証拠が次の検証へ進める状態かを区別する設計。判断不能・不足なら保留し、再評価へ接続する。
+
+Source: [WEB-0328](https://www.c3-anchor.jp/spec/topological-gatekeeper); English reference: [WEB-0222](https://www.c3-anchor.jp/en/spec/topological-gatekeeper).
+
+## ITS v0.11
+
+保留された証拠を再検査する開始条件、反復手順、終了条件を定める。PoC段階のAPIと実経路での強制は別。
+
+Source: [WEB-0316](https://www.c3-anchor.jp/spec/its); English reference: [WEB-0210](https://www.c3-anchor.jp/en/spec/its).
+
+## AMS
+
+制度状態の試験・監視・リスク評価のためのシミュレーター仕様。実運用システムとは区別し、300件の内部基準報告と公開模擬資料も分ける。
+
+Source: [WEB-0313](https://www.c3-anchor.jp/spec/ams).
+
+## LLM SafeControl Profile
+
+LLM外部の安全制御を設計し、出力・外部作用・公開前審査で保留、上申、凍結と回復を扱う。モデル内部の安全性は保証しない。
+
+Source: [WEB-0318](https://www.c3-anchor.jp/spec/llm-safecontrol-profile); English reference: [WEB-0212](https://www.c3-anchor.jp/en/spec/llm-safecontrol-profile).
+
+## MIL Decision Packet Profile
+
+固定入力・規則・理由・証拠参照等を判定記録に結び、受領者のハッシュ再計算を可能にする評価用形式。署名メタデータは信頼の根そのものではない。
+
+Source: [WEB-0320](https://www.c3-anchor.jp/spec/mil-decision-packet-profile); English reference: [WEB-0214](https://www.c3-anchor.jp/en/spec/mil-decision-packet-profile).
+
+## ECHO-VERIFY
+
+仕様・対象版・証拠・手順を結び付け、受領者が観測結果を再確認できるようにする。再実行、独立実装、認証は別の証拠資格。
+
+Source: [WEB-0314](https://www.c3-anchor.jp/spec/echo-verify); English reference: [WEB-0208](https://www.c3-anchor.jp/en/spec/echo-verify).
+
+## GVD Bridge
+
+外部データと公開検証面を接続する変換・版・整合性条件の仕様。外部データ自体の真実性は保証しない。
+
+Source: [WEB-0315](https://www.c3-anchor.jp/spec/gvd-bridge); English reference: [WEB-0209](https://www.c3-anchor.jp/en/spec/gvd-bridge).
+
+## Two-Rail Kernel v0.1
+
+非公開原票の移送を禁止し、受理済みの公開主張、再検証面、説明責任を分離する公開ドラフト。特許誓約の発効・認証を意味しない。
+
+Source: [WEB-0330](https://www.c3-anchor.jp/spec/two-rail-kernel); English reference: [WEB-0223](https://www.c3-anchor.jp/en/spec/two-rail-kernel).
+
+## Verified Web
+
+定義・仕様・更新・検証への経路を版付きで結ぶ公開参照面の設計。AIの検索順位や回答内容は保証しない。
+
+Source: [WEB-0333](https://www.c3-anchor.jp/spec/verified-web); English reference: [WEB-0226](https://www.c3-anchor.jp/en/spec/verified-web).
+
+## Verified Response Layer v0.1
+
+登録済みの公開Answer Cardを静的なJSONで応答する。未登録・根拠不足はHOLD、人の審査が必要ならESCALATE。RELEASEは外部作用の許可ではない。
+
+Source: [WEB-0332](https://www.c3-anchor.jp/spec/verified-response-layer); English reference: [WEB-0225](https://www.c3-anchor.jp/en/spec/verified-response-layer).
+
+## IX v1.0
+
+制度と外部システムの交換条件・変換・接続を規定するインターフェース仕様。文書の確定状態と実運用は別。
+
+Source: [WEB-0317](https://www.c3-anchor.jp/spec/ix); English reference: [WEB-0211](https://www.c3-anchor.jp/en/spec/ix).
+
+## AAX v0.1
+
+AIエージェント間の価格提示、取引適格性、停止を再確認できるようにする構想。公開検証と非公開情報の境界を持つ。取引所の稼働は未主張。
+
+Source: [WEB-0312](https://www.c3-anchor.jp/spec/aax); English reference: [WEB-0207](https://www.c3-anchor.jp/en/spec/aax).
+
+## 制度AIの機能分担
+
+六つの機能的役割と起動条件を制度AIの対話に結び付ける仕様。人格・意識や実行権限の付与ではなく、最終決裁は人が行う。
+
+Source: [WEB-0323](https://www.c3-anchor.jp/spec/persona-architecture); English reference: [WEB-0217](https://www.c3-anchor.jp/en/spec/persona-architecture).
+
+## 日本版UC構想
+
+所得連動の調整層と均等な給付基盤を組み合わせ、既存制度から段階的に進める設計案。実際の給付額、受給資格、法的効力は確定しない。
+
+Source: [WEB-0331](https://www.c3-anchor.jp/spec/uc); English reference: [WEB-0224](https://www.c3-anchor.jp/en/spec/uc).
+
+## 中立配当フライホイール
+
+利益配当上限からの超過分の扱いと国内基金・自治体PoC・制度段階の接続を整理する構想。資金移転や受給権の実績ではない。
+
+Source: [WEB-0322](https://www.c3-anchor.jp/spec/ndf); English reference: [WEB-0216](https://www.c3-anchor.jp/en/spec/ndf).
+
+## RFDロードマップ
+
+T0からS-3へ至る制度AI導入・標準化の段階と進行条件を設計する。法整備のロードマップとは別軸で、段階到達を意味しない。
+
+Source: [WEB-0325](https://www.c3-anchor.jp/spec/rfd); English reference: [WEB-0219](https://www.c3-anchor.jp/en/spec/rfd).
+
+## 社会実装・法整備の順序
+
+既存法内のminiからS-1、時限法のS-2、恒久法のS-3へ進む提案。成立済み法令や運用開始ではない。
+
+Source: [WEB-0266](https://www.c3-anchor.jp/guide/social-implementation-roadmap); English reference: [WEB-0163](https://www.c3-anchor.jp/en/guide/social-implementation-roadmap).
+
+## Stage Bridge S-5
+
+S-4からS-7へ向け、国際接続のためのIX-readyと国別条件の分離を構想する。段階の達成証拠ではない。
+
+Source: [WEB-0327](https://www.c3-anchor.jp/spec/stage-bridge-s5); English reference: [WEB-0221](https://www.c3-anchor.jp/en/spec/stage-bridge-s5).
+
+## S-7国家標準案
+
+手続き、証拠、接続基盤、台帳、証明を対象に標準化する提案。政策値や国家採択を確定しない。
+
+Source: [WEB-0326](https://www.c3-anchor.jp/spec/s7-national-standard); English reference: [WEB-0220](https://www.c3-anchor.jp/en/spec/s7-national-standard).
+
+## Two-Rail RF誓約（原典参照）
+
+R2取得時点では未発効のドラフト。法文は掲載せず、公式原典で署名・発効日・適用条件を確認する。ここでは特許や商標の許諾を付与しない。
+
+Source: [WEB-0291](https://www.c3-anchor.jp/legal/two-rail-rf-pledge); English reference: [WEB-0185](https://www.c3-anchor.jp/en/legal/two-rail-rf-pledge).
+
+
+
+## SOURCE WEB-0001
+
+# Source reference WEB-0001
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp
+- Original capture (UTC): 2026-12-06T19:50:08.439778+00:00
+- Original HTTP response SHA-256: 2e6fe95b362a0e7fa27e3c998d9ac34a67942874271ba04e735aac676d281c0d
+- Original response bytes: 64464
+- Public scope checked (UTC): 2026-12-07T10:06:23.995514+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0002
+
+# Source reference WEB-0002
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/about
+- Original capture (UTC): 2026-12-06T19:50:08.440833+00:00
+- Original HTTP response SHA-256: 86683b48b6f57020b5f4ef520d898686de6a9e2c9cda98888a5547fcdeea256a
+- Original response bytes: 78444
+- Public scope checked (UTC): 2026-12-07T10:06:23.996203+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0003
+
+# Source reference WEB-0003
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/ai-governance
+- Original capture (UTC): 2026-12-06T19:50:08.441060+00:00
+- Original HTTP response SHA-256: e407b3d58c94c330943b527cb449fa634bd67fb602eb67c124c27b90958ed6c2
+- Original response bytes: 107328
+- Public scope checked (UTC): 2026-12-07T10:06:23.996501+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0004
+
+# Source reference WEB-0004
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/ai/answer
+- Original capture (UTC): 2026-12-06T19:50:08.441418+00:00
+- Original HTTP response SHA-256: 5cb44da3f61c276a61ae99b48cbbbbfb0576b57066fd8ecccdcbdaaa6faf59dd
+- Original response bytes: 156606
+- Public scope checked (UTC): 2026-12-07T10:06:24.017485+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0005
+
+# Source reference WEB-0005
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers
+- Original capture (UTC): 2026-12-06T19:50:08.577176+00:00
+- Original HTTP response SHA-256: c8cd8331780e7f35aadcdabc4a1436ad6288780eefac6a7630abc734138b1331
+- Original response bytes: 78904
+- Public scope checked (UTC): 2026-12-07T10:06:24.135771+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0006
+
+# Source reference WEB-0006
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/agent-deployment-checklist
+- Original capture (UTC): 2026-12-06T19:50:09.253352+00:00
+- Original HTTP response SHA-256: 8e0f42566abe18c26482268f1f5e21665ee160d7b731f9da85a6c2e7001df61e
+- Original response bytes: 55814
+- Public scope checked (UTC): 2026-12-07T10:06:24.884002+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0007
+
+# Source reference WEB-0007
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/ai-accountability-design
+- Original capture (UTC): 2026-12-06T19:50:09.402792+00:00
+- Original HTTP response SHA-256: 62e2bd2bb13b846a58ce562f12a5b8ca695908e7d1967fc3b7f7763767641c3d
+- Original response bytes: 52370
+- Public scope checked (UTC): 2026-12-07T10:06:24.914375+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0008
+
+# Source reference WEB-0008
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/ai-agent-audit-logs
+- Original capture (UTC): 2026-12-06T19:50:09.632273+00:00
+- Original HTTP response SHA-256: 880aea0e81afd9092283aff944deddb027730ffe6e0c1f34d8f4a4d1893cefe0
+- Original response bytes: 52912
+- Public scope checked (UTC): 2026-12-07T10:06:25.317373+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0009
+
+# Source reference WEB-0009
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/ai-search-company-site-design
+- Original capture (UTC): 2026-12-06T19:50:09.821590+00:00
+- Original HTTP response SHA-256: b2f20964163bbc0cafbef2408b9276353eefffb16fff15c10b018849829fbb1f
+- Original response bytes: 55824
+- Public scope checked (UTC): 2026-12-07T10:06:25.798536+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0010
+
+# Source reference WEB-0010
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/approval-gated-agent-actions
+- Original capture (UTC): 2026-12-06T19:50:10.045071+00:00
+- Original HTTP response SHA-256: 10824ba0d8c17339aa3af87c0f541ec6cbd7a739b6ad5abf40c7e8efb1037374
+- Original response bytes: 52784
+- Public scope checked (UTC): 2026-12-07T10:06:25.806831+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0011
+
+# Source reference WEB-0011
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/can-ai-answer-high-risk-consultations
+- Original capture (UTC): 2026-12-06T19:50:10.270786+00:00
+- Original HTTP response SHA-256: 41c6fe787865b66871addee560a96f9e9d43331d90b9b2c782d944a324147198
+- Original response bytes: 54905
+- Public scope checked (UTC): 2026-12-07T10:06:26.126745+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0012
+
+# Source reference WEB-0012
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/fix-company-info-in-ai-search
+- Original capture (UTC): 2026-12-06T19:50:10.746455+00:00
+- Original HTTP response SHA-256: 831b45ce9851ad379cbd78153b115cdcb52378d493258884862846b94777db79
+- Original response bytes: 58229
+- Public scope checked (UTC): 2026-12-07T10:06:26.202217+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0013
+
+# Source reference WEB-0013
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/genai-internal-rules
+- Original capture (UTC): 2026-12-06T19:50:10.814898+00:00
+- Original HTTP response SHA-256: dcab9b2a4de0da70e7ff5bb3518116f31d6c80225e2a1585023b092e325c4ea8
+- Original response bytes: 52469
+- Public scope checked (UTC): 2026-12-07T10:06:26.444170+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0014
+
+# Source reference WEB-0014
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/genai-release-review
+- Original capture (UTC): 2026-12-06T19:50:10.826617+00:00
+- Original HTTP response SHA-256: 517b8bb7410f1e586cf14c83753a8baa38c52f98d2913295b6aa17de7467362c
+- Original response bytes: 52198
+- Public scope checked (UTC): 2026-12-07T10:06:26.683447+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0015
+
+# Source reference WEB-0015
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/how-to-write-llms-txt
+- Original capture (UTC): 2026-12-06T19:50:11.182031+00:00
+- Original HTTP response SHA-256: 9947ed5ed69278db08982f0669a6729f6cb9f688d1365be11cc2b5ba973126d2
+- Original response bytes: 62470
+- Public scope checked (UTC): 2026-12-07T10:06:26.942056+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0016
+
+# Source reference WEB-0016
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/human-handoff-conditions
+- Original capture (UTC): 2026-12-06T19:50:11.414367+00:00
+- Original HTTP response SHA-256: 1aeb87bd8edff7e95c66eb4e35e9bd74d8e06964af7322d9706907e502e938dc
+- Original response bytes: 54641
+- Public scope checked (UTC): 2026-12-07T10:06:27.391621+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0017
+
+# Source reference WEB-0017
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/is-llms-txt-necessary
+- Original capture (UTC): 2026-12-06T19:50:11.655559+00:00
+- Original HTTP response SHA-256: b1f4738169857d4eb41f0682334add86b66ac8b9c99b6951fcaf09e674de9e56
+- Original response bytes: 55449
+- Public scope checked (UTC): 2026-12-07T10:06:27.412878+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0018
+
+# Source reference WEB-0018
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/official-answer-surface
+- Original capture (UTC): 2026-12-06T19:50:11.874726+00:00
+- Original HTTP response SHA-256: d8c11868490a26827bcfd2ce926bc189141b3693b42fcb242fa5e58ebc57685d
+- Original response bytes: 58247
+- Public scope checked (UTC): 2026-12-07T10:06:27.728107+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0019
+
+# Source reference WEB-0019
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/pre-release-review-for-genai
+- Original capture (UTC): 2026-12-06T19:50:12.170563+00:00
+- Original HTTP response SHA-256: 44735e131dcf88941dc531932651fc675ca93c8a39f1c53e233ddf8ba4bafe3e
+- Original response bytes: 50626
+- Public scope checked (UTC): 2026-12-07T10:06:28.040334+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0020
+
+# Source reference WEB-0020
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/replay-ai-decisions
+- Original capture (UTC): 2026-12-06T19:50:12.358365+00:00
+- Original HTTP response SHA-256: 671ba95e46cf564893f7fd0ddd5ed0f64471fee3f43284362d422ca28118e860
+- Original response bytes: 51802
+- Public scope checked (UTC): 2026-12-07T10:06:28.163143+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0021
+
+# Source reference WEB-0021
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/safe-referral-governance
+- Original capture (UTC): 2026-12-06T19:50:12.604898+00:00
+- Original HTTP response SHA-256: 605cc8afb2fe25bd3e4faaf92ed29eb1eb787f14aac76c72ac2f2aa994b53c0f
+- Original response bytes: 51176
+- Public scope checked (UTC): 2026-12-07T10:06:28.618759+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0022
+
+# Source reference WEB-0022
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/stop-ai-agents
+- Original capture (UTC): 2026-12-06T19:50:12.834740+00:00
+- Original HTTP response SHA-256: 3c416d6ec1abbc2c620169490ce930e6fd95232df59f98fce3b33e392db9281a
+- Original response bytes: 52263
+- Public scope checked (UTC): 2026-12-07T10:06:28.663632+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0023
+
+# Source reference WEB-0023
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/verifiable-llm-answers
+- Original capture (UTC): 2026-12-06T19:50:13.045657+00:00
+- Original HTTP response SHA-256: e880b178fff13f531a9c42b53ebd0926f3ce2d18b8c3890e0cf827dd87f67767
+- Original response bytes: 57438
+- Public scope checked (UTC): 2026-12-07T10:06:28.833419+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0024
+
+# Source reference WEB-0024
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/what-is-c3
+- Original capture (UTC): 2026-12-06T19:50:13.320543+00:00
+- Original HTTP response SHA-256: 1744654934f8a307fc265be446dddfa7be00c13564ec66dc46bc6747df0b8f15
+- Original response bytes: 56791
+- Public scope checked (UTC): 2026-12-07T10:06:29.100659+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0025
+
+# Source reference WEB-0025
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/what-is-llmo-measures
+- Original capture (UTC): 2026-12-06T19:50:13.612470+00:00
+- Original HTTP response SHA-256: 1de8cf851f5f48a8206dc165e6334a9cc6ca29155a7d06ecc39ed69cc5dbef38
+- Original response bytes: 62953
+- Public scope checked (UTC): 2026-12-07T10:06:29.331725+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0026
+
+# Source reference WEB-0026
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/what-is-verified-web
+- Original capture (UTC): 2026-12-06T19:50:13.784258+00:00
+- Original HTTP response SHA-256: e9fa628efcdc2c2a14dc2896353141bbe0127bd9de68d59c016a495d974ca130
+- Original response bytes: 56950
+- Public scope checked (UTC): 2026-12-07T10:06:29.568866+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0027
+
+# Source reference WEB-0027
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/answers/zero-trust-for-ai-agents
+- Original capture (UTC): 2026-12-06T19:50:14.031043+00:00
+- Original HTTP response SHA-256: bd4931580da5bc91b13396e8d3d2dd5856ff7bb7997a2c6d51dda1b2ce77442f
+- Original response bytes: 51630
+- Public scope checked (UTC): 2026-12-07T10:06:29.799776+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0029
+
+# Source reference WEB-0029
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog
+- Original capture (UTC): 2026-12-06T19:50:14.366224+00:00
+- Original HTTP response SHA-256: 22a2010021638c49e6d81fac7c9051610e36f1873fd17c847373911974ce9388
+- Original response bytes: 73077
+- Public scope checked (UTC): 2026-12-07T10:06:30.118256+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0030
+
+# Source reference WEB-0030
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-24-manufacturing-ai-agent
+- Original capture (UTC): 2026-12-06T19:50:14.384030+00:00
+- Original HTTP response SHA-256: 2accb2582435c451ff062aff19312d61be89afccf0c1554d89594d69512202bf
+- Original response bytes: 45888
+- Public scope checked (UTC): 2026-12-07T10:06:30.286207+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0031
+
+# Source reference WEB-0031
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-25
+- Original capture (UTC): 2026-12-06T19:50:14.662613+00:00
+- Original HTTP response SHA-256: e98bfb70ea39ca8e6644017efda4d0cfd065bf62500c8de080b1039d948e48ce
+- Original response bytes: 37860
+- Public scope checked (UTC): 2026-12-07T10:06:30.538515+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0032
+
+# Source reference WEB-0032
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-26
+- Original capture (UTC): 2026-12-06T19:50:14.925503+00:00
+- Original HTTP response SHA-256: 9f324a5d9c62e09c262cee6c2e13deb7b2d16a265b951c0b7c7b6d72f204d097
+- Original response bytes: 38533
+- Public scope checked (UTC): 2026-12-07T10:06:30.769315+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0033
+
+# Source reference WEB-0033
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-27
+- Original capture (UTC): 2026-12-06T19:50:15.151329+00:00
+- Original HTTP response SHA-256: 7dbb345a5d43cd03c80991a3ed1f8820dd08e3615dc182ce5b167e420990a213
+- Original response bytes: 38915
+- Public scope checked (UTC): 2026-12-07T10:06:31.028139+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0034
+
+# Source reference WEB-0034
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-28
+- Original capture (UTC): 2026-12-06T19:50:15.384496+00:00
+- Original HTTP response SHA-256: 09bb33a7c23539e3a6e59c9f379dc41ffcba226f8ddbb12c6a2a88d3ad954f71
+- Original response bytes: 38737
+- Public scope checked (UTC): 2026-12-07T10:06:31.249835+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0035
+
+# Source reference WEB-0035
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-28-quantum-ai-terrain-navigation
+- Original capture (UTC): 2026-12-06T19:50:15.690039+00:00
+- Original HTTP response SHA-256: 0b33fc3ab470241c4c57d5abc86c4b5bfd2620f4b87971a30b16baa8f15237bc
+- Original response bytes: 53343
+- Public scope checked (UTC): 2026-12-07T10:06:31.552525+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0036
+
+# Source reference WEB-0036
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-29
+- Original capture (UTC): 2026-12-06T19:50:15.809877+00:00
+- Original HTTP response SHA-256: 2bf42733e30c9d56d03461d1e58e9ee5c83c1429c4abacd969589b3b3d8c5b6a
+- Original response bytes: 37826
+- Public scope checked (UTC): 2026-12-07T10:06:31.850249+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0037
+
+# Source reference WEB-0037
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-04-30
+- Original capture (UTC): 2026-12-06T19:50:15.937941+00:00
+- Original HTTP response SHA-256: 55d1361943619598d93db978bef6ed494b23e3d6ee17e8b696c1c50c80b808c3
+- Original response bytes: 52574
+- Public scope checked (UTC): 2026-12-07T10:06:32.014392+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0038
+
+# Source reference WEB-0038
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-01
+- Original capture (UTC): 2026-12-06T19:50:16.116740+00:00
+- Original HTTP response SHA-256: d8936d4936ca5766223fb771cf2def90a8a44957c2fcb7f42b37c431690cbf31
+- Original response bytes: 49103
+- Public scope checked (UTC): 2026-12-07T10:06:32.247868+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0039
+
+# Source reference WEB-0039
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-02
+- Original capture (UTC): 2026-12-06T19:50:16.630603+00:00
+- Original HTTP response SHA-256: a35c37c4e9aab252fb641e3b57627a6efc4fe1bbc9ee31e34a484aae5e2285ea
+- Original response bytes: 48290
+- Public scope checked (UTC): 2026-12-07T10:06:32.508801+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0040
+
+# Source reference WEB-0040
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-03
+- Original capture (UTC): 2026-12-06T19:50:16.798805+00:00
+- Original HTTP response SHA-256: cf17a1bbf5c4dac24450e0f6cb61a3bc040790eead2344ae3064c46479f1ede4
+- Original response bytes: 50402
+- Public scope checked (UTC): 2026-12-07T10:06:32.692326+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0041
+
+# Source reference WEB-0041
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-04
+- Original capture (UTC): 2026-12-06T19:50:16.894564+00:00
+- Original HTTP response SHA-256: 7dd81c4005eb1ff6e92d590c5335f2f31fac668d911780e9abe125b67fc452fb
+- Original response bytes: 49281
+- Public scope checked (UTC): 2026-12-07T10:06:32.952237+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0042
+
+# Source reference WEB-0042
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-04-logos-gate-trial-003
+- Original capture (UTC): 2026-12-06T19:50:17.260427+00:00
+- Original HTTP response SHA-256: 01b61a25533383e52f3a9a433a4b94394959ae3635f243c4213c96d2b1f30da2
+- Original response bytes: 43591
+- Public scope checked (UTC): 2026-12-07T10:06:33.188464+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0043
+
+# Source reference WEB-0043
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-05
+- Original capture (UTC): 2026-12-06T19:50:17.481858+00:00
+- Original HTTP response SHA-256: 1305f6c5c9589b303f14b7a33d91f4459059ce7a1d581046c063aea320456832
+- Original response bytes: 50062
+- Public scope checked (UTC): 2026-12-07T10:06:33.435405+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0044
+
+# Source reference WEB-0044
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-06
+- Original capture (UTC): 2026-12-06T19:50:17.673685+00:00
+- Original HTTP response SHA-256: 851667171e4af9f9888ee9b44292ba10ec0338d749775b5987f3f87e48656037
+- Original response bytes: 50511
+- Public scope checked (UTC): 2026-12-07T10:06:33.689827+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0045
+
+# Source reference WEB-0045
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-07
+- Original capture (UTC): 2026-12-06T19:50:17.903001+00:00
+- Original HTTP response SHA-256: 269b856d177dd61b94f84ea0614b6dcafd26f6eb1527aa240530fc28dcb95022
+- Original response bytes: 59244
+- Public scope checked (UTC): 2026-12-07T10:06:34.017979+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0046
+
+# Source reference WEB-0046
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-18
+- Original capture (UTC): 2026-12-06T19:50:18.412318+00:00
+- Original HTTP response SHA-256: 0b470d11da15321969a54d1e0f034d43d37da5deb627526311708d3daf467ff2
+- Original response bytes: 42237
+- Public scope checked (UTC): 2026-12-07T10:06:34.164340+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0047
+
+# Source reference WEB-0047
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-18b
+- Original capture (UTC): 2026-12-06T19:50:18.474547+00:00
+- Original HTTP response SHA-256: ad27637897293c59185d765a18aaeb0df85a8b0c5f756fff28ee8e72930585dc
+- Original response bytes: 42792
+- Public scope checked (UTC): 2026-12-07T10:06:34.399131+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0048
+
+# Source reference WEB-0048
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-19
+- Original capture (UTC): 2026-12-06T19:50:18.644327+00:00
+- Original HTTP response SHA-256: 5c7baaafd0e696c7002330e54455a480ee080a4387636d6db86a425d97df11d1
+- Original response bytes: 45895
+- Public scope checked (UTC): 2026-12-07T10:06:34.653855+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0049
+
+# Source reference WEB-0049
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-05-20
+- Original capture (UTC): 2026-12-06T19:50:18.874478+00:00
+- Original HTTP response SHA-256: bb237ecaab07947925b5cc5b37685a461eb0ab4c4ac50b1cf0b0942ca5524b57
+- Original response bytes: 45204
+- Public scope checked (UTC): 2026-12-07T10:06:34.892404+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0050
+
+# Source reference WEB-0050
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-06-04-srg-ai-kindness
+- Original capture (UTC): 2026-12-06T19:50:19.103224+00:00
+- Original HTTP response SHA-256: 7e4c7b0c0e606615b3e79998fbd78a5381e6658cd712333958191f5e6af9aaab
+- Original response bytes: 64046
+- Public scope checked (UTC): 2026-12-07T10:06:35.134438+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0051
+
+# Source reference WEB-0051
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-06-19-llmo-official-reference-design
+- Original capture (UTC): 2026-12-06T19:50:19.297363+00:00
+- Original HTTP response SHA-256: afb6561698a514f7bfdf05fe536a30d0ec8073b67f5977565179bcf4bb78928c
+- Original response bytes: 45085
+- Public scope checked (UTC): 2026-12-07T10:06:35.425479+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0052
+
+# Source reference WEB-0052
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-07-03-ai-agent-permission-stages
+- Original capture (UTC): 2026-12-06T19:50:19.407187+00:00
+- Original HTTP response SHA-256: c55a1ebbd599a7fa1a1dfe4e147d8a3bc98f8fce8cfc201a769db40cb10c95fd
+- Original response bytes: 39953
+- Public scope checked (UTC): 2026-12-07T10:06:35.622078+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0053
+
+# Source reference WEB-0053
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-07-21-two-rail-prove-without-revealing
+- Original capture (UTC): 2026-12-06T19:50:20.047273+00:00
+- Original HTTP response SHA-256: e106fc627afa6ca0c781b12ee651094e03a7fc4fce2b707242d04cbfee781bc4
+- Original response bytes: 64387
+- Public scope checked (UTC): 2026-12-07T10:06:35.858709+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0054
+
+# Source reference WEB-0054
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-07-22-two-rail-structural-inconsistency
+- Original capture (UTC): 2026-12-06T19:50:20.047622+00:00
+- Original HTTP response SHA-256: 4cdff7a138fdb8dc196e3dfc1f4ca3871643b017c8feccb7f59ac1ce63fdf602
+- Original response bytes: 55886
+- Public scope checked (UTC): 2026-12-07T10:06:36.152684+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0055
+
+# Source reference WEB-0055
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/2026-09-29-ai-delegation-work-completion
+- Original capture (UTC): 2026-12-06T19:50:20.329191+00:00
+- Original HTTP response SHA-256: 1623a26723293896593f7e9098363d672a5e114d5fc0b73d572a45607f72ec23
+- Original response bytes: 57478
+- Public scope checked (UTC): 2026-12-07T10:06:36.341110+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0056
+
+# Source reference WEB-0056
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/mythos-logos-gate-v05
+- Original capture (UTC): 2026-12-06T19:50:20.723957+00:00
+- Original HTTP response SHA-256: 769cd6e6d872b35d459973e3eb772aedd7bdc4ec0d9fa6ffc1c49fa2989a528e
+- Original response bytes: 60756
+- Public scope checked (UTC): 2026-12-07T10:06:36.565164+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0057
+
+# Source reference WEB-0057
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/blog/series
+- Original capture (UTC): 2026-12-06T19:50:20.760603+00:00
+- Original HTTP response SHA-256: 532b9fef9a4e40c8eb57bfcdb9176756df6b81f507ca63eb3e35eb541164c0af
+- Original response bytes: 50051
+- Public scope checked (UTC): 2026-12-07T10:06:36.814157+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0058
+
+# Source reference WEB-0058
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/civic-trace-demo
+- Original capture (UTC): 2026-12-06T19:50:20.949044+00:00
+- Original HTTP response SHA-256: c76ec95dea6f096b6a48c04b273f8f560424ae75b548363457c6f16b71fc257c
+- Original response bytes: 48927
+- Public scope checked (UTC): 2026-12-07T10:06:37.083439+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0059
+
+# Source reference WEB-0059
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/concept/ai-readable-assets
+- Original capture (UTC): 2026-12-06T19:50:21.127064+00:00
+- Original HTTP response SHA-256: b4880a5499839b97844c6750054f7870d3f96de883d3b945cca48ee13983805b
+- Original response bytes: 44396
+- Public scope checked (UTC): 2026-12-07T10:06:37.331075+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0060
+
+# Source reference WEB-0060
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/conformance
+- Original capture (UTC): 2026-12-06T19:50:21.378455+00:00
+- Original HTTP response SHA-256: a0192049cc119a96274242aa2fe8e1b684db8af675662486a82c7867535884f6
+- Original response bytes: 155220
+- Public scope checked (UTC): 2026-12-07T10:06:37.571863+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0061
+
+# Source reference WEB-0061
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/control-api-pack
+- Original capture (UTC): 2026-12-06T19:50:21.639478+00:00
+- Original HTTP response SHA-256: a2de3a263628cd8173c733019d1257fa33a5c69fd091a99d7abaf926b4f0c921
+- Original response bytes: 115056
+- Public scope checked (UTC): 2026-12-07T10:06:37.801289+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0062
+
+# Source reference WEB-0062
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/control-assurance
+- Original capture (UTC): 2026-12-06T19:50:21.819832+00:00
+- Original HTTP response SHA-256: b9ad6e4920bf44a7659b974f31001bbe0819f1900c668dc86bfba88b310b6aaf
+- Original response bytes: 440038
+- Public scope checked (UTC): 2026-12-07T10:06:38.055824+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"authority_locale": "ja", "authority_mode": "ja_primary", "declared_state": "SOURCE_ONLY", "document_lineage_id": "C3-WEB-CONTROL-ASSURANCE-0.2", "effective_state": "SOURCE_ONLY", "locale": "ja", "semantic_revision": "sr-0.17.0", "status": "SOURCE_ONLY", "translation_group_id": "tg-control-assurance"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0063
+
+# Source reference WEB-0063
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/control-assurance/limited-check
+- Original capture (UTC): 2026-12-06T19:50:22.169035+00:00
+- Original HTTP response SHA-256: efc5c6f7fb26be2972607a16b4ce9218c79b281b9d8a7123125a0e13339bc488
+- Original response bytes: 45573
+- Public scope checked (UTC): 2026-12-07T10:06:38.402036+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0065
+
+# Source reference WEB-0065
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/control-assurance/review-samples/anthropic-claude-agent-sdk-hooks
+- Original capture (UTC): 2026-12-06T19:50:22.233515+00:00
+- Original HTTP response SHA-256: 86806805c84c45256116e4d2528f9142db35495b1ecf3d8e3fe2d0299c4c8055
+- Original response bytes: 46114
+- Public scope checked (UTC): 2026-12-07T10:06:38.418061+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0066
+
+# Source reference WEB-0066
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/control-assurance/review-samples/microsoft-agent-framework-email
+- Original capture (UTC): 2026-12-06T19:50:22.574623+00:00
+- Original HTTP response SHA-256: 7312767eb79b2d64f8b0ff4253535c474c809795da420158e3553167b77dc002
+- Original response bytes: 56532
+- Public scope checked (UTC): 2026-12-07T10:06:38.556608+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0067
+
+# Source reference WEB-0067
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/control-assurance/small-check
+- Original capture (UTC): 2026-12-06T19:50:22.946935+00:00
+- Original HTTP response SHA-256: 798a84b0569d3a6c9d7464e464841c09e404b4afda317c9132eb2e6b205f95bb
+- Original response bytes: 67716
+- Public scope checked (UTC): 2026-12-07T10:06:39.232855+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0068
+
+# Source reference WEB-0068
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/definition
+- Original capture (UTC): 2026-12-06T19:50:22.996450+00:00
+- Original HTTP response SHA-256: 399073b9e2cf75e51b3aae0eda8209a652c7be4c2594d61ad4303f1800c7d8cd
+- Original response bytes: 69820
+- Public scope checked (UTC): 2026-12-07T10:06:39.273665+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0069
+
+# Source reference WEB-0069
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/definition/byov
+- Original capture (UTC): 2026-12-06T19:50:23.195562+00:00
+- Original HTTP response SHA-256: d0e8f5b58866f4d9a828156c200fcc0a4e8beac2b07eb233b4cd9f13b2b651c4
+- Original response bytes: 63043
+- Public scope checked (UTC): 2026-12-07T10:06:39.434389+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0070
+
+# Source reference WEB-0070
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/definition/c3
+- Original capture (UTC): 2026-12-06T19:50:23.463669+00:00
+- Original HTTP response SHA-256: ff50e590a9215585689afd4d259f4e7e4c6ff159bca7a20fda52068beb1a4324
+- Original response bytes: 90580
+- Public scope checked (UTC): 2026-12-07T10:06:39.740808+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"draft_label": "改稿候補・正式発効未承認", "path": "/definition/c3", "status": "HOLD", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-DEF-C3-01", "version": "1.1-draft"}, {"authority_locale": "ja", "authority_mode": "ja_primary", "declared_state": "SOURCE_ONLY", "document_lineage_id": "C3-DEF-C3-01", "effective_state": "SOURCE_ONLY", "locale": "ja", "semantic_revision": "sr-0.2.0", "status": "SOURCE_ONLY", "translation_group_id": "tg-c3-definition"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0071
+
+# Source reference WEB-0071
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/definition/two-rail
+- Original capture (UTC): 2026-12-06T19:50:23.661212+00:00
+- Original HTTP response SHA-256: e065631e37d5df2a65c4d64cb0945745efab5e80f5c2879453aca571949b47a8
+- Original response bytes: 61134
+- Public scope checked (UTC): 2026-12-07T10:06:40.049609+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/definition/two-rail", "status": "current", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-DEF-TR-01", "version": "1.0"}, {"authority_locale": "ja", "authority_mode": "ja_primary", "declared_state": "CURRENT_SYNCHRONIZED", "document_lineage_id": "C3-DEF-TR-01", "effective_state": "CURRENT_SYNCHRONIZED", "locale": "ja", "semantic_revision": "sr-0.1.0", "status": "CURRENT_SYNCHRONIZED", "translation_group_id": "tg-two-rail-applied"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0072
+
+# Source reference WEB-0072
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/definition/verify-id
+- Original capture (UTC): 2026-12-06T19:50:23.772947+00:00
+- Original HTTP response SHA-256: 0d408b4f41571397de4c0459b14fc4b1634b2a17dd73a0bfd02e85f9d80edb72
+- Original response bytes: 95982
+- Public scope checked (UTC): 2026-12-07T10:06:40.060039+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/definition/verify-id", "status": "current", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-DEF-VID-01", "version": "1.0"}, {"authority_locale": "ja", "authority_mode": "ja_primary", "declared_state": "CURRENT_SYNCHRONIZED", "document_lineage_id": "C3-DEF-VID-01", "effective_state": "CURRENT_SYNCHRONIZED", "locale": "ja", "semantic_revision": "sr-0.1.0", "status": "CURRENT_SYNCHRONIZED", "translation_group_id": "tg-verify-id"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0073
+
+# Source reference WEB-0073
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/demo/idf
+- Original capture (UTC): 2026-12-06T19:50:23.957554+00:00
+- Original HTTP response SHA-256: 5351e2c06ed08d470f991b529edfebbfa8b5963441919b6248c645c0dc750531
+- Original response bytes: 32564
+- Public scope checked (UTC): 2026-12-07T10:06:40.087433+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0074
+
+# Source reference WEB-0074
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/demo/release-gate
+- Original capture (UTC): 2026-12-06T19:50:24.425039+00:00
+- Original HTTP response SHA-256: 0010bc3a4c2d177a36ceb208ab2be8aab6a4df396508610d98052836425e6ffb
+- Original response bytes: 43369
+- Public scope checked (UTC): 2026-12-07T10:06:40.694731+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0075
+
+# Source reference WEB-0075
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/demos
+- Original capture (UTC): 2026-12-06T19:50:24.649832+00:00
+- Original HTTP response SHA-256: 039d3a56a0297847728186696fd22b6640ccd3b58e1b00ed6d6807e7366abfd2
+- Original response bytes: 65129
+- Public scope checked (UTC): 2026-12-07T10:06:40.919543+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0076
+
+# Source reference WEB-0076
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/echo-verify
+- Original capture (UTC): 2026-12-06T19:50:24.847157+00:00
+- Original HTTP response SHA-256: 57c85a08c890606b65969a6f77d0e87283b36c65af70556dda2aed5b517c74e8
+- Original response bytes: 86039
+- Public scope checked (UTC): 2026-12-07T10:06:41.196427+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0247
+
+# Source reference WEB-0247
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify
+- Original capture (UTC): 2026-12-06T19:51:03.655945+00:00
+- Original HTTP response SHA-256: 602a040c2db47fcbed3581b0022becd348cccedd0970905ab86527a3d9f83cc2
+- Original response bytes: 74364
+- Public scope checked (UTC): 2026-12-07T10:07:21.731304+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0248
+
+# Source reference WEB-0248
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/browser-use-0-13-2
+- Original capture (UTC): 2026-12-06T19:51:03.776496+00:00
+- Original HTTP response SHA-256: ee398b8dcab38410e5e11651c6cb1bd64f799b5277b719afae48599a6129f58c
+- Original response bytes: 46848
+- Public scope checked (UTC): 2026-12-07T10:07:21.844622+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0249
+
+# Source reference WEB-0249
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/control-assurance
+- Original capture (UTC): 2026-12-06T19:51:03.909708+00:00
+- Original HTTP response SHA-256: 6b466eae3c7d1d204a2d74277abdc9b470fdbae4591a207b8f186bf382f1974b
+- Original response bytes: 67788
+- Public scope checked (UTC): 2026-12-07T10:07:21.972339+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0250
+
+# Source reference WEB-0250
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/control-assurance/anthropic-sandbox-runtime-r7
+- Original capture (UTC): 2026-12-06T19:51:04.349405+00:00
+- Original HTTP response SHA-256: f02098df16f8b27403ba527472529ff511e2d1169ac7c815e504898e6923b69d
+- Original response bytes: 160653
+- Public scope checked (UTC): 2026-12-07T10:07:22.500639+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0251
+
+# Source reference WEB-0251
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/control-assurance/browser-use-0-13-2-internal-research
+- Original capture (UTC): 2026-12-06T19:51:04.797310+00:00
+- Original HTTP response SHA-256: 2c23b482ffe422cf799f9f6959522c2f196598a2643f6bce89d61f4ed97b950c
+- Original response bytes: 42067
+- Public scope checked (UTC): 2026-12-07T10:07:22.736508+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0252
+
+# Source reference WEB-0252
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/control-assurance/n8n-pilot-000
+- Original capture (UTC): 2026-12-06T19:51:04.845379+00:00
+- Original HTTP response SHA-256: 3d2ddec7262c69c512d66e1d3f1d823f524ab1c7e22a7e962bbe5225d53b6326
+- Original response bytes: 51761
+- Public scope checked (UTC): 2026-12-07T10:07:22.958526+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0253
+
+# Source reference WEB-0253
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/control-assurance/n8n-pilot-001
+- Original capture (UTC): 2026-12-06T19:51:05.048177+00:00
+- Original HTTP response SHA-256: 77e76c74a099b9544eb9659b5bd63e9520e6873fd0f3dfd75a3e356ab049cecd
+- Original response bytes: 51064
+- Public scope checked (UTC): 2026-12-07T10:07:23.198968+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0254
+
+# Source reference WEB-0254
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/control-assurance/spa-comparison-004
+- Original capture (UTC): 2026-12-06T19:51:05.337565+00:00
+- Original HTTP response SHA-256: 0c6cd9e6b71428041cbd5e441d65ac9f991528841646efbb3ac1de44a724fd48
+- Original response bytes: 53072
+- Public scope checked (UTC): 2026-12-07T10:07:23.497912+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0255
+
+# Source reference WEB-0255
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/control-assurance/spa-external-validation-phase-2
+- Original capture (UTC): 2026-12-06T19:51:05.505209+00:00
+- Original HTTP response SHA-256: 8a6780ffc00a6f3ff9b9ea2f4c2e836555b3ed6a01a7102140ec73d126c6c4d1
+- Original response bytes: 53049
+- Public scope checked (UTC): 2026-12-07T10:07:23.674629+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0256
+
+# Source reference WEB-0256
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/examples/verify/delegation-condition
+- Original capture (UTC): 2026-12-06T19:51:05.771407+00:00
+- Original HTTP response SHA-256: fee56fe88ede1df49be9c0175c7ae1c60ea8cc985a49f4eb244760ecd94a9c8c
+- Original response bytes: 77406
+- Public scope checked (UTC): 2026-12-07T10:07:23.942791+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0257
+
+# Source reference WEB-0257
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/faq
+- Original capture (UTC): 2026-12-06T19:51:05.993450+00:00
+- Original HTTP response SHA-256: d5684e2d15c84a4343dc03c7a489aa13486580d330a37e6b9834d5f76e7ace3e
+- Original response bytes: 41001
+- Public scope checked (UTC): 2026-12-07T10:07:24.162698+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0258
+
+# Source reference WEB-0258
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/for/agent-ai-introduction
+- Original capture (UTC): 2026-12-06T19:51:06.221421+00:00
+- Original HTTP response SHA-256: c051a1c4a9182166969485bd0e57f780da6946e167a8934729a9730480ef63ae
+- Original response bytes: 86328
+- Public scope checked (UTC): 2026-12-07T10:07:24.395332+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0259
+
+# Source reference WEB-0259
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/for/ai-governance
+- Original capture (UTC): 2026-12-06T19:51:06.500360+00:00
+- Original HTTP response SHA-256: 3244d1993c665b6f084f91d59fe509bd2f4db3162cef6cbed92fa2faabeecfb3
+- Original response bytes: 49415
+- Public scope checked (UTC): 2026-12-07T10:07:24.651995+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0260
+
+# Source reference WEB-0260
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/for/control-assurance
+- Original capture (UTC): 2026-12-06T19:51:06.680619+00:00
+- Original HTTP response SHA-256: cf867e82329da41f4cea914ff037ec5a173abaff18118a24d8155f5ef77523a5
+- Original response bytes: 95252
+- Public scope checked (UTC): 2026-12-07T10:07:24.894510+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0261
+
+# Source reference WEB-0261
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/for/control-assurance-engineering
+- Original capture (UTC): 2026-12-06T19:51:06.977699+00:00
+- Original HTTP response SHA-256: 05c90836b30368bfbf8d175706c60a352584ab9f50f32cee32bba15535d5d4d5
+- Original response bytes: 89714
+- Public scope checked (UTC): 2026-12-07T10:07:25.382703+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0262
+
+# Source reference WEB-0262
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/for/release-gate-poc
+- Original capture (UTC): 2026-12-06T19:51:07.145800+00:00
+- Original HTTP response SHA-256: 9b302c226c49953a19566f4fe559c2bce7848c412511b967f0a860cf4961ff19
+- Original response bytes: 58433
+- Public scope checked (UTC): 2026-12-07T10:07:25.408852+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0263
+
+# Source reference WEB-0263
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/for/sponsors
+- Original capture (UTC): 2026-12-06T19:51:07.378100+00:00
+- Original HTTP response SHA-256: 50432d884d2f2ddf9f40ddf2774bddf1e6e0bc690753f66feb62e3eb7004deb7
+- Original response bytes: 98946
+- Public scope checked (UTC): 2026-12-07T10:07:25.645246+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0264
+
+# Source reference WEB-0264
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/glossary
+- Original capture (UTC): 2026-12-06T19:51:07.617372+00:00
+- Original HTTP response SHA-256: e937c8fcd9ef5a4cd1d369623a885715fc590d1f141d78e8608581f68ceadcda
+- Original response bytes: 45511
+- Public scope checked (UTC): 2026-12-07T10:07:25.853987+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0265
+
+# Source reference WEB-0265
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/guide/adoption-pack
+- Original capture (UTC): 2026-12-06T19:51:07.835129+00:00
+- Original HTTP response SHA-256: a37c2befeaf591879f7deebf75b16c4f1d7aa83ead1ff4972408ed267b81bcca
+- Original response bytes: 52446
+- Public scope checked (UTC): 2026-12-07T10:07:26.098904+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0266
+
+# Source reference WEB-0266
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/guide/social-implementation-roadmap
+- Original capture (UTC): 2026-12-06T19:51:08.060532+00:00
+- Original HTTP response SHA-256: b7f3711165b270f1129093ff58d5596536a721445641883542484be9f453ea7b
+- Original response bytes: 58637
+- Public scope checked (UTC): 2026-12-07T10:07:26.316998+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0267
+
+# Source reference WEB-0267
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/hidden-instruction-checker
+- Original capture (UTC): 2026-12-06T19:51:08.301228+00:00
+- Original HTTP response SHA-256: 07bb37fb472a86e742838eef2910134175a4b5fcb100a3879f16776fc7cd2b84
+- Original response bytes: 42998
+- Public scope checked (UTC): 2026-12-07T10:07:26.448766+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: true
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0268
+
+# Source reference WEB-0268
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/history/about
+- Original capture (UTC): 2026-12-06T19:51:08.746074+00:00
+- Original HTTP response SHA-256: 455faa822926cd661ae20de00e9fe183e8c1521cd061e6605567097353384ccb
+- Original response bytes: 41277
+- Public scope checked (UTC): 2026-12-07T10:07:26.633180+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0269
+
+# Source reference WEB-0269
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/history/ai-governance
+- Original capture (UTC): 2026-12-06T19:51:08.822141+00:00
+- Original HTTP response SHA-256: 1ad07276b9232af1268ea9a534b91aaa6b3c25949a1bd02455b3c1657f42692f
+- Original response bytes: 47503
+- Public scope checked (UTC): 2026-12-07T10:07:27.036199+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0270
+
+# Source reference WEB-0270
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/history/its-api
+- Original capture (UTC): 2026-12-06T19:51:08.988018+00:00
+- Original HTTP response SHA-256: 5f999b2cfc88948930a55ce94cbf8be856e1a9662a131c6866e76180d188f2ba
+- Original response bytes: 52588
+- Public scope checked (UTC): 2026-12-07T10:07:27.166878+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0271
+
+# Source reference WEB-0271
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/history/llm-safecontrol-profile
+- Original capture (UTC): 2026-12-06T19:51:09.133998+00:00
+- Original HTTP response SHA-256: 5f774eb78f431b413d411faf279afc66766c12e12e592b72b7b3e5fcda5d9040
+- Original response bytes: 34144
+- Public scope checked (UTC): 2026-12-07T10:07:27.287642+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0272
+
+# Source reference WEB-0272
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/history/poc-proposal
+- Original capture (UTC): 2026-12-06T19:51:09.460271+00:00
+- Original HTTP response SHA-256: 405d7753d9e6ab7fc0d16a8fea04c682a4330dca7e0fe69e5891d1bda078615b
+- Original response bytes: 46740
+- Public scope checked (UTC): 2026-12-07T10:07:27.757003+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0273
+
+# Source reference WEB-0273
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/history/safe-referral-gate
+- Original capture (UTC): 2026-12-06T19:51:09.661368+00:00
+- Original HTTP response SHA-256: 7736db6daef7e74776520a38ed020b47447e81796c193c35eebfdcfd6d90f0af
+- Original response bytes: 31930
+- Public scope checked (UTC): 2026-12-07T10:07:27.999138+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0274
+
+# Source reference WEB-0274
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/history/srg-architecture
+- Original capture (UTC): 2026-12-06T19:51:09.914184+00:00
+- Original HTTP response SHA-256: 4863e936d96dd9652fd8c76dbb9a0bc2906e8e47d67b6e2b3138795d3adc768b
+- Original response bytes: 32000
+- Public scope checked (UTC): 2026-12-07T10:07:28.255607+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0275
+
+# Source reference WEB-0275
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact
+- Original capture (UTC): 2026-12-06T19:51:10.116721+00:00
+- Original HTTP response SHA-256: f8297b3f4afcaaa0aded629448e53f7183df0ecd259868bdebe8ed89aceaf3d9
+- Original response bytes: 77457
+- Public scope checked (UTC): 2026-12-07T10:07:28.495230+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0276
+
+# Source reference WEB-0276
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/conformance-registry
+- Original capture (UTC): 2026-12-06T19:51:10.356894+00:00
+- Original HTTP response SHA-256: b8318462f4ac8af3bc9b720cbbc4064e475dc0792fa722f268315b80276c63d7
+- Original response bytes: 100955
+- Public scope checked (UTC): 2026-12-07T10:07:28.724913+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0277
+
+# Source reference WEB-0277
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/japanese-universal-credit
+- Original capture (UTC): 2026-12-06T19:51:10.566535+00:00
+- Original HTTP response SHA-256: 0c8d245dc95fff883d9efc3455b63faf99569498ecef37fd8a39f0342522bdd5
+- Original response bytes: 108670
+- Public scope checked (UTC): 2026-12-07T10:07:28.959389+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0278
+
+# Source reference WEB-0278
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/public-charter-license
+- Original capture (UTC): 2026-12-06T19:51:10.809835+00:00
+- Original HTTP response SHA-256: da085fd5b034a82e1be1c5c4f7d4929089b3481c52627761e011349107be2acf
+- Original response bytes: 99444
+- Public scope checked (UTC): 2026-12-07T10:07:29.233983+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0279
+
+# Source reference WEB-0279
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/release-gate
+- Original capture (UTC): 2026-12-06T19:51:11.067523+00:00
+- Original HTTP response SHA-256: 7e303452bc4f34691dff7fa4443091cdaabb669ef02ec09b5b6dacdf71042506
+- Original response bytes: 104629
+- Public scope checked (UTC): 2026-12-07T10:07:29.474079+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0280
+
+# Source reference WEB-0280
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/self-verification
+- Original capture (UTC): 2026-12-06T19:51:11.348979+00:00
+- Original HTTP response SHA-256: 1a64d76c22bfadec1bbe00f279ee5ef27146f6387413fdfcfd19bdb1865cabcb
+- Original response bytes: 100174
+- Public scope checked (UTC): 2026-12-07T10:07:29.907664+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0281
+
+# Source reference WEB-0281
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/support-proof
+- Original capture (UTC): 2026-12-06T19:51:11.527589+00:00
+- Original HTTP response SHA-256: ae34a9ba8122815d65eba24f37e37859d6fbd864e206a7a3131edaf1ecf0b59e
+- Original response bytes: 86219
+- Public scope checked (UTC): 2026-12-07T10:07:30.017478+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0282
+
+# Source reference WEB-0282
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/trust-dividend
+- Original capture (UTC): 2026-12-06T19:51:11.799523+00:00
+- Original HTTP response SHA-256: fb5559b968854660f97c2ea91e60e5a3b646bd65904c9b8c54992db0aa967c18
+- Original response bytes: 101656
+- Public scope checked (UTC): 2026-12-07T10:07:30.201994+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0283
+
+# Source reference WEB-0283
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/two-rail
+- Original capture (UTC): 2026-12-06T19:51:11.987184+00:00
+- Original HTTP response SHA-256: bc3bd0ae4fd334a6a70c98077ce55adeb8747d625f9f7a62b7fe78aa491fa87b
+- Original response bytes: 86663
+- Public scope checked (UTC): 2026-12-07T10:07:30.480949+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0284
+
+# Source reference WEB-0284
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/verified-web
+- Original capture (UTC): 2026-12-06T19:51:12.225069+00:00
+- Original HTTP response SHA-256: ab5c3d3279850475c1d0c42211e0fe0d6a806ab9058a2cc54e4fc4c5ac4b56cd
+- Original response bytes: 84777
+- Public scope checked (UTC): 2026-12-07T10:07:30.725808+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0285
+
+# Source reference WEB-0285
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/impact/zone-intelligence
+- Original capture (UTC): 2026-12-06T19:51:12.445605+00:00
+- Original HTTP response SHA-256: bef2a5418279d8cdcb8287e449515f7b7a3bf458c987bafc01420daae6782bdc
+- Original response bytes: 154654
+- Public scope checked (UTC): 2026-12-07T10:07:30.973103+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0286
+
+# Source reference WEB-0286
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/ip-portfolio
+- Original capture (UTC): 2026-12-06T19:51:12.705409+00:00
+- Original HTTP response SHA-256: ddce742d3de7904488bac04d8288bad044296d9b94c733b0c88f65356292aedf
+- Original response bytes: 75602
+- Public scope checked (UTC): 2026-12-07T10:07:31.038154+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/ip-portfolio", "status": "current", "successor": null, "valid_from": "2026-06-05T00:00:00Z", "valid_until": null, "verify_id": "C3-IP-PORTFOLIO-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0287
+
+# Source reference WEB-0287
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/its-api
+- Original capture (UTC): 2026-12-06T19:51:12.760907+00:00
+- Original HTTP response SHA-256: c1b683171acc8a93c9fb30c0a577307a93a8f2fb3b43ede39a60b4ae15bbbce4
+- Original response bytes: 76867
+- Public scope checked (UTC): 2026-12-07T10:07:31.435089+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0288
+
+# Source reference WEB-0288
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/kit/C3-WEB-ITS-API-0.1
+- Original capture (UTC): 2026-12-06T19:51:13.212394+00:00
+- Original HTTP response SHA-256: 06e7f8111a98ab2481df856e4f754bfbb32428eb952c129f31cb9a6eb642ea17
+- Original response bytes: 51258
+- Public scope checked (UTC): 2026-12-07T10:07:31.663130+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0289
+
+# Source reference WEB-0289
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/kit/ams-layered-eval-300
+- Original capture (UTC): 2026-12-06T19:51:13.486152+00:00
+- Original HTTP response SHA-256: c24d705e80939d7c7292616220732f93953c6651108ddba6b7e1eefc1593f3d5
+- Original response bytes: 87712
+- Public scope checked (UTC): 2026-12-07T10:07:31.803666+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0290
+
+# Source reference WEB-0290
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/kit/logos-gate-core-v0-1-trial-003-005
+- Original capture (UTC): 2026-12-06T19:51:13.655358+00:00
+- Original HTTP response SHA-256: 573893ea43198030728e4f80dfe75a596423b2f245a282101e15a7fbc3b3615d
+- Original response bytes: 62300
+- Public scope checked (UTC): 2026-12-07T10:07:31.964696+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0291
+
+# Source reference WEB-0291
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/legal/two-rail-rf-pledge
+- Original capture (UTC): 2026-12-06T19:51:13.904646+00:00
+- Original HTTP response SHA-256: 1b644074ae25c510ee34d7e83f5f1f392f90334dba3ee4b2a28a1133135d1637
+- Original response bytes: 62542
+- Public scope checked (UTC): 2026-12-07T10:07:32.451040+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (LEGAL_INSTRUMENT_REFERENCE). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+Legal instrument text intentionally not reproduced. At the original capture the RF pledge was an ineffective draft; refer to the canonical source for the current signed/dated instrument, if any.
+
+## SOURCE WEB-0292
+
+# Source reference WEB-0292
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/license
+- Original capture (UTC): 2026-12-06T19:51:14.228555+00:00
+- Original HTTP response SHA-256: 78f3b71055d3113fcb561cdcb6cba09b7059e548800996c08f23384ed9f12355
+- Original response bytes: 47783
+- Public scope checked (UTC): 2026-12-07T10:07:32.522382+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0293
+
+# Source reference WEB-0293
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/license/public-charter
+- Original capture (UTC): 2026-12-06T19:51:14.337589+00:00
+- Original HTTP response SHA-256: e11c8b315036706fa650db2ec1f35cde318a23d368bc3e82948ea5054bb8168d
+- Original response bytes: 53299
+- Public scope checked (UTC): 2026-12-07T10:07:32.892110+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0294
+
+# Source reference WEB-0294
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/logos-gate
+- Original capture (UTC): 2026-12-06T19:51:14.529537+00:00
+- Original HTTP response SHA-256: 37e37f0637fe5235c95bae3efff7d115a7e59124656f84d4f743f23fd54e8644
+- Original response bytes: 51801
+- Public scope checked (UTC): 2026-12-07T10:07:32.962848+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0295
+
+# Source reference WEB-0295
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/logos-protocol
+- Original capture (UTC): 2026-12-06T19:51:14.789868+00:00
+- Original HTTP response SHA-256: 4dadaf070408d79ee8d2a4bc77afd138a68d23ed44402a4b9b65be2761cde103
+- Original response bytes: 166814
+- Public scope checked (UTC): 2026-12-07T10:07:33.161370+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0296
+
+# Source reference WEB-0296
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/map
+- Original capture (UTC): 2026-12-06T19:51:15.007565+00:00
+- Original HTTP response SHA-256: 66a4a8eacbf906aaa93c57985fde34d9b26dafc85ac9465f0956e8175fcb880a
+- Original response bytes: 156461
+- Public scope checked (UTC): 2026-12-07T10:07:33.207587+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0297
+
+# Source reference WEB-0297
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/map/reference-probe
+- Original capture (UTC): 2026-12-06T19:51:15.214583+00:00
+- Original HTTP response SHA-256: 9cbe1c20c8a923d53159e7c184840b59935074f60b7a8d8d54f485d4841e4e13
+- Original response bytes: 41285
+- Public scope checked (UTC): 2026-12-07T10:07:33.432330+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0298
+
+# Source reference WEB-0298
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/partners
+- Original capture (UTC): 2026-12-06T19:51:15.385142+00:00
+- Original HTTP response SHA-256: 352f8927e9f23d352ec0ea81bb7d659ff2e36bff3c061d784a7798e10ede31c0
+- Original response bytes: 115866
+- Public scope checked (UTC): 2026-12-07T10:07:33.981246+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0299
+
+# Source reference WEB-0299
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/partners/guide
+- Original capture (UTC): 2026-12-06T19:51:15.458477+00:00
+- Original HTTP response SHA-256: dd1b7b1f92f524a1ca4d15f248c291be6d0e5930ae57d26c171addc189ae3237
+- Original response bytes: 84411
+- Public scope checked (UTC): 2026-12-07T10:07:34.071736+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0300
+
+# Source reference WEB-0300
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/poc-proposal
+- Original capture (UTC): 2026-12-06T19:51:16.001670+00:00
+- Original HTTP response SHA-256: 732e9092879c54cf827d739eeac3116f6ba8804844dd7a2fbc8ee501801c330b
+- Original response bytes: 85186
+- Public scope checked (UTC): 2026-12-07T10:07:34.260987+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0301
+
+# Source reference WEB-0301
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/red-team
+- Original capture (UTC): 2026-12-06T19:51:16.158172+00:00
+- Original HTTP response SHA-256: dbdc15e7ecc541160c535c3dda6924cdefe23b0cab72f329bdd24ee1c251e052
+- Original response bytes: 40763
+- Public scope checked (UTC): 2026-12-07T10:07:34.396109+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0302
+
+# Source reference WEB-0302
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/registry/conformance
+- Original capture (UTC): 2026-12-06T19:51:16.436462+00:00
+- Original HTTP response SHA-256: 7eb989c2117ac37e7669d0cd017b181a5f8f923b372babf70a072b8e789abe90
+- Original response bytes: 61151
+- Public scope checked (UTC): 2026-12-07T10:07:35.075828+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0303
+
+# Source reference WEB-0303
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/registry/release
+- Original capture (UTC): 2026-12-06T19:51:16.647219+00:00
+- Original HTTP response SHA-256: 6ac3f9b86153a9e8209f616fe59ca04e852ca585558a49cde0918a4adb2a2920
+- Original response bytes: 56217
+- Public scope checked (UTC): 2026-12-07T10:07:35.307651+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0305
+
+# Source reference WEB-0305
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/registry/supporter/example
+- Original capture (UTC): 2026-12-06T19:51:16.873147+00:00
+- Original HTTP response SHA-256: d638737e767886ab520ca42273f42fffb5c817e048658127ed6cd7c9c2ef8225
+- Original response bytes: 48764
+- Public scope checked (UTC): 2026-12-07T10:07:35.593756+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0306
+
+# Source reference WEB-0306
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/research-collaborators
+- Original capture (UTC): 2026-12-06T19:51:17.102688+00:00
+- Original HTTP response SHA-256: 7b388012ea58b045b3ee3521f29eb127f3ba68f3e380b409d8368e307fde4873
+- Original response bytes: 69645
+- Public scope checked (UTC): 2026-12-07T10:07:35.795254+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0307
+
+# Source reference WEB-0307
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/safe-referral-gate
+- Original capture (UTC): 2026-12-06T19:51:17.339696+00:00
+- Original HTTP response SHA-256: a0b313cbf2ea864ebe2a05624d4abdc4195231a689cdf4f8a4624204a68e6821
+- Original response bytes: 182916
+- Public scope checked (UTC): 2026-12-07T10:07:36.100728+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0308
+
+# Source reference WEB-0308
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/safe-referral-gate/architecture
+- Original capture (UTC): 2026-12-06T19:51:17.631595+00:00
+- Original HTTP response SHA-256: 2e0e986519aabb3d94514b7b1261e3c6630c5c338b098a4c1ed936c4cee21089
+- Original response bytes: 197712
+- Public scope checked (UTC): 2026-12-07T10:07:36.267227+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0309
+
+# Source reference WEB-0309
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/schemas/sgp/v0.1
+- Original capture (UTC): 2026-12-06T19:51:17.781394+00:00
+- Original HTTP response SHA-256: 190be5018c467eba199d0f49bded1799e3d974db49c3ccddb405f1c029dfeca7
+- Original response bytes: 46238
+- Public scope checked (UTC): 2026-12-07T10:07:36.470953+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0310
+
+# Source reference WEB-0310
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/signal-report
+- Original capture (UTC): 2026-12-06T19:51:18.030996+00:00
+- Original HTTP response SHA-256: d594da84494aaeafb70c97ae7c8388013a66206ee2ec7d200f823cc2fbc9a76b
+- Original response bytes: 122572
+- Public scope checked (UTC): 2026-12-07T10:07:36.591186+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0311
+
+# Source reference WEB-0311
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec
+- Original capture (UTC): 2026-12-06T19:51:18.305612+00:00
+- Original HTTP response SHA-256: 4f656e8ba458d8d6860488a2467c3faece5793e22485bfc6264c9e9e9c28afec
+- Original response bytes: 103488
+- Public scope checked (UTC): 2026-12-07T10:07:37.116350+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0312
+
+# Source reference WEB-0312
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/aax
+- Original capture (UTC): 2026-12-06T19:51:18.511682+00:00
+- Original HTTP response SHA-256: 5bc0173f9701ae9bf1ba4842ea11d704ab4fee3ff77910e3869fbbde08c2dd2a
+- Original response bytes: 46713
+- Public scope checked (UTC): 2026-12-07T10:07:37.308220+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/aax", "status": "current", "successor": null, "valid_from": "2026-04-09T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-AAX-01", "version": "0.1"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0313
+
+# Source reference WEB-0313
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/ams
+- Original capture (UTC): 2026-12-06T19:51:18.726127+00:00
+- Original HTTP response SHA-256: e13995d60f171637720811b6841594113855ebdd43c7b095caefe3d1ac11c80d
+- Original response bytes: 43194
+- Public scope checked (UTC): 2026-12-07T10:07:37.468456+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/ams", "status": "current", "successor": null, "valid_from": "2026-04-08T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-AMS-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0314
+
+# Source reference WEB-0314
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/echo-verify
+- Original capture (UTC): 2026-12-06T19:51:18.999248+00:00
+- Original HTTP response SHA-256: a368125feff1a5264c798e50fbeb29377bd4375d2f1d4288e8b887a449011dd7
+- Original response bytes: 81931
+- Public scope checked (UTC): 2026-12-07T10:07:37.831067+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/echo-verify", "status": "current", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-EV-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0315
+
+# Source reference WEB-0315
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/gvd-bridge
+- Original capture (UTC): 2026-12-06T19:51:19.186250+00:00
+- Original HTTP response SHA-256: 9a8d6ed6d7b072c3eb85b7544b84c62478e08d7cdc5448bb1dbcf017be043a17
+- Original response bytes: 58075
+- Public scope checked (UTC): 2026-12-07T10:07:38.097014+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/gvd-bridge", "status": "current", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-GB-01", "version": "0.1"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0316
+
+# Source reference WEB-0316
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/its
+- Original capture (UTC): 2026-12-06T19:51:19.411684+00:00
+- Original HTTP response SHA-256: 91419f573e8cc8c38b9d0bcb07aa7d0a4bbed61123e8240897f6466571d26973
+- Original response bytes: 66518
+- Public scope checked (UTC): 2026-12-07T10:07:38.178542+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/its", "status": "current", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-ITS-01", "version": "0.11"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0317
+
+# Source reference WEB-0317
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/ix
+- Original capture (UTC): 2026-12-06T19:51:19.650809+00:00
+- Original HTTP response SHA-256: 328db96206d27233d6947f18591b363d4c07efe598e7939874263fbf74d338c9
+- Original response bytes: 55528
+- Public scope checked (UTC): 2026-12-07T10:07:38.420801+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/ix", "status": "current", "successor": null, "valid_from": "2025-11-11T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-IX-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0318
+
+# Source reference WEB-0318
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/llm-safecontrol-profile
+- Original capture (UTC): 2026-12-06T19:51:19.781103+00:00
+- Original HTTP response SHA-256: 54b9a4926bc6776e6a73ae6b08d3f19066738257379c6afbdec1249c81c45b2c
+- Original response bytes: 116544
+- Public scope checked (UTC): 2026-12-07T10:07:38.670305+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"draft_label": "living-draft", "path": "/spec/llm-safecontrol-profile", "status": "current", "successor": null, "valid_from": "2026-04-17T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-LLM-SAFECONTROL-PROFILE-0.1", "version": "0.1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0319
+
+# Source reference WEB-0319
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/mil
+- Original capture (UTC): 2026-12-06T19:51:20.111476+00:00
+- Original HTTP response SHA-256: f5d89c9eaa05e4b57bba6659fe40640b9d07ef2dad9241a660200b5e6f7459db
+- Original response bytes: 44676
+- Public scope checked (UTC): 2026-12-07T10:07:38.927187+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0320
+
+# Source reference WEB-0320
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/mil-decision-packet-profile
+- Original capture (UTC): 2026-12-06T19:51:20.392123+00:00
+- Original HTTP response SHA-256: 9b7b5ca2acecf0af3b3bac5ce61ab7944893f4182ea10084d064a6b578dfd169
+- Original response bytes: 89545
+- Public scope checked (UTC): 2026-12-07T10:07:39.178341+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"draft_label": "evaluation-profile", "path": "/spec/mil-decision-packet-profile", "status": "current", "successor": null, "valid_from": "2026-06-30T00:00:00+09:00", "valid_until": null, "verify_id": "MIL-DP-PROFILE", "version": "0.1"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0321
+
+# Source reference WEB-0321
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/minimil
+- Original capture (UTC): 2026-12-06T19:51:20.561492+00:00
+- Original HTTP response SHA-256: 6307acbcb7029559a9a1e2e00e4dd01466da362422ba43f15feac99873cb2525
+- Original response bytes: 42895
+- Public scope checked (UTC): 2026-12-07T10:07:39.415710+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/minimil", "status": "current", "successor": null, "valid_from": "2026-04-08T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-MIL-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0322
+
+# Source reference WEB-0322
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/ndf
+- Original capture (UTC): 2026-12-06T19:51:20.847495+00:00
+- Original HTTP response SHA-256: 20e6656f68b22c38232ab81218af0c2f2b937e37e102f1ea158ae633b2e1b125
+- Original response bytes: 46533
+- Public scope checked (UTC): 2026-12-07T10:07:39.694485+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/ndf", "status": "current", "successor": null, "valid_from": "2026-04-09T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-NDF-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0323
+
+# Source reference WEB-0323
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/persona-architecture
+- Original capture (UTC): 2026-12-06T19:51:21.036222+00:00
+- Original HTTP response SHA-256: 23e500ff141d110e06d38fc052602973f6485422215db3790eaf37a5c139ab15
+- Original response bytes: 56976
+- Public scope checked (UTC): 2026-12-07T10:07:39.876073+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/persona-architecture", "status": "current", "successor": null, "valid_from": "2026-04-08T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-PERSONA-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0324
+
+# Source reference WEB-0324
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/reason-codes
+- Original capture (UTC): 2026-12-06T19:51:21.288102+00:00
+- Original HTTP response SHA-256: 5ae6720bc563829d461e3f5041957fcd949e8f03e65ed618b126e94a079f2fb7
+- Original response bytes: 71704
+- Public scope checked (UTC): 2026-12-07T10:07:40.361510+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/reason-codes", "status": "current", "successor": null, "valid_from": "2026-04-13T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-REASON-CODES-0.1", "version": "0.1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0325
+
+# Source reference WEB-0325
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/rfd
+- Original capture (UTC): 2026-12-06T19:51:21.494160+00:00
+- Original HTTP response SHA-256: 1566db4e244fcd108016a3d1739978a1417d97d6481b422ad6aa53481dd78825
+- Original response bytes: 57857
+- Public scope checked (UTC): 2026-12-07T10:07:40.436611+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/rfd", "status": "current", "successor": null, "valid_from": "2025-10-27T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-RFD-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0326
+
+# Source reference WEB-0326
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/s7-national-standard
+- Original capture (UTC): 2026-12-06T19:51:21.718872+00:00
+- Original HTTP response SHA-256: 02669a5ea33abb4b0f3be665d07dbc8ecb8707dfd43d6ec24731511fb0675c60
+- Original response bytes: 43283
+- Public scope checked (UTC): 2026-12-07T10:07:40.563608+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/s7-national-standard", "status": "current", "successor": null, "valid_from": "2026-04-09T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-S7-01", "version": "0.1"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0327
+
+# Source reference WEB-0327
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/stage-bridge-s5
+- Original capture (UTC): 2026-12-06T19:51:22.017410+00:00
+- Original HTTP response SHA-256: d308b1c80714f2fb97131d3d1c6c59cafe394da4ebb7d7f41f7bf96e54cb4066
+- Original response bytes: 43464
+- Public scope checked (UTC): 2026-12-07T10:07:40.829018+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/stage-bridge-s5", "status": "current", "successor": null, "valid_from": "2026-02-27T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-S5-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0328
+
+# Source reference WEB-0328
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/topological-gatekeeper
+- Original capture (UTC): 2026-12-06T19:51:22.201907+00:00
+- Original HTTP response SHA-256: 2b15592c7c076be847b51b3de90bc56f5c492c7c3e9252e572b4cc31d5409c50
+- Original response bytes: 69139
+- Public scope checked (UTC): 2026-12-07T10:07:41.077087+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/topological-gatekeeper", "status": "current", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-TG-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0330
+
+# Source reference WEB-0330
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/two-rail-kernel
+- Original capture (UTC): 2026-12-06T19:51:22.660724+00:00
+- Original HTTP response SHA-256: 82664394467904436a3b550c33fda51e11f94042dc97cc8d3f1718c559e91e2f
+- Original response bytes: 97185
+- Public scope checked (UTC): 2026-12-07T10:07:41.348756+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"draft_label": "公開カーネル草案 v0.1", "path": "/spec/two-rail-kernel", "status": "current", "successor": null, "valid_from": "2026-06-24T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-TR-KERNEL-01", "version": "0.1"}, {"authority_locale": "ja", "authority_mode": "ja_primary", "declared_state": "CURRENT_SYNCHRONIZED", "document_lineage_id": "C3-SPEC-TR-KERNEL-01", "effective_state": "CURRENT_SYNCHRONIZED", "locale": "ja", "semantic_revision": "sr-0.1.0", "status": "CURRENT_SYNCHRONIZED", "translation_group_id": "tg-two-rail-kernel"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0331
+
+# Source reference WEB-0331
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/uc
+- Original capture (UTC): 2026-12-06T19:51:22.880910+00:00
+- Original HTTP response SHA-256: fff66b2f5b6408de4f5cc5f9af63f1c4e3adfd58dcd65a3994aae2ade9098c1c
+- Original response bytes: 60810
+- Public scope checked (UTC): 2026-12-07T10:07:41.583430+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/uc", "status": "current", "successor": null, "valid_from": "2026-04-08T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-UC-01", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0332
+
+# Source reference WEB-0332
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/verified-response-layer
+- Original capture (UTC): 2026-12-06T19:51:23.106995+00:00
+- Original HTTP response SHA-256: daf67b1ae4e7581fa18073d87ccec32cc54ba15f179034763ef2bc63ac5109d1
+- Original response bytes: 76169
+- Public scope checked (UTC): 2026-12-07T10:07:41.659742+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0333
+
+# Source reference WEB-0333
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/spec/verified-web
+- Original capture (UTC): 2026-12-06T19:51:23.318157+00:00
+- Original HTTP response SHA-256: 0b97e21f77c66332608c81b27f70ce6cf45490c5d13ff0f67f2b3b29f6f07976
+- Original response bytes: 112376
+- Public scope checked (UTC): 2026-12-07T10:07:41.944212+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/spec/verified-web", "status": "current", "successor": null, "valid_from": "2026-04-07T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-VW-01", "version": "1.0"}, {"authority_locale": "ja", "authority_mode": "ja_primary", "declared_state": "CURRENT_SYNCHRONIZED", "document_lineage_id": "C3-SPEC-VW-01", "effective_state": "CURRENT_SYNCHRONIZED", "locale": "ja", "semantic_revision": "sr-0.1.0", "status": "CURRENT_SYNCHRONIZED", "translation_group_id": "tg-verified-web"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0334
+
+# Source reference WEB-0334
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/start
+- Original capture (UTC): 2026-12-06T19:51:23.576336+00:00
+- Original HTTP response SHA-256: 951d966b157a6829b61d36c36f8794e1d7f573a9218abbe8621c8141c7c4d81d
+- Original response bytes: 73537
+- Public scope checked (UTC): 2026-12-07T10:07:41.970955+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0335
+
+# Source reference WEB-0335
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/support
+- Original capture (UTC): 2026-12-06T19:51:23.798142+00:00
+- Original HTTP response SHA-256: 83deae4762b6746a822f5d95d7db13ea550d7741ba87f9176cd18e3f72ee7a3f
+- Original response bytes: 61815
+- Public scope checked (UTC): 2026-12-07T10:07:42.522265+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0336
+
+# Source reference WEB-0336
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/trust-dividend
+- Original capture (UTC): 2026-12-06T19:51:24.038410+00:00
+- Original HTTP response SHA-256: f0ce06b312cc9645f21cd49f431f3a83a057da3c304f272437a826ad7cb6dc28
+- Original response bytes: 55100
+- Public scope checked (UTC): 2026-12-07T10:07:42.775127+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0337
+
+# Source reference WEB-0337
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/two-rail
+- Original capture (UTC): 2026-12-06T19:51:24.269220+00:00
+- Original HTTP response SHA-256: b0a5af59d808ba5f90da7835b15e29a0b4359489235317b86c6246a5bdc9fe87
+- Original response bytes: 128689
+- Public scope checked (UTC): 2026-12-07T10:07:43.032555+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0338
+
+# Source reference WEB-0338
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/updates
+- Original capture (UTC): 2026-12-06T19:51:24.530333+00:00
+- Original HTTP response SHA-256: 8ec0b8163b8251bbbbffb99358c27579d07c6d29ce4b2328db20d5f76288c3ac
+- Original response bytes: 265543
+- Public scope checked (UTC): 2026-12-07T10:07:43.162380+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0339
+
+# Source reference WEB-0339
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/C3-CAV-2026-0001
+- Original capture (UTC): 2026-12-06T19:51:24.725063+00:00
+- Original HTTP response SHA-256: cb0ec944d27e9468617ab1a8fe70a988b51bf0de645f1ec7212e7549cb523b7a
+- Original response bytes: 80643
+- Public scope checked (UTC): 2026-12-07T10:07:43.508236+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0340
+
+# Source reference WEB-0340
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/C3-CAV-2026-0002
+- Original capture (UTC): 2026-12-06T19:51:24.848376+00:00
+- Original HTTP response SHA-256: 19eefc5bbedff3f88dbe59cc468146fb44e1b583b252b13fcb9332a998659275
+- Original response bytes: 82380
+- Public scope checked (UTC): 2026-12-07T10:07:43.609629+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0341
+
+# Source reference WEB-0341
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/about
+- Original capture (UTC): 2026-12-06T19:51:24.951121+00:00
+- Original HTTP response SHA-256: 19c322f51574f851ccc673cf3d07fcb6eed92ce54020ddd98823c2499eb36f6f
+- Original response bytes: 35109
+- Public scope checked (UTC): 2026-12-07T10:07:43.847884+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0342
+
+# Source reference WEB-0342
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/ai-governance
+- Original capture (UTC): 2026-12-06T19:51:25.735020+00:00
+- Original HTTP response SHA-256: 2bd243b4b755f7b4c7237f6a59bdbeaaecf03925a67785bb103e0f664ce75245
+- Original response bytes: 60248
+- Public scope checked (UTC): 2026-12-07T10:07:44.315657+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/verify/ai-governance", "status": "current", "successor": null, "valid_from": "2026-04-13T00:00:00Z", "valid_until": null, "verify_id": "C3-WEB-AI-GOVERNANCE-0.1", "version": "0.1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0343
+
+# Source reference WEB-0343
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0001
+- Original capture (UTC): 2026-12-06T19:51:25.741039+00:00
+- Original HTTP response SHA-256: 4b854c496783c84f707aa4dd95fc1f2645c4319bda42f8d572c7f9d27d097635
+- Original response bytes: 68580
+- Public scope checked (UTC): 2026-12-07T10:07:44.477497+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0344
+
+# Source reference WEB-0344
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0002
+- Original capture (UTC): 2026-12-06T19:51:25.836576+00:00
+- Original HTTP response SHA-256: 10e5798f114d5ff538115aeb836ebe620045a0bc20baf9bf777fe95ac2c12fa3
+- Original response bytes: 74290
+- Public scope checked (UTC): 2026-12-07T10:07:44.737789+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0345
+
+# Source reference WEB-0345
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/download/phase0-poc-consideration
+- Original capture (UTC): 2026-12-06T19:51:26.136601+00:00
+- Original HTTP response SHA-256: 2d1ffe017bf2eeb1ca28794ae5ca7ad1d5e8c86d1cda87f5a9407176a1968755
+- Original response bytes: 54666
+- Public scope checked (UTC): 2026-12-07T10:07:44.903140+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0346
+
+# Source reference WEB-0346
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/example
+- Original capture (UTC): 2026-12-06T19:51:26.341053+00:00
+- Original HTTP response SHA-256: 85f8568f272ce6b58140c285823053f3ec43fdd96e5becb0b1ec27fe41f691d0
+- Original response bytes: 109321
+- Public scope checked (UTC): 2026-12-07T10:07:45.223405+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/verify/example", "status": "current", "successor": null, "valid_from": "2024-01-15T00:00:00Z", "valid_until": null, "verify_id": "C3-VERIFY-EX-001", "version": "1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0347
+
+# Source reference WEB-0347
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/external-reproduction/C3-EXR-2026-0001
+- Original capture (UTC): 2026-12-06T19:51:26.467486+00:00
+- Original HTTP response SHA-256: b863de96b20aa10ed2b46eccc760077aa25483d11bfc0fcd09e82785e85e32ca
+- Original response bytes: 75912
+- Public scope checked (UTC): 2026-12-07T10:07:45.460208+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0348
+
+# Source reference WEB-0348
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/its-api
+- Original capture (UTC): 2026-12-06T19:51:26.656747+00:00
+- Original HTTP response SHA-256: 6c44ec435490417bf1de20e0e30142142d39e23dac9def51af9dbda76c8e58ab
+- Original response bytes: 65470
+- Public scope checked (UTC): 2026-12-07T10:07:45.652133+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/verify/its-api", "status": "current", "successor": null, "valid_from": "2026-04-24T00:00:00Z", "valid_until": null, "verify_id": "C3-ITS-API-0.5", "version": "0.5.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0349
+
+# Source reference WEB-0349
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/llm-safecontrol-profile
+- Original capture (UTC): 2026-12-06T19:51:27.300839+00:00
+- Original HTTP response SHA-256: a460e97daaf8b39ebdf44cd91faa17a08e59b1fe1d42bc7c4b48020605747927
+- Original response bytes: 39866
+- Public scope checked (UTC): 2026-12-07T10:07:45.869232+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/verify/llm-safecontrol-profile", "status": "current", "successor": null, "valid_from": "2026-04-17T00:00:00Z", "valid_until": null, "verify_id": "C3-SPEC-LLM-SAFECONTROL-PROFILE-0.1", "version": "0.1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0350
+
+# Source reference WEB-0350
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/poc-proposal
+- Original capture (UTC): 2026-12-06T19:51:27.331903+00:00
+- Original HTTP response SHA-256: 69ae72ccef3ab878ac467ada19c7eb25c563b52da99196adfa726c0dd6b71d77
+- Original response bytes: 59306
+- Public scope checked (UTC): 2026-12-07T10:07:46.023266+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"path": "/verify/poc-proposal", "status": "current", "successor": null, "valid_from": "2026-04-13T00:00:00Z", "valid_until": null, "verify_id": "C3-WEB-POC-PROPOSAL-0.1", "version": "0.1.0"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0351
+
+# Source reference WEB-0351
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/safe-referral-gate
+- Original capture (UTC): 2026-12-06T19:51:27.485824+00:00
+- Original HTTP response SHA-256: bc1a1874f19a81fefeb38c5e42fbc13f255d561761e6a0a630d657a6181e0e5a
+- Original response bytes: 34034
+- Public scope checked (UTC): 2026-12-07T10:07:46.208556+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0352
+
+# Source reference WEB-0352
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/srg-architecture
+- Original capture (UTC): 2026-12-06T19:51:27.722659+00:00
+- Original HTTP response SHA-256: 22bba4a60eed6bd0a76283c51d97ea04c1728158e000c612daf78fee4e72aab6
+- Original response bytes: 33946
+- Public scope checked (UTC): 2026-12-07T10:07:46.626268+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0353
+
+# Source reference WEB-0353
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/two-rail
+- Original capture (UTC): 2026-12-06T19:51:27.939034+00:00
+- Original HTTP response SHA-256: 2bd3da249427967ef5548f4777823279864876e589dd46071c7fc56a94689887
+- Original response bytes: 75234
+- Public scope checked (UTC): 2026-12-07T10:07:46.707315+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): [{"draft_label": "self-replay 検証の実例 v0.1", "path": "/verify/two-rail", "status": "current", "successor": null, "valid_from": "2026-06-24T00:00:00Z", "valid_until": null, "verify_id": "C3-VERIFY-TR-01", "version": "0.1"}]
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.
+
+## SOURCE WEB-0354
+
+# Source reference WEB-0354
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/verify/verified-response-layer
+- Original capture (UTC): 2026-12-06T19:51:28.189669+00:00
+- Original HTTP response SHA-256: 417c720fd46f8a5c803db2307fb8f657b35e9d9d598291a2ba77f165a3ab001a
+- Original response bytes: 50812
+- Public scope checked (UTC): 2026-12-07T10:07:47.136414+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: false
+- Extracted text match against capture: true
+- Language: ja
+- Published metadata at original capture (not newly issued): []
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (SITE_BODY_RIGHTS_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.

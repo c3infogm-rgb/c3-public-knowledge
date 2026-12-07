@@ -1,0 +1,2086 @@
+{
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 1170,
+      "path": "docs/en/about/index.md",
+      "sha256": "05ba7e0a421d883035a0f53f70d7f8f9f2146f0fc4a0bc7086ab009b404a8441"
+    },
+    {
+      "bytes": 1157,
+      "path": "docs/en/ai/answer/index.md",
+      "sha256": "7c4b7d51f7302ce6cade8fe4b42129e540f1713dfdec6f00a9831c84e8e16021"
+    },
+    {
+      "bytes": 1174,
+      "path": "docs/en/ai-governance/index.md",
+      "sha256": "6ff4cb1d09534f225f5e7d9030334f82f1d991e8a9442ea4dbe9c2914ec0dc4b"
+    },
+    {
+      "bytes": 1215,
+      "path": "docs/en/answers/agent-deployment-checklist/index.md",
+      "sha256": "39a95c332cb291ad7e83ba189bf2e47630e9ba54929c0da57530b6c5d114f97c"
+    },
+    {
+      "bytes": 1203,
+      "path": "docs/en/answers/ai-accountability-design/index.md",
+      "sha256": "6a8bb6f4b5a3b59924b30c24cf8f29f909cf26c766a6c203e6ce55b53d633e14"
+    },
+    {
+      "bytes": 1193,
+      "path": "docs/en/answers/ai-agent-audit-logs/index.md",
+      "sha256": "326676ffcecd9d4fde5611a346aebbf519673f2501217443f4e0f64e74d4af70"
+    },
+    {
+      "bytes": 1221,
+      "path": "docs/en/answers/ai-search-company-site-design/index.md",
+      "sha256": "705e8f7973efe1f6f85b3dede4de0f1d34afa414f04cd171528bfaba25da12b2"
+    },
+    {
+      "bytes": 1211,
+      "path": "docs/en/answers/approval-gated-agent-actions/index.md",
+      "sha256": "855933123cb7f1466cb228b97d1c184efb43e694856fbf1f8fa2e42028d7a61d"
+    },
+    {
+      "bytes": 1237,
+      "path": "docs/en/answers/can-ai-answer-high-risk-consultations/index.md",
+      "sha256": "25a0ab660108df47ba09bf15109c15a8f462cd0d55ceb53a0f7ac3ac7bdef134"
+    },
+    {
+      "bytes": 1221,
+      "path": "docs/en/answers/fix-company-info-in-ai-search/index.md",
+      "sha256": "d6bf52a86fe2223e1ce38aa1c0644d8463b1e97916b96aed1b847ee005f4c4d8"
+    },
+    {
+      "bytes": 1203,
+      "path": "docs/en/answers/genai-internal-rules/index.md",
+      "sha256": "99087570575adfa8dc332fb5a5371ac3a57ec967c78e9ddb24c0cc0f3a60ee5c"
+    },
+    {
+      "bytes": 1203,
+      "path": "docs/en/answers/genai-release-review/index.md",
+      "sha256": "2dabdf069676c8d9661ad99bdec84679bfe238481daae60f3beef9a5d3387d98"
+    },
+    {
+      "bytes": 1205,
+      "path": "docs/en/answers/how-to-write-llms-txt/index.md",
+      "sha256": "c60e4f068223a90ad639f5abe5a07cb7a224700c7db3447b347b73ac72519dde"
+    },
+    {
+      "bytes": 1203,
+      "path": "docs/en/answers/human-handoff-conditions/index.md",
+      "sha256": "5ff8d05d1b786405780142e22961beae50e4d03efd81cde794de8685b8a18f70"
+    },
+    {
+      "bytes": 1168,
+      "path": "docs/en/answers/index.md",
+      "sha256": "f316bd3faa4e1ece4b7628187cd920667aa51403fc501f66265ae0d8ba6c9808"
+    },
+    {
+      "bytes": 1205,
+      "path": "docs/en/answers/is-llms-txt-necessary/index.md",
+      "sha256": "04a064620a1e3232c7a75347fdbf42114aa92d54779f038b4d02cb71c394a4b8"
+    },
+    {
+      "bytes": 1209,
+      "path": "docs/en/answers/official-answer-surface/index.md",
+      "sha256": "70f109a29106ba90b6b69158c113ee260cb3b3e4bb48c2e27d12fe727d8d4bda"
+    },
+    {
+      "bytes": 1201,
+      "path": "docs/en/answers/replay-ai-decisions/index.md",
+      "sha256": "a796873788fac4a86a294c106827353ab78ff2c679ed2460cc1fbe3c69e85799"
+    },
+    {
+      "bytes": 1183,
+      "path": "docs/en/answers/stop-ai-agents/index.md",
+      "sha256": "5f42d8a1600434796a92a18e045af98be483c7c3a5674fc8431a990a0c134e85"
+    },
+    {
+      "bytes": 1207,
+      "path": "docs/en/answers/verifiable-llm-answers/index.md",
+      "sha256": "f9306f0e7f7dc2f20184353239dbc549186ac989a67aba72f8a559d40137cdfa"
+    },
+    {
+      "bytes": 1183,
+      "path": "docs/en/answers/what-is-c3/index.md",
+      "sha256": "ed451edc19fe77641a1cb3b07b6b12fe2a33febbb0a9fe438a8aaf8a9db529e1"
+    },
+    {
+      "bytes": 1205,
+      "path": "docs/en/answers/what-is-llmo-measures/index.md",
+      "sha256": "6e313c87e8f552a9c71cb6814ccaa520aac3eb7e23e38f75b2fb784b2e56081b"
+    },
+    {
+      "bytes": 1203,
+      "path": "docs/en/answers/what-is-verified-web/index.md",
+      "sha256": "5462bccaa0e0b03c8784bad0581b9fd77a2ea4062b6869f85bc24bf28e701449"
+    },
+    {
+      "bytes": 1203,
+      "path": "docs/en/answers/zero-trust-for-ai-agents/index.md",
+      "sha256": "d46f34ac6fc7eea02538f505824902a29e7790fd04d11da6b99d85d3659e371e"
+    },
+    {
+      "bytes": 1224,
+      "path": "docs/en/blog/2026-04-24-manufacturing-ai-agent/index.md",
+      "sha256": "6a0cfd825e57ee0b5328b46a6be164eca2ead7f6c463de81a670ab13dac3eedd"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-04-25/index.md",
+      "sha256": "2f98dc07382805c70f24bd0f1b2e30a57c8c998b6dd137f1f13f4888ce2a174a"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-04-26/index.md",
+      "sha256": "7583ae10b9e8f4ce5e835e864b09a8fd684e79cf26fe6f909c1d0eb84f464daa"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-04-27/index.md",
+      "sha256": "5da4403cb7aec76e1a7e2afc1d5504634c63c0548822958cb84d4e1d9d9b7f5b"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-04-28/index.md",
+      "sha256": "638daa5af4f2de788bd80d1f0617bdebecbe738f8c83622c8579bb3b565ee7d4"
+    },
+    {
+      "bytes": 1238,
+      "path": "docs/en/blog/2026-04-28-quantum-ai-terrain-navigation/index.md",
+      "sha256": "43a0100f94da0f6e2df9bebe4a687b23d7b214c5e293a0543261eb4480572faf"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-04-29/index.md",
+      "sha256": "f4e7979b62e0fb0520d74dabbb5feb5fa81d569e675ad9a91749fcbe7f9fdc0e"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-04-30/index.md",
+      "sha256": "a2d4d65f2903a98ec22a720c5ae67ca75d26392b53da253fcfd3d9d2b37d7286"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-01/index.md",
+      "sha256": "3ef05d00d31d22b83f268feaeb5a240fb33979236f35a9ff0be5534744f94293"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-02/index.md",
+      "sha256": "36405cf271eee140bc02629b413570d825eacc0ec738a2f144418829d3243755"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-03/index.md",
+      "sha256": "12619d348d1033b1317b2d89d14741d1eb3c36eb56afa73a40c942c40f150194"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-04/index.md",
+      "sha256": "e4f6dd65ddc1ff0379b195f1d855e55ba47d95972f100e0ce62a21f64abcbc95"
+    },
+    {
+      "bytes": 1208,
+      "path": "docs/en/blog/2026-05-04-logos-gate-trial-003/index.md",
+      "sha256": "3f29f43be48602160cffeb1a6a4ae533bfca07918a49c526de010cf756e16ac0"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-05/index.md",
+      "sha256": "98c0ba279d874e161d916fd124dd6bb84c0a323b914af217e4d49cef9ef1092d"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-06/index.md",
+      "sha256": "23756e745861916902124ddfac67c81be47de50bd898f10b1aa7c39b07f66a5f"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-07/index.md",
+      "sha256": "bd208cbb87e069baadb89051fd36bb3328d0dfa6153257e76fb68fd1bda5cc8e"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-18/index.md",
+      "sha256": "2cfa713202f3f502323db6c15ae67f634a37008e4547bba911dace777efe8c70"
+    },
+    {
+      "bytes": 1180,
+      "path": "docs/en/blog/2026-05-18b/index.md",
+      "sha256": "20b6e8bb3a9ba01e340db1623fd67c1799eaed87a559b01795d7ffa819d167c0"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-19/index.md",
+      "sha256": "a0f2da3be5fe5d144fe525997a01ef3f3047e824eea74c8fa153b0f660758de5"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/blog/2026-05-20/index.md",
+      "sha256": "acb92abfa63d36027d24ddead9ead27f03ef7988a2616cec873b6889a708a6bc"
+    },
+    {
+      "bytes": 1199,
+      "path": "docs/en/blog/2026-06-04-srg-ai-kindness/index.md",
+      "sha256": "b2ebae8ff887f4f897d53f25d21afa357cf567fa36e74478c12ad39c65709715"
+    },
+    {
+      "bytes": 1220,
+      "path": "docs/en/blog/2026-06-19-llmo-official-reference-design/index.md",
+      "sha256": "edf78ed0e4ee1453fea4a0bbe3e5bde9ca4fc0a9db45e3be0da3db4715b801df"
+    },
+    {
+      "bytes": 1218,
+      "path": "docs/en/blog/2026-07-03-ai-agent-permission-stages/index.md",
+      "sha256": "06a65d6bcef2cae4e236ade988f206a02163faf7d04d2c2a563053930158fda9"
+    },
+    {
+      "bytes": 1222,
+      "path": "docs/en/blog/2026-07-21-two-rail-prove-without-revealing/index.md",
+      "sha256": "dfd4f3de6c2d94eb5befc2285584210be312ebf015540e265ea9e4bd62bacb32"
+    },
+    {
+      "bytes": 1224,
+      "path": "docs/en/blog/2026-07-22-two-rail-structural-inconsistency/index.md",
+      "sha256": "ad60adeb82c838d15df517383cb123aa715be2d696d3417522b872674a934b1a"
+    },
+    {
+      "bytes": 1219,
+      "path": "docs/en/blog/2026-09-29-ai-delegation-work-completion/index.md",
+      "sha256": "b37e0a62b23ebd708fcdcd033b3ab12ae4ea0f32611fc12b54c86376b007ccc6"
+    },
+    {
+      "bytes": 1162,
+      "path": "docs/en/blog/index.md",
+      "sha256": "2084e9e2ee5aba97112f8139557f69281473b36e5a5642c70c39cd88c7a3ba8a"
+    },
+    {
+      "bytes": 1200,
+      "path": "docs/en/blog/mythos-logos-gate-v05/index.md",
+      "sha256": "b612f03995ed6ee54075e37bdcf2d28b11a929b1a6e89f75c091d2ea24d08b6e"
+    },
+    {
+      "bytes": 1170,
+      "path": "docs/en/blog/series/index.md",
+      "sha256": "61cb85a1a352dcaacad9395540dd7743a2323593f587f118e1d063ac9373b883"
+    },
+    {
+      "bytes": 1192,
+      "path": "docs/en/concept/ai-readable-assets/index.md",
+      "sha256": "1c0cedd8163024558c51c881318a2dd0ccae8d30ca8f714cc35caadd0b6947d9"
+    },
+    {
+      "bytes": 1179,
+      "path": "docs/en/conformance/index.md",
+      "sha256": "4a76ff2d3d9d5910efd2523f94925c966b27ad707d973b9dd42a54e4a7d6f667"
+    },
+    {
+      "bytes": 1171,
+      "path": "docs/en/control-api-pack/index.md",
+      "sha256": "9d060c4017fb26416e339b3536413bd0783fc633bf5fab6217232b11bb5242c7"
+    },
+    {
+      "bytes": 1200,
+      "path": "docs/en/control-assurance/index.md",
+      "sha256": "782262b725d9fbe5564b72deff3a7320eb424c07b9c70ada0b41b24d4416b95a"
+    },
+    {
+      "bytes": 1210,
+      "path": "docs/en/control-assurance/limited-check/index.md",
+      "sha256": "08a45b13d070533643758760fad4c1c03da70304e767770e971829f339e08f74"
+    },
+    {
+      "bytes": 1244,
+      "path": "docs/en/control-assurance/review-samples/anthropic-claude-agent-sdk-hooks/index.md",
+      "sha256": "8dd10e3754e9b7a7d2ac6d80a07b4abe403fe9e8d6cf75a406d9f34d9b504656"
+    },
+    {
+      "bytes": 1243,
+      "path": "docs/en/control-assurance/review-samples/microsoft-agent-framework-email/index.md",
+      "sha256": "6113285f3dc68258e69220b3a16801383a15308089ae34f2740f3d556d876278"
+    },
+    {
+      "bytes": 1196,
+      "path": "docs/en/control-assurance/small-check/index.md",
+      "sha256": "39a232006dff0b94521f6a88c80bac919589f9812fc5c799e949310dcae398b4"
+    },
+    {
+      "bytes": 1168,
+      "path": "docs/en/definition/byov/index.md",
+      "sha256": "79a0c0f48686ba1bb478313fd8a7bc0358e60c3a5864387d9c79eab921639e62"
+    },
+    {
+      "bytes": 1174,
+      "path": "docs/en/definition/c3/index.md",
+      "sha256": "2b4d1edc695ac319dd05ad4031d205c0083d0c1fb322460fc72aff4f09688fc7"
+    },
+    {
+      "bytes": 1173,
+      "path": "docs/en/definition/index.md",
+      "sha256": "b7e1538372996cd03fbb40bc7e50bf8575f5d6637a440221d93fb72d5c86314d"
+    },
+    {
+      "bytes": 1198,
+      "path": "docs/en/definition/two-rail/index.md",
+      "sha256": "6b540cf7a30b12e59164e17ad53ea0f8b4f078b49231d43504ce3115eafa746a"
+    },
+    {
+      "bytes": 1193,
+      "path": "docs/en/definition/verify-id/index.md",
+      "sha256": "b1cd5073ef31408b69825d2a932307b6a353e217e23867df858d05a5c9a56e08"
+    },
+    {
+      "bytes": 1164,
+      "path": "docs/en/demo/idf/index.md",
+      "sha256": "95e2a058ab7d7ad3fbdeb21ab29ef6e450fe82edd1a19971a415d236ae5abd85"
+    },
+    {
+      "bytes": 1182,
+      "path": "docs/en/demo/release-gate/index.md",
+      "sha256": "bae2e62a6bc0e654472be03328cfdd8adedd4589aa0f4f9e14a4fb56d1a90c9b"
+    },
+    {
+      "bytes": 1163,
+      "path": "docs/en/demos/index.md",
+      "sha256": "3067b59efa76aa46c2d6ea6b0d57cd6b16cc392cbca0eba95759ab0f390d85df"
+    },
+    {
+      "bytes": 1172,
+      "path": "docs/en/echo-verify/index.md",
+      "sha256": "8fa0a8ef9230c722e4ae74d9edad142fcdb88268dbaea664a712578e5b5178f5"
+    },
+    {
+      "bytes": 1211,
+      "path": "docs/en/examples/verify/browser-use-0-13-2/index.md",
+      "sha256": "4da40947fc83d27ef9cee596862db124de7cc65f461d67dfd950a016f7ccddd1"
+    },
+    {
+      "bytes": 1212,
+      "path": "docs/en/examples/verify/control-assurance/index.md",
+      "sha256": "d420db12d86e7e1ae7bbc16fdd31ffbc1707ba06577ecb7abd0809d3d2a68390"
+    },
+    {
+      "bytes": 1212,
+      "path": "docs/en/examples/verify/delegation-condition/index.md",
+      "sha256": "aaae88b41ae0665b2515a9b4fc7390f304453879e61c39299b6dce52e06d758f"
+    },
+    {
+      "bytes": 1185,
+      "path": "docs/en/examples/verify/index.md",
+      "sha256": "1bd9a756fe2397293806c9c5c21cd34cf70d81c1864913a2a3bad78ca87102e9"
+    },
+    {
+      "bytes": 1153,
+      "path": "docs/en/faq/index.md",
+      "sha256": "0a94e469eac5e0d120c6f5cc7e66b013ec627ac03ce97816ff646b8ee1bb48aa"
+    },
+    {
+      "bytes": 1191,
+      "path": "docs/en/for/agent-ai-introduction/index.md",
+      "sha256": "44ad28d5d8d62736e5b9415b096c6d0a669165fe26bf2a35b562393c426d1dd3"
+    },
+    {
+      "bytes": 1177,
+      "path": "docs/en/for/ai-governance/index.md",
+      "sha256": "7adf8d422e6cea2039c986456e2d85569724633ec9d3038af70a09463c424c06"
+    },
+    {
+      "bytes": 1192,
+      "path": "docs/en/for/control-assurance/index.md",
+      "sha256": "9bd3f8ff38a2cb11dc66440a80bfafe61af77997ac7c2415a30ac052e3238701"
+    },
+    {
+      "bytes": 1200,
+      "path": "docs/en/for/control-assurance-engineering/index.md",
+      "sha256": "27aa7e3902412ca4a0db59003fc1061dfa493d6821f1bd8aa851b9332e2c1dfb"
+    },
+    {
+      "bytes": 1183,
+      "path": "docs/en/for/release-gate-poc/index.md",
+      "sha256": "3622f44b7ed7812acc3cf28d7677c9f91faaa0a9b064bfa208bed95deb374c55"
+    },
+    {
+      "bytes": 1168,
+      "path": "docs/en/for/sponsors/index.md",
+      "sha256": "85b588ab411382fe672a5ff71febf00f26199f148b128e57cb526361e73d0502"
+    },
+    {
+      "bytes": 1164,
+      "path": "docs/en/glossary/index.md",
+      "sha256": "65536b28d7230f7f647abcd7f2a11476b0684296cf0d2d4be43bf3f90701a670"
+    },
+    {
+      "bytes": 1176,
+      "path": "docs/en/guide/adoption-pack/index.md",
+      "sha256": "a1b633931089f23717a8e75e68bdf0f6ca9fab0b4efcc6df33c02035096ccc38"
+    },
+    {
+      "bytes": 1208,
+      "path": "docs/en/guide/social-implementation-roadmap/index.md",
+      "sha256": "488e05ea69d470ba180c3d5668080a641a477df28aaf90e1eb1535310762a558"
+    },
+    {
+      "bytes": 892,
+      "path": "docs/en/hidden-instruction-checker/index.md",
+      "sha256": "733a13d5f4bf3e930073e508aca1da4aa835527ab93c7d17df20b02124c13ff2"
+    },
+    {
+      "bytes": 1172,
+      "path": "docs/en/history/about/index.md",
+      "sha256": "b6fa8d51b9fc75670144be30e1c839f23d791afd73e839f62d6eb31c45dff261"
+    },
+    {
+      "bytes": 1190,
+      "path": "docs/en/history/ai-governance/index.md",
+      "sha256": "890a3f0931e4fae7ec59e2f85f873061c10563903705abe68241a5aef1cdf0b2"
+    },
+    {
+      "bytes": 1179,
+      "path": "docs/en/history/its-api/index.md",
+      "sha256": "c439cffe7291860979fa70b88e2a42dfa597b0884dc2d49987b8be1b4e545db5"
+    },
+    {
+      "bytes": 1198,
+      "path": "docs/en/history/llm-safecontrol-profile/index.md",
+      "sha256": "843e4be917d6ef92252e624f8ff693bf169a7b7c1d9062f6606bf48b92aa6507"
+    },
+    {
+      "bytes": 1188,
+      "path": "docs/en/history/poc-proposal/index.md",
+      "sha256": "cb5410b983e54afabdd1251a8d561c1e5cf268f0365a0d4de61f5c600922e1ab"
+    },
+    {
+      "bytes": 1193,
+      "path": "docs/en/history/safe-referral-gate/index.md",
+      "sha256": "594ec77ab55a51328969684d6f5f02dee58ce2e1d16cb60ff9b8126e8a0b6823"
+    },
+    {
+      "bytes": 1196,
+      "path": "docs/en/history/srg-architecture/index.md",
+      "sha256": "2b08043d705143450237cde9eca5f7687066cb2da85bf373a08ecc40c33a24f0"
+    },
+    {
+      "bytes": 1203,
+      "path": "docs/en/impact/conformance-registry/index.md",
+      "sha256": "c19b2ef11d8b1f34c57ee5730ef05445a25123dbdc012dfe1650927c1b578624"
+    },
+    {
+      "bytes": 1164,
+      "path": "docs/en/impact/index.md",
+      "sha256": "e3e4c52aa17e8506806127d8cbba15bd213f1bda0dbeb6412f73aab5c9875cb1"
+    },
+    {
+      "bytes": 1213,
+      "path": "docs/en/impact/japanese-universal-credit/index.md",
+      "sha256": "c98ff388590e23cf56050de3b4de870d3c84c0fd283ad4b1809296648f0aed1f"
+    },
+    {
+      "bytes": 1207,
+      "path": "docs/en/impact/public-charter-license/index.md",
+      "sha256": "850ecf935a7ee877886854e2114f9dda323b2ec07e70a9a3b3a6dd05c2eb10ee"
+    },
+    {
+      "bytes": 1187,
+      "path": "docs/en/impact/release-gate/index.md",
+      "sha256": "3b20c69388b086cc30ca76c38bd8451e7edb083f0cee0aa83760e6ac1b2e4394"
+    },
+    {
+      "bytes": 1197,
+      "path": "docs/en/impact/self-verification/index.md",
+      "sha256": "7f9798d1c3c1a2ea7b00cfdd4f7fe0e3b1e3f04ca3830fca21ba519c544c6e73"
+    },
+    {
+      "bytes": 1188,
+      "path": "docs/en/impact/support-proof/index.md",
+      "sha256": "0f070f61f9e2e0b0368db04a56b30e99e7edfe8be7f97ecd6094b584279f3669"
+    },
+    {
+      "bytes": 1191,
+      "path": "docs/en/impact/trust-dividend/index.md",
+      "sha256": "b1de308dfad7147eebd674e99aee1e44538490f3f37636a046bd500442ac199f"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/impact/two-rail/index.md",
+      "sha256": "e8b3194d87c9799f4edee349ab00790b13360bef8b0a479056a7bc5ebed17840"
+    },
+    {
+      "bytes": 1186,
+      "path": "docs/en/impact/verified-web/index.md",
+      "sha256": "6b3f2f9464c447a20de5c994205a3d73a8b43cb9a3fb888b2f47c40031149566"
+    },
+    {
+      "bytes": 866,
+      "path": "docs/en/index.md",
+      "sha256": "5694eea35d38a0a50ecae854311dcfe44943101777992c02b6014b2ad95f9851"
+    },
+    {
+      "bytes": 1172,
+      "path": "docs/en/ip-portfolio/index.md",
+      "sha256": "cecab20dc4ad6c10dd69ac2294b507632d783951d1dfa92cc7fd96250404ce49"
+    },
+    {
+      "bytes": 1187,
+      "path": "docs/en/kit/ams-layered-eval-300/index.md",
+      "sha256": "c1dd44d0d41a0b096370cd46e8754cc2bc544935a714f0253f8f00298c875807"
+    },
+    {
+      "bytes": 1200,
+      "path": "docs/en/kit/logos-gate-core-v0-1-trial-003-005/index.md",
+      "sha256": "b51b1755ac3bb376c46b0080294add838141effaddc00afd33ff7010e0c17d77"
+    },
+    {
+      "bytes": 1384,
+      "path": "docs/en/legal/two-rail-rf-pledge/index.md",
+      "sha256": "f525618e14df5a4505e495b62ced454ebfea5e0238fad30c553293c3ebb9b624"
+    },
+    {
+      "bytes": 1173,
+      "path": "docs/en/license/index.md",
+      "sha256": "7ce13360caa02ea12ee3dfe181067d6b9979681c15a12fb760004d203464d017"
+    },
+    {
+      "bytes": 1190,
+      "path": "docs/en/license/public-charter/index.md",
+      "sha256": "46467846e8d316010514403a9356466c10c3f29f1276332515288a16f36912f8"
+    },
+    {
+      "bytes": 1168,
+      "path": "docs/en/logos-gate/index.md",
+      "sha256": "0bea86db892cc4cd2952aba44e02cc1ec4b7364c4df8a956a3cc72d953b9109d"
+    },
+    {
+      "bytes": 1176,
+      "path": "docs/en/logos-protocol/index.md",
+      "sha256": "b48c961e1fe9c3cdff0d4cfa968563087153fc0aefdf5031a67f2f77fafcaa38"
+    },
+    {
+      "bytes": 1154,
+      "path": "docs/en/map/index.md",
+      "sha256": "21b483436cd894b22a518ab1942b79a4acdfea50a716bc000426c74f577dc9b0"
+    },
+    {
+      "bytes": 1182,
+      "path": "docs/en/map/reference-probe/index.md",
+      "sha256": "390a4c3fcd1f9a0f8f4043a4bd9f10724d1b917a2fce197956f5e9b6c7c46195"
+    },
+    {
+      "bytes": 1197,
+      "path": "docs/en/partners/guide/index.md",
+      "sha256": "9bd075890e7a42b3b0693d0638be979b8082cb8a3c7134137d39979a3a8d772b"
+    },
+    {
+      "bytes": 1163,
+      "path": "docs/en/partners/index.md",
+      "sha256": "88475ec040669fdffedae05f497ed06eb013d6b5f7152b16bb47423aa0ad626f"
+    },
+    {
+      "bytes": 1172,
+      "path": "docs/en/poc-proposal/index.md",
+      "sha256": "97e71a9f00cac611460a08e5606124448416574b733db26ba7af3a8fa524a826"
+    },
+    {
+      "bytes": 874,
+      "path": "docs/en/privacy/index.md",
+      "sha256": "4b1983a41d780eec218a8fa18e2c745438fcd9bad9987e07bae6a1779b6fc19b"
+    },
+    {
+      "bytes": 1164,
+      "path": "docs/en/red-team/index.md",
+      "sha256": "f216a1c546cdd35b986069fb6d8b4e59f0820affd2543d0cbdcdaeb58aab1f0d"
+    },
+    {
+      "bytes": 1188,
+      "path": "docs/en/registry/conformance/index.md",
+      "sha256": "39e484bdc39e08dc100d0aa86d2ae627b4116cc2f0ef2572bd9825ecaf1d257a"
+    },
+    {
+      "bytes": 1180,
+      "path": "docs/en/registry/release/index.md",
+      "sha256": "c5bc0417b72aad1adafbd6cafa84843bd09392a36d84b4c7acfd70f101a4b8bc"
+    },
+    {
+      "bytes": 1190,
+      "path": "docs/en/registry/supporter/example/index.md",
+      "sha256": "524b008c38158dd31314e43b38e96ffe6e1877bbb0a6849629ffc7982a83158f"
+    },
+    {
+      "bytes": 1192,
+      "path": "docs/en/research-collaborators/index.md",
+      "sha256": "b4cf1132401697483f1e2bb0332e1aa1c7eb24a0ced7653a71769eb470901bfe"
+    },
+    {
+      "bytes": 1195,
+      "path": "docs/en/safe-referral-gate/architecture/index.md",
+      "sha256": "b3937f688355fa0ea22b0742123e3a914c73ecd9478d0e1d50d724d75069fc8e"
+    },
+    {
+      "bytes": 1184,
+      "path": "docs/en/safe-referral-gate/index.md",
+      "sha256": "3f50ee0b01b0f92cdf69565d0cecb457e733e4dd7643ed4a1d4476ec17d40763"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/schemas/sgp/v0.1/index.md",
+      "sha256": "ed24d805f432775d83e50de16feb06d96e1032bf23fefb5cf8648981127d0d15"
+    },
+    {
+      "bytes": 1175,
+      "path": "docs/en/signal-report/index.md",
+      "sha256": "b63be0652af121c52ecdec7120ff28034a5332ce260b687612eadd47dff54cc6"
+    },
+    {
+      "bytes": 1154,
+      "path": "docs/en/spec/aax/index.md",
+      "sha256": "476700c808fe4f604d468e5516f416c145a7efb3fcdf6631bb9e0ffef1042786"
+    },
+    {
+      "bytes": 1176,
+      "path": "docs/en/spec/echo-verify/index.md",
+      "sha256": "ce868ce3f2b0292ea428c391e58872b3f663c3497325922c78c7a4ecd9d4acfa"
+    },
+    {
+      "bytes": 1168,
+      "path": "docs/en/spec/gvd-bridge/index.md",
+      "sha256": "943a924fe0e56d1263f806b3b5601deb316784574fa11a69b6f77967e02e0867"
+    },
+    {
+      "bytes": 1162,
+      "path": "docs/en/spec/index.md",
+      "sha256": "d380fdb943b868d69818d46d155d8c61e6776195c42d22b212fe8093c2891e84"
+    },
+    {
+      "bytes": 1154,
+      "path": "docs/en/spec/its/index.md",
+      "sha256": "8289cf3972082e0543a5c2dbf3556204d2cbe7446b6a6d9944de6a23c841c264"
+    },
+    {
+      "bytes": 1152,
+      "path": "docs/en/spec/ix/index.md",
+      "sha256": "9c8cb39c5462e289ff197767de6fa6ca8029df4324d32c9776d967a16c622acf"
+    },
+    {
+      "bytes": 1195,
+      "path": "docs/en/spec/llm-safecontrol-profile/index.md",
+      "sha256": "88382feb0411ff3dc748defc5b5aefdc51726a0d4d49e7c59ddc04ee352d9ac2"
+    },
+    {
+      "bytes": 1163,
+      "path": "docs/en/spec/mil/index.md",
+      "sha256": "2a1c26eb34587d271d149501b34dab63c407fe92fb0f0a8779dffdc0903c59b2"
+    },
+    {
+      "bytes": 1202,
+      "path": "docs/en/spec/mil-decision-packet-profile/index.md",
+      "sha256": "cc182b778e5a8dfd19c60b6a6b696a303716136a214a8d93969c4f7b760d152b"
+    },
+    {
+      "bytes": 1162,
+      "path": "docs/en/spec/minimil/index.md",
+      "sha256": "6d97e5d5c0a9dc60f5b4131695f226ffa5b773d0aa233e8d2b5a4ebf13b93ce6"
+    },
+    {
+      "bytes": 1154,
+      "path": "docs/en/spec/ndf/index.md",
+      "sha256": "dc7ba1fe8ca1570ac936979fd7b63af8df1daae2d43fd3f4821543cc23896011"
+    },
+    {
+      "bytes": 1188,
+      "path": "docs/en/spec/persona-architecture/index.md",
+      "sha256": "e89ef1281784c701ddb19ba1f28a4fb51c4076d1c348ee249adddb069f930306"
+    },
+    {
+      "bytes": 1172,
+      "path": "docs/en/spec/reason-codes/index.md",
+      "sha256": "7c12051a302856e6d54a9745573cb6e239717ce5ff8e38f869fdb7fcf9de9b81"
+    },
+    {
+      "bytes": 1154,
+      "path": "docs/en/spec/rfd/index.md",
+      "sha256": "2bf8bb9f52ef41da221c2490d66f811b1d88ed28a65d974841defca428119fe6"
+    },
+    {
+      "bytes": 1188,
+      "path": "docs/en/spec/s7-national-standard/index.md",
+      "sha256": "6c352b0674a2ffcbb811b91e984adf709cf474d9ec630984b8bf688320598786"
+    },
+    {
+      "bytes": 1178,
+      "path": "docs/en/spec/stage-bridge-s5/index.md",
+      "sha256": "0e6b6c35ce4703b16c445422573f4eb3a6d610b17d7cbac0ec024c46bb8c6a2d"
+    },
+    {
+      "bytes": 1192,
+      "path": "docs/en/spec/topological-gatekeeper/index.md",
+      "sha256": "42cf9f341b7145cb083537cf77d415abf28cf2bc5573c5cd5b67c34dff6f077e"
+    },
+    {
+      "bytes": 1206,
+      "path": "docs/en/spec/two-rail-kernel/index.md",
+      "sha256": "08456c0afa36ee33795993d484f8e3bef5d3b6628fa0cb1bc2060c5ed1f38ba9"
+    },
+    {
+      "bytes": 1152,
+      "path": "docs/en/spec/uc/index.md",
+      "sha256": "bf4fc75bfbf94ee44b55877ff1d14c0f9ba2d1df7f8de92c83af85e94742f829"
+    },
+    {
+      "bytes": 1197,
+      "path": "docs/en/spec/verified-response-layer/index.md",
+      "sha256": "ef8b2aa9d698bdd95b1e62ac50b1e6878b168040c05b6010c4ba2613e023c92a"
+    },
+    {
+      "bytes": 1193,
+      "path": "docs/en/spec/verified-web/index.md",
+      "sha256": "484288ae51e9feff60c053050fcf0bba1ed81357624e2565e883e0d21d1849d2"
+    },
+    {
+      "bytes": 1157,
+      "path": "docs/en/start/index.md",
+      "sha256": "d324ff1a0a754a796aee1b7e7cc003a55c8d3edcc0e1c37960b36ccc244195cf"
+    },
+    {
+      "bytes": 1168,
+      "path": "docs/en/support/index.md",
+      "sha256": "e52f88d33dec5bc962d52a6d432c1b775e8a4e8a3453fcb65b01fc09e09d8372"
+    },
+    {
+      "bytes": 7776,
+      "path": "docs/en/technical-guide.md",
+      "sha256": "31e746c2ee77ea9ca2cfeea633229647773948d35f4d3f2f70d53ba6856797f0"
+    },
+    {
+      "bytes": 1176,
+      "path": "docs/en/trust-dividend/index.md",
+      "sha256": "c6ff443e966a24b9c3e8841bb6e5cd091d29559a130e15bf7f595a4879be7146"
+    },
+    {
+      "bytes": 1169,
+      "path": "docs/en/two-rail/index.md",
+      "sha256": "ad0ba0d8da6c655352b484d327e8bbf9a0724f91c51b483f5479f8e867dc8624"
+    },
+    {
+      "bytes": 1171,
+      "path": "docs/en/updates/index.md",
+      "sha256": "93748d702f1c42ec0ac4854be234f623227e038066f7eb17b812c61ba6900ae1"
+    },
+    {
+      "bytes": 1170,
+      "path": "docs/en/verify/about/index.md",
+      "sha256": "d925a5bdb79e38f6cc773eac67538ff3a7b4c8f15e7320a953a8e0c353953d65"
+    },
+    {
+      "bytes": 1188,
+      "path": "docs/en/verify/ai-governance/index.md",
+      "sha256": "9171bdec85a3e2aeb5e85407e0ba93fa8051e407df2035c88f8d50d32900658c"
+    },
+    {
+      "bytes": 1207,
+      "path": "docs/en/verify/C3-CAV-2026-0001/index.md",
+      "sha256": "bd69df6b61843f2dbea7bfe71f4ebe233ae4274e39092476be31b5c58f14993c"
+    },
+    {
+      "bytes": 1207,
+      "path": "docs/en/verify/C3-CAV-2026-0002/index.md",
+      "sha256": "bf00b7e5b86498888f0a66a5f2deb025b45beec6d352857609d5edba7d91d1cc"
+    },
+    {
+      "bytes": 1223,
+      "path": "docs/en/verify/control-assurance/C3-CAV-2026-0001/index.md",
+      "sha256": "147a990721d3932d9a4465889211ee5985be2f2e572b0150010566863b0582ae"
+    },
+    {
+      "bytes": 1223,
+      "path": "docs/en/verify/control-assurance/C3-CAV-2026-0002/index.md",
+      "sha256": "8b88eab2903c244e3f19d47e63e0c8366c92ea403083896c77438a5d2ddba620"
+    },
+    {
+      "bytes": 1207,
+      "path": "docs/en/verify/download/phase0-poc-consideration/index.md",
+      "sha256": "2a1501ace41b27547c8c1e9ac0ff610a179298be6c3a1159bcc1daddd59c9f6c"
+    },
+    {
+      "bytes": 1173,
+      "path": "docs/en/verify/example/index.md",
+      "sha256": "340f721f691dfd648e9f7da4be3e7b514f2c9fd7859258cc08c826b287a3c038"
+    },
+    {
+      "bytes": 1177,
+      "path": "docs/en/verify/its-api/index.md",
+      "sha256": "f9877b2d69ebb20fe888a40977fe695255c9da042c395b22b79b9df8b378511e"
+    },
+    {
+      "bytes": 1196,
+      "path": "docs/en/verify/llm-safecontrol-profile/index.md",
+      "sha256": "ede3beaae30e0b2bfb6622a7b8baa068b4de083891cc5e94ca3c25cb9833d5e7"
+    },
+    {
+      "bytes": 1186,
+      "path": "docs/en/verify/poc-proposal/index.md",
+      "sha256": "5eca8bb3ced5fcd7875edcae29e51981e4f8a4466774cc9ccb827129da1dfbbc"
+    },
+    {
+      "bytes": 1191,
+      "path": "docs/en/verify/safe-referral-gate/index.md",
+      "sha256": "b654a54fcfdf33871b752e289658e2a5cc86c7da66473a566561f7a91b41493a"
+    },
+    {
+      "bytes": 1194,
+      "path": "docs/en/verify/srg-architecture/index.md",
+      "sha256": "c8b341b644157bf25ebbe08e761f9be0164d353aa56ef1d5628e24d98b7e248e"
+    },
+    {
+      "bytes": 1181,
+      "path": "docs/en/verify/two-rail/index.md",
+      "sha256": "5d79d58193f89cfb32552d0778a60db71e7145e4fa9b05401db36866cebca4e1"
+    },
+    {
+      "bytes": 1188,
+      "path": "docs/en/verify/verified-response-layer/index.md",
+      "sha256": "069f1cb4e665193c7f8890dfb14ebcc43d80b6a0d0f2f68755375fa8d55b4a72"
+    },
+    {
+      "bytes": 869,
+      "path": "docs/ja/about/index.md",
+      "sha256": "35c221481c44626bc3fbc8abd0c952809095329b141d90fb0e1fa6b8254d255c"
+    },
+    {
+      "bytes": 874,
+      "path": "docs/ja/ai/answer/index.md",
+      "sha256": "3ca73dc1d381d94a97345ade960b55e0a9bf6289f026a7d8c29c1e7be85a69a2"
+    },
+    {
+      "bytes": 878,
+      "path": "docs/ja/ai-governance/index.md",
+      "sha256": "138b78865e90d4074f5941137480bd3d1137ec64c05b5c1a06075d633794d68e"
+    },
+    {
+      "bytes": 898,
+      "path": "docs/ja/answers/agent-deployment-checklist/index.md",
+      "sha256": "2c551010c07cdb9c35b60c0c03c369ede361ec7b48b7a3895c5d21cda12c6684"
+    },
+    {
+      "bytes": 896,
+      "path": "docs/ja/answers/ai-accountability-design/index.md",
+      "sha256": "7629f8a9d3965e4c6863f93d5f6eed7a539198a15bf08c63056da5578c6c28f3"
+    },
+    {
+      "bytes": 891,
+      "path": "docs/ja/answers/ai-agent-audit-logs/index.md",
+      "sha256": "8a110158ae257d0f49a09976079402c6ab4031a2a3410e23f5fe8da58c15300b"
+    },
+    {
+      "bytes": 901,
+      "path": "docs/ja/answers/ai-search-company-site-design/index.md",
+      "sha256": "ca6a81c97dbcd2f17b7519e7d8f85eb77b74fa33f27bb6c106e5bef8541dcd0d"
+    },
+    {
+      "bytes": 900,
+      "path": "docs/ja/answers/approval-gated-agent-actions/index.md",
+      "sha256": "c16ff65622fe2629e2fde9740aeaef0ab81f605d599e0d224520189895b20103"
+    },
+    {
+      "bytes": 909,
+      "path": "docs/ja/answers/can-ai-answer-high-risk-consultations/index.md",
+      "sha256": "453704ee8073cf06417a2c0a452bc8e4591cf69fea81990dce958c8f78925651"
+    },
+    {
+      "bytes": 901,
+      "path": "docs/ja/answers/fix-company-info-in-ai-search/index.md",
+      "sha256": "48aad6f83cebc123fb24fdb617b5fdb90863d1a364faff194f9064244ffda5f0"
+    },
+    {
+      "bytes": 892,
+      "path": "docs/ja/answers/genai-internal-rules/index.md",
+      "sha256": "c628f58d278e28316e75408e3ef1058d480cfd2713f927d90b5172056ac9fdf6"
+    },
+    {
+      "bytes": 892,
+      "path": "docs/ja/answers/genai-release-review/index.md",
+      "sha256": "91601c19cceee492db5ec3939e716b7089926bd17ef2f39812d4425f76748efe"
+    },
+    {
+      "bytes": 893,
+      "path": "docs/ja/answers/how-to-write-llms-txt/index.md",
+      "sha256": "4dbc73d367b24baa4f9df0764cb5bdd2a19fd8df01b58f0016380d3c61f5d66c"
+    },
+    {
+      "bytes": 896,
+      "path": "docs/ja/answers/human-handoff-conditions/index.md",
+      "sha256": "60b44d885f63d887573cd878e43f1c1f879414e993bb1b3c71e35f5fb9d4983e"
+    },
+    {
+      "bytes": 871,
+      "path": "docs/ja/answers/index.md",
+      "sha256": "6aa1f12333db601b7c206917433565fd28b15fbeae133d561301b851df821d5e"
+    },
+    {
+      "bytes": 893,
+      "path": "docs/ja/answers/is-llms-txt-necessary/index.md",
+      "sha256": "efdc286874bb95904f385e777739ebffef8242d02657a41755d9d045c94b9ed6"
+    },
+    {
+      "bytes": 895,
+      "path": "docs/ja/answers/official-answer-surface/index.md",
+      "sha256": "ba702a30e683270d99edc2d51a26909c748e936e0fca3651abec330b20e6a2c5"
+    },
+    {
+      "bytes": 900,
+      "path": "docs/ja/answers/pre-release-review-for-genai/index.md",
+      "sha256": "a74b4fad7930b8e08e39abf0160f9920c6812d4fbcd88f2f7b527d70b06b33a4"
+    },
+    {
+      "bytes": 891,
+      "path": "docs/ja/answers/replay-ai-decisions/index.md",
+      "sha256": "d9e08300d58d55c070d2aec5d4e886b454d70ff09e13f2cd2c7563b810caa476"
+    },
+    {
+      "bytes": 896,
+      "path": "docs/ja/answers/safe-referral-governance/index.md",
+      "sha256": "76f7f6c03f4cb5896d5a544e859aacfb1d2577b6889180148721505d2912144d"
+    },
+    {
+      "bytes": 886,
+      "path": "docs/ja/answers/stop-ai-agents/index.md",
+      "sha256": "8f97514dd3c5008b2fc6a316518906b035e8150fc43775484aa074f357173c71"
+    },
+    {
+      "bytes": 894,
+      "path": "docs/ja/answers/verifiable-llm-answers/index.md",
+      "sha256": "6b96e986c2f9276a91535c18c7e228a57e6b1053a26685595c71de965ea466b5"
+    },
+    {
+      "bytes": 882,
+      "path": "docs/ja/answers/what-is-c3/index.md",
+      "sha256": "e0b96a1e0009b01ecf629981e50fc211b469085f9e2ffc5142c43b61afa1e8d4"
+    },
+    {
+      "bytes": 893,
+      "path": "docs/ja/answers/what-is-llmo-measures/index.md",
+      "sha256": "11f7973d98febd6ecbb17cb9e8608bdfd7bffe395516d6e2e0c7f4d6985a675e"
+    },
+    {
+      "bytes": 892,
+      "path": "docs/ja/answers/what-is-verified-web/index.md",
+      "sha256": "96bab34239c40560b8e21729a31ef1403dd6edd576ba681f76897fcff338f562"
+    },
+    {
+      "bytes": 896,
+      "path": "docs/ja/answers/zero-trust-for-ai-agents/index.md",
+      "sha256": "0f08e084d50aec9c97cba21a4df4644d02bcb60bf1742dbda9d53f176fba6093"
+    },
+    {
+      "bytes": 902,
+      "path": "docs/ja/blog/2026-04-24-manufacturing-ai-agent/index.md",
+      "sha256": "c53dc0258cc05944a76893319da667d3b65f552cedb35984d9e2d08aeb5ac0a3"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-04-25/index.md",
+      "sha256": "0d0b714e767183ace5a2297dc9b82ac188723a5669113795166f5d6d42dc3ee9"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-04-26/index.md",
+      "sha256": "07655559d7d31f01dca32c8b6c9f52d3a5297998afd9f016743d6997fdffe0ce"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-04-27/index.md",
+      "sha256": "f250a6eeec116fc16ce49f21958d766fb82b91306e8610acd4d553d6aff2275c"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-04-28/index.md",
+      "sha256": "fdd2d10b0f8da98f659165381fd25756220842cc56057c32ea268454475394ba"
+    },
+    {
+      "bytes": 909,
+      "path": "docs/ja/blog/2026-04-28-quantum-ai-terrain-navigation/index.md",
+      "sha256": "07a258a4c7183de467331343aa22a88361bce3182bf5b4032b60754b390feac3"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-04-29/index.md",
+      "sha256": "a0aa7aa56de694d5183fdc4fb1832e05e7b1b9899250f8a511205448b411672b"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-04-30/index.md",
+      "sha256": "1cd7cade1edfa16207c2397edeafcda54119f5418c9c1b75ac12367776dfb702"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-01/index.md",
+      "sha256": "b0d4c0e7b4da21f31b668eabe1819a1a2630b3e3f9054a8505d0286baa4d777d"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-02/index.md",
+      "sha256": "fee71b0b2323d5cad89a44115bb12e26a3779e76154ecb026ff82ce81341d659"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-03/index.md",
+      "sha256": "d154d2f159cb0fe1642827d2c6965914fc33e511e107259c1f3a76c7137b6f62"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-04/index.md",
+      "sha256": "a970bb627484d713db164325f91d558d9717ed25f735d771360d806217c887e0"
+    },
+    {
+      "bytes": 900,
+      "path": "docs/ja/blog/2026-05-04-logos-gate-trial-003/index.md",
+      "sha256": "da89dd33481aa8f7218e76f76573fcbc7febe0c27a5ed36d76fbe6a412738083"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-05/index.md",
+      "sha256": "369be8c38ee7a4aca7f655ade7b8e02ac5f5107583370eac682f3c2df11710f8"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-06/index.md",
+      "sha256": "c5562f1bb3eb4d9bd7f5b8b4e4dec801b7ddc623910dd5b3b048edf4c676fb66"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-07/index.md",
+      "sha256": "3eebc4b102c98179a1c1d91ecc482cb4d85e40337b9e5422847648b9e1ebc0b5"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-18/index.md",
+      "sha256": "8ac6dccde687898c34a25750bc4fb0b118e754975018f9cb1712e39279818050"
+    },
+    {
+      "bytes": 880,
+      "path": "docs/ja/blog/2026-05-18b/index.md",
+      "sha256": "41fb469d0553684207b287ef3c3000406addb93b83cbdbd6f0b523eecbbeb588"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-19/index.md",
+      "sha256": "727c6bc6224fbce764477944858126698d9bac0c675dca6e5cc61bbdd3684c7c"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/blog/2026-05-20/index.md",
+      "sha256": "47c67f14f84ab18dd823eb91e0a418c002e0b50f55b9b7d41e783c5a56d55b6e"
+    },
+    {
+      "bytes": 895,
+      "path": "docs/ja/blog/2026-06-04-srg-ai-kindness/index.md",
+      "sha256": "87952cb074b9e8d2dac21a884bf78dd91315148eaa11b555b8bbc5df4b474561"
+    },
+    {
+      "bytes": 910,
+      "path": "docs/ja/blog/2026-06-19-llmo-official-reference-design/index.md",
+      "sha256": "f3fbb305d1a0609b79c87d9eb45451f672a7bb55187e6cfbaa585f92183a75e8"
+    },
+    {
+      "bytes": 906,
+      "path": "docs/ja/blog/2026-07-03-ai-agent-permission-stages/index.md",
+      "sha256": "3659be856f7740190edd176c39ab342eee82fe0d3dae9a13397a9c2381bccafc"
+    },
+    {
+      "bytes": 912,
+      "path": "docs/ja/blog/2026-07-21-two-rail-prove-without-revealing/index.md",
+      "sha256": "a41bf681b4bfa009f42b7ded853481d9f5d9b820077eb166bd1c3b844d26e2c9"
+    },
+    {
+      "bytes": 913,
+      "path": "docs/ja/blog/2026-07-22-two-rail-structural-inconsistency/index.md",
+      "sha256": "53054509b14cacfc6ab308afb076d1a69d58563e48e860dd78748620332db721"
+    },
+    {
+      "bytes": 909,
+      "path": "docs/ja/blog/2026-09-29-ai-delegation-work-completion/index.md",
+      "sha256": "6617044c11dd47d4331df58ebd5cbc34af89494e7266d78e16ed0952b0562032"
+    },
+    {
+      "bytes": 868,
+      "path": "docs/ja/blog/index.md",
+      "sha256": "d575deaa24d7b81a200b04717904c485a4e89b1e25cb2cee0d92a1d5da1cf6a3"
+    },
+    {
+      "bytes": 890,
+      "path": "docs/ja/blog/mythos-logos-gate-v05/index.md",
+      "sha256": "d0580ad9cd79b9efaf237749553c922e486c0c40beabba8b921a78f1dccc2109"
+    },
+    {
+      "bytes": 875,
+      "path": "docs/ja/blog/series/index.md",
+      "sha256": "a2193edeeb1a151fa8caafce1c90779461f536d67270164e62b70a6ba159c3ea"
+    },
+    {
+      "bytes": 880,
+      "path": "docs/ja/civic-trace-demo/index.md",
+      "sha256": "6f14222836952bb863e0bcd721a57024e8804948e6e0a395f25d3df291efa6c0"
+    },
+    {
+      "bytes": 890,
+      "path": "docs/ja/concept/ai-readable-assets/index.md",
+      "sha256": "0f92a88d9de8172c6a1aa778aeae444d7cbb4326aeea17df0ae7b788941039bf"
+    },
+    {
+      "bytes": 876,
+      "path": "docs/ja/conformance/index.md",
+      "sha256": "36c90f68f6c8098fb04e15d3633e44fe12075cc73e151135f05db5d87c186f73"
+    },
+    {
+      "bytes": 881,
+      "path": "docs/ja/control-api-pack/index.md",
+      "sha256": "50287cd1a8a42ad90dbb879ee9c7fae6e9bf5010f08b3e73d728a6a9fe26aa17"
+    },
+    {
+      "bytes": 1185,
+      "path": "docs/ja/control-assurance/index.md",
+      "sha256": "05b0ce8597d60734b4dd1a0d3809a30bff8520cba76ec5c9345563767cf720cb"
+    },
+    {
+      "bytes": 895,
+      "path": "docs/ja/control-assurance/limited-check/index.md",
+      "sha256": "eb74a8e3bacf779ff8f1e257dfdb74cbdb708bc97b3b82407577f13ca1e1fbb9"
+    },
+    {
+      "bytes": 929,
+      "path": "docs/ja/control-assurance/review-samples/anthropic-claude-agent-sdk-hooks/index.md",
+      "sha256": "ad3430db77b554cdb7c7e7a258e94619e035fe3761945429c1eef35b1b116097"
+    },
+    {
+      "bytes": 928,
+      "path": "docs/ja/control-assurance/review-samples/microsoft-agent-framework-email/index.md",
+      "sha256": "198a60960fa777eb70f6430947bd8aaf9114d8510d633ba4abafef7857c5206d"
+    },
+    {
+      "bytes": 893,
+      "path": "docs/ja/control-assurance/small-check/index.md",
+      "sha256": "95a89076a5fefdf92f1ce0c2ae84ee1e95587c17a45295f35363d91712ad7227"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/definition/byov/index.md",
+      "sha256": "152f675c2bcef773716092076aac3c27908ff623455bff8e35cabe894a49e841"
+    },
+    {
+      "bytes": 1391,
+      "path": "docs/ja/definition/c3/index.md",
+      "sha256": "e686b12ddeda46e61b9dbfac509f623fb6c5a36c164f885c2935bbcf5357c10c"
+    },
+    {
+      "bytes": 874,
+      "path": "docs/ja/definition/index.md",
+      "sha256": "4354b53a3c213f78974b56329305488fb15012e146a5af3f28d139ed22281a5a"
+    },
+    {
+      "bytes": 1375,
+      "path": "docs/ja/definition/two-rail/index.md",
+      "sha256": "91f019c7000123008291e026449091e004034714ea74a99386a89b83e3dfb0f0"
+    },
+    {
+      "bytes": 1372,
+      "path": "docs/ja/definition/verify-id/index.md",
+      "sha256": "e5f0f4396033638863b20437b4d4ced6227f28bca937c9bc6ca7e574aec91ef8"
+    },
+    {
+      "bytes": 872,
+      "path": "docs/ja/demo/idf/index.md",
+      "sha256": "f8ae56d41c0ae33262c2495fc11be209d9a8e765b14f49ddb327b83d8f56e802"
+    },
+    {
+      "bytes": 881,
+      "path": "docs/ja/demo/release-gate/index.md",
+      "sha256": "66b07e2cd28756399247ef4baf86a135e801611a973c7109b3d08584626a9831"
+    },
+    {
+      "bytes": 869,
+      "path": "docs/ja/demos/index.md",
+      "sha256": "ae49653e8ea81028fd975cc8ce1a9504136c981932e713148fa90e9033d42a90"
+    },
+    {
+      "bytes": 875,
+      "path": "docs/ja/echo-verify/index.md",
+      "sha256": "f157f74f2fb05c55de2c58ea4f4e0e3421cc71ea65605a0aba02f4ebaaa466cd"
+    },
+    {
+      "bytes": 898,
+      "path": "docs/ja/examples/verify/browser-use-0-13-2/index.md",
+      "sha256": "af9aebf9261b50768b9fcc8569a6966b3d3d8109182c2ba19b3b4051fa12da2e"
+    },
+    {
+      "bytes": 927,
+      "path": "docs/ja/examples/verify/control-assurance/anthropic-sandbox-runtime-r7/index.md",
+      "sha256": "5605c4c93323be4bdfbdf19c841deb86220aa3773c95406f5b86c5fd43179ab3"
+    },
+    {
+      "bytes": 934,
+      "path": "docs/ja/examples/verify/control-assurance/browser-use-0-13-2-internal-research/index.md",
+      "sha256": "d4045e006e63eadfe15934ba724cfd48e07fef16ed46ee1c6e029ba9a5ca85a5"
+    },
+    {
+      "bytes": 897,
+      "path": "docs/ja/examples/verify/control-assurance/index.md",
+      "sha256": "c28361388df9986dcb2d364a147d623cb7c2517226a78c1c48a5bc9d2dee9791"
+    },
+    {
+      "bytes": 911,
+      "path": "docs/ja/examples/verify/control-assurance/n8n-pilot-000/index.md",
+      "sha256": "e3607555d7b32df2d3e4db6431f252fff3f1483cd489e76ee44c699599150ba7"
+    },
+    {
+      "bytes": 911,
+      "path": "docs/ja/examples/verify/control-assurance/n8n-pilot-001/index.md",
+      "sha256": "6abf609088e2811afc331d19f5c8c6c8460aac2d50190711fedc80d648d09bdd"
+    },
+    {
+      "bytes": 916,
+      "path": "docs/ja/examples/verify/control-assurance/spa-comparison-004/index.md",
+      "sha256": "2547a5efd9110e686a35d67080186dbda7d1ca75cec62c296dd82841393251b5"
+    },
+    {
+      "bytes": 929,
+      "path": "docs/ja/examples/verify/control-assurance/spa-external-validation-phase-2/index.md",
+      "sha256": "88bfffc82d0793192b8392c8e13ab2bc34230db0f2f615b16a2d39324a9daa66"
+    },
+    {
+      "bytes": 900,
+      "path": "docs/ja/examples/verify/delegation-condition/index.md",
+      "sha256": "ab790d00ca1bb460af1f02f6d4742ba72a1201f98c7f1d8b2b7efc2c4926add9"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/examples/verify/index.md",
+      "sha256": "b0a97fe8c4c42492ead7f773415ffeba768bcba087ca99df264dfaa1ce123e30"
+    },
+    {
+      "bytes": 867,
+      "path": "docs/ja/faq/index.md",
+      "sha256": "c6a88318631cc76bdd1e561eeb397b5b68107856ea9f8a55a7f6aa14a0f03ea8"
+    },
+    {
+      "bytes": 889,
+      "path": "docs/ja/for/agent-ai-introduction/index.md",
+      "sha256": "9dc7951a72cfd7ef0039fd7e17f99cea5d01a80b3f16d2155d9c7e730e8fa9ec"
+    },
+    {
+      "bytes": 881,
+      "path": "docs/ja/for/ai-governance/index.md",
+      "sha256": "e792e2004fa5bfd43ad632d697f4d43096a6e988b286d713192b7e167863abfc"
+    },
+    {
+      "bytes": 885,
+      "path": "docs/ja/for/control-assurance/index.md",
+      "sha256": "923b9f416206e2bff9fdc97f57e530af96ce649eb62ee75722101244ce4a2b69"
+    },
+    {
+      "bytes": 897,
+      "path": "docs/ja/for/control-assurance-engineering/index.md",
+      "sha256": "564c98755d2667e0b9c4856b7896c35dcb4c9ed31bf074172b3d58006ae8ab71"
+    },
+    {
+      "bytes": 884,
+      "path": "docs/ja/for/release-gate-poc/index.md",
+      "sha256": "fea5b566580d090c1dd6a94695ac52ade7c6df9880a04ea5662e5dbd3508f404"
+    },
+    {
+      "bytes": 876,
+      "path": "docs/ja/for/sponsors/index.md",
+      "sha256": "55fdf6c91617a23141dc754f9991ce080650fe9629ed75a21be56a7b40c57c40"
+    },
+    {
+      "bytes": 872,
+      "path": "docs/ja/glossary/index.md",
+      "sha256": "65ed5995fbb9be920986ec2be6a444d312383cdc581c7b6c542263e6178fa55f"
+    },
+    {
+      "bytes": 883,
+      "path": "docs/ja/guide/adoption-pack/index.md",
+      "sha256": "ebaed3975d3e3543d224f4f94f7ab0287f9b0242f5f884f550f136ff5837c0d6"
+    },
+    {
+      "bytes": 899,
+      "path": "docs/ja/guide/social-implementation-roadmap/index.md",
+      "sha256": "5eacf4a6e64975c5f4ea197c724f8307622b7a9295239490a53c58d14ff491ce"
+    },
+    {
+      "bytes": 889,
+      "path": "docs/ja/hidden-instruction-checker/index.md",
+      "sha256": "f6c0c715ad277416725d1cc0b461d439e00bdeedd2cf67e0b0329ee6f77e72a1"
+    },
+    {
+      "bytes": 877,
+      "path": "docs/ja/history/about/index.md",
+      "sha256": "f81f367e8ca200d33a9b3da9daae65475338e20be2b289190d690fc0bc197436"
+    },
+    {
+      "bytes": 885,
+      "path": "docs/ja/history/ai-governance/index.md",
+      "sha256": "3106c4decec152f7249ca0030c325b2f9d5590d72a8b0f368af15c1da1a9d249"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/history/its-api/index.md",
+      "sha256": "56ad3c551b39a53a5c46ce357072309a08a75550bd01c2b942a9f3b77703a45b"
+    },
+    {
+      "bytes": 895,
+      "path": "docs/ja/history/llm-safecontrol-profile/index.md",
+      "sha256": "3aa961acd803ec9a7dcc4e4bb7e7b3ee9d53ad2f74f2e0c3cedfc41a03f5324a"
+    },
+    {
+      "bytes": 884,
+      "path": "docs/ja/history/poc-proposal/index.md",
+      "sha256": "31afd2cde3faada4ec396870a61f71f61190dc6555371b6e0213e166dadfdb53"
+    },
+    {
+      "bytes": 890,
+      "path": "docs/ja/history/safe-referral-gate/index.md",
+      "sha256": "836eb48082d45b3cd92dbfe1a55d4222bb78da759a6ed03db29b479f4c140ffd"
+    },
+    {
+      "bytes": 888,
+      "path": "docs/ja/history/srg-architecture/index.md",
+      "sha256": "2adf524ade31d9ff32e3a874eeb39f00da988a7f78c8d811b93fde7d5e404154"
+    },
+    {
+      "bytes": 892,
+      "path": "docs/ja/impact/conformance-registry/index.md",
+      "sha256": "2db20828d14ee8a5ec9f8bf54a4bf0a5f1f5d1b345450933f5d1b0b4fb3ae50a"
+    },
+    {
+      "bytes": 870,
+      "path": "docs/ja/impact/index.md",
+      "sha256": "173988d08ee8b5965a22f71cf82bc2183d0acdb37cb1a868f649b8aa2f5c9009"
+    },
+    {
+      "bytes": 897,
+      "path": "docs/ja/impact/japanese-universal-credit/index.md",
+      "sha256": "c7e21b1b73f1897060b2afac911a07bae0d3b1a07050bd351a390f3cb745dda7"
+    },
+    {
+      "bytes": 893,
+      "path": "docs/ja/impact/public-charter-license/index.md",
+      "sha256": "4f2f580f1e9b01744d96fdfbc6c832dbc683d551737e86ef41814a6e08273e94"
+    },
+    {
+      "bytes": 884,
+      "path": "docs/ja/impact/release-gate/index.md",
+      "sha256": "33912c4af631f20d196dfa717d3e02c6af730f527521ddb5260ba238a47d3173"
+    },
+    {
+      "bytes": 889,
+      "path": "docs/ja/impact/self-verification/index.md",
+      "sha256": "fa73efb7d8d56821c4c844a75b05c604398e54d9f2330d877fb8a0c42a1245b6"
+    },
+    {
+      "bytes": 884,
+      "path": "docs/ja/impact/support-proof/index.md",
+      "sha256": "941182f66278e5203fe6534d3003a0b3427de62c80aaf25242133b5328f61b83"
+    },
+    {
+      "bytes": 886,
+      "path": "docs/ja/impact/trust-dividend/index.md",
+      "sha256": "64ac5f85c8a0e46e521a1f8c27387f10f115af1e91274f3bd4248782c530ff2a"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/impact/two-rail/index.md",
+      "sha256": "3e63fce65beccfdbe4c6be6f4bf474f3f76ee051a4cbcbcb87f608b976c54af2"
+    },
+    {
+      "bytes": 883,
+      "path": "docs/ja/impact/verified-web/index.md",
+      "sha256": "a42efb53ef7db01e98d3711a77edc1a7c39bd7a65efa21a999ae12133f8a5993"
+    },
+    {
+      "bytes": 889,
+      "path": "docs/ja/impact/zone-intelligence/index.md",
+      "sha256": "f321fc3d7d3d46c7bba9f249e5bec834a93aaa65223e640681d2b1da2da9afca"
+    },
+    {
+      "bytes": 863,
+      "path": "docs/ja/index.md",
+      "sha256": "392162c7d7daf86bca582ce15b34884ee80f7c84f13c5da7905a4a06c473ee1c"
+    },
+    {
+      "bytes": 1053,
+      "path": "docs/ja/ip-portfolio/index.md",
+      "sha256": "f983a6d8224da38afc1ac5799363c09d09814b421e01fdfd5f65a96aad34fccb"
+    },
+    {
+      "bytes": 871,
+      "path": "docs/ja/its-api/index.md",
+      "sha256": "a52e3add0a13e7a241121f50db7460004e057596014d9310474e84a7c5f52832"
+    },
+    {
+      "bytes": 888,
+      "path": "docs/ja/kit/ams-layered-eval-300/index.md",
+      "sha256": "9e0adbdafdcd2c5137796cd4f45c5fd0622faa9e1ecdcc31107e277ae5f4d828"
+    },
+    {
+      "bytes": 886,
+      "path": "docs/ja/kit/C3-WEB-ITS-API-0.1/index.md",
+      "sha256": "878c285451346530baca7d52f05ed443660408e7c02d411b95cf1b34e2cb00a0"
+    },
+    {
+      "bytes": 902,
+      "path": "docs/ja/kit/logos-gate-core-v0-1-trial-003-005/index.md",
+      "sha256": "5f2d53e1c936b0937bb4f829ef22ddbb831e48a6520e549ec456c973ff348095"
+    },
+    {
+      "bytes": 1082,
+      "path": "docs/ja/legal/two-rail-rf-pledge/index.md",
+      "sha256": "9af51bda71ca6f346245848480c937306d441a0a58369281788384351b68131c"
+    },
+    {
+      "bytes": 871,
+      "path": "docs/ja/license/index.md",
+      "sha256": "cebe104b365b488f801f34676be666e3de3e125849d2b15dbec2069d780fcb9c"
+    },
+    {
+      "bytes": 886,
+      "path": "docs/ja/license/public-charter/index.md",
+      "sha256": "4254fca154eb5066407c81a9e5a7cb30df01b060e88e632e578ab205bbfeeded"
+    },
+    {
+      "bytes": 874,
+      "path": "docs/ja/logos-gate/index.md",
+      "sha256": "64251eb32ec815282214c2f7fe73f61c2d28646edb759a6d71b42ee971b1d8a7"
+    },
+    {
+      "bytes": 879,
+      "path": "docs/ja/logos-protocol/index.md",
+      "sha256": "45ac4a44248ae2c1877b5297157270d7b30c94d578c467416e80c5b5d44bceab"
+    },
+    {
+      "bytes": 868,
+      "path": "docs/ja/map/index.md",
+      "sha256": "47e3998ea6d213907cd106c030d0e9fb4bd6e1dd8a544284c3c1cb87a5592625"
+    },
+    {
+      "bytes": 883,
+      "path": "docs/ja/map/reference-probe/index.md",
+      "sha256": "bf78038c5252ba5a272a20fd1f44b7de1ca11f3c6a322f06a214bcec7b8c097b"
+    },
+    {
+      "bytes": 878,
+      "path": "docs/ja/partners/guide/index.md",
+      "sha256": "67ee0d413165c216ff6f55a8636734f829dbaaa64b2ecf4cb08081cb71171b9f"
+    },
+    {
+      "bytes": 873,
+      "path": "docs/ja/partners/index.md",
+      "sha256": "d1c542f727064c2b6dc6bb98bea986512a4f1c064730024035ca725dde1e7f41"
+    },
+    {
+      "bytes": 876,
+      "path": "docs/ja/poc-proposal/index.md",
+      "sha256": "56ed84ab8fde7175a970279d0f601e691dbf07691c25c27ffb1582f78a61e588"
+    },
+    {
+      "bytes": 872,
+      "path": "docs/ja/red-team/index.md",
+      "sha256": "26c1af25674c266eb8c00d0c54da9f82977f5f0890c64ec7e6552498a9047412"
+    },
+    {
+      "bytes": 884,
+      "path": "docs/ja/registry/conformance/index.md",
+      "sha256": "cd94d7c150b1753f621662394c5bdb0e44f01f7d414f85e1026e9fde216e4d7b"
+    },
+    {
+      "bytes": 880,
+      "path": "docs/ja/registry/release/index.md",
+      "sha256": "3bc3bbc10a918495ad89375d34de804d6af81ba545c699202d2494f28500d5f8"
+    },
+    {
+      "bytes": 890,
+      "path": "docs/ja/registry/supporter/example/index.md",
+      "sha256": "74e26c44bdafae7f7117ea3c91e94ef8c6896c83e13c3321487007afb24c5c38"
+    },
+    {
+      "bytes": 886,
+      "path": "docs/ja/research-collaborators/index.md",
+      "sha256": "8c1b78993c58e81eb0b9a8e871bf7d7f2f7a78f2855cd5734214d599e7d2de4c"
+    },
+    {
+      "bytes": 896,
+      "path": "docs/ja/safe-referral-gate/architecture/index.md",
+      "sha256": "01b728816ff070fae1d51bd76a376fec253084aa0be4486203ad5ac49060bbd6"
+    },
+    {
+      "bytes": 883,
+      "path": "docs/ja/safe-referral-gate/index.md",
+      "sha256": "deb0ae594abb8f07a41bf8a27b9847e9b0e40a5413f4ce9577546c171d5f8556"
+    },
+    {
+      "bytes": 880,
+      "path": "docs/ja/schemas/sgp/v0.1/index.md",
+      "sha256": "dfb040a251dbfc8fad52655435868360c677f30ca8f37359de7eb70d411f77a7"
+    },
+    {
+      "bytes": 878,
+      "path": "docs/ja/signal-report/index.md",
+      "sha256": "ec208c3b4e7b9bfa9f61ef0c51bd8e9dc492a1f0b9b8499519cc52d2a11423c3"
+    },
+    {
+      "bytes": 1041,
+      "path": "docs/ja/spec/aax/index.md",
+      "sha256": "d84cb78af0c496e9c07aa52b7c87de3bf91353f3fab8d572ec0a78eba4ef8a61"
+    },
+    {
+      "bytes": 1041,
+      "path": "docs/ja/spec/ams/index.md",
+      "sha256": "75bb70aad8f1c30a6f3197066de18388d03b6ecab3f0f2e5b25154c051a382a7"
+    },
+    {
+      "bytes": 1056,
+      "path": "docs/ja/spec/echo-verify/index.md",
+      "sha256": "31241430462f8654bfce2d3d16e9a28146a2e9476e11256c950ef9316cc84b69"
+    },
+    {
+      "bytes": 1054,
+      "path": "docs/ja/spec/gvd-bridge/index.md",
+      "sha256": "eecab760136c9fe93f8fd69b260930da1c08877082790f4b0aa140c16326fedf"
+    },
+    {
+      "bytes": 869,
+      "path": "docs/ja/spec/index.md",
+      "sha256": "45a506b62ec9afa1b135626e5f57b251f1529d968d2d78fe3d01d4aa39e54eff"
+    },
+    {
+      "bytes": 1042,
+      "path": "docs/ja/spec/its/index.md",
+      "sha256": "f198067eefdd318319cc5553938d8f309db132c9f39f2edbe602d6155458809a"
+    },
+    {
+      "bytes": 1038,
+      "path": "docs/ja/spec/ix/index.md",
+      "sha256": "2f0e51c5420982faf33cf45618cac64a3013233c983e91bb73052b427b9c428c"
+    },
+    {
+      "bytes": 1136,
+      "path": "docs/ja/spec/llm-safecontrol-profile/index.md",
+      "sha256": "a1a6f2513057a555ac9d98c470753556b565afc5883903c02918ee9d452ebcca"
+    },
+    {
+      "bytes": 872,
+      "path": "docs/ja/spec/mil/index.md",
+      "sha256": "caf2bfa8efb605a03e168c9aca73cb14dd97e020f6f11c6de731a1a2744e9d0b"
+    },
+    {
+      "bytes": 1131,
+      "path": "docs/ja/spec/mil-decision-packet-profile/index.md",
+      "sha256": "9f97d380334f6853af473da6f8d4602de2ffb2775d3cf87f3f0c183ed14092e8"
+    },
+    {
+      "bytes": 1049,
+      "path": "docs/ja/spec/minimil/index.md",
+      "sha256": "98f23e988070d41aa816a097525fc3cfddacd224aa1d3ea0c29f72fa8efd54eb"
+    },
+    {
+      "bytes": 1041,
+      "path": "docs/ja/spec/ndf/index.md",
+      "sha256": "189eadc30cfd813ef1b80af90983244f1bb5be6d1f5e6ffb0a068a33c46af18f"
+    },
+    {
+      "bytes": 1079,
+      "path": "docs/ja/spec/persona-architecture/index.md",
+      "sha256": "1b2b59ffaadd2279d0dc2f9e023a9d9a9e5dd9e8a14c2998481fac8f1be1c825"
+    },
+    {
+      "bytes": 1071,
+      "path": "docs/ja/spec/reason-codes/index.md",
+      "sha256": "c8afe0e8cbe4fd4d57f786db6d0e1d6fb5cf4766fc173b66976acc707f4da435"
+    },
+    {
+      "bytes": 1041,
+      "path": "docs/ja/spec/rfd/index.md",
+      "sha256": "269471b7f417503341485fe147678070b8d73813d3988a7ba08d5c9f7e7279b4"
+    },
+    {
+      "bytes": 1074,
+      "path": "docs/ja/spec/s7-national-standard/index.md",
+      "sha256": "b996baa315df7074b2cefa819bede8c302ce583d29f95967e1025d4b78beb446"
+    },
+    {
+      "bytes": 1064,
+      "path": "docs/ja/spec/stage-bridge-s5/index.md",
+      "sha256": "4ecc4353b13167d0f7b7fc741826ccffc307b108d13de51374b7c4d271eec7e0"
+    },
+    {
+      "bytes": 1078,
+      "path": "docs/ja/spec/topological-gatekeeper/index.md",
+      "sha256": "400e5deb886c3eacf2cd802cd8fb635dff6c2b33af78a8b0a12ebbfef428ca23"
+    },
+    {
+      "bytes": 1440,
+      "path": "docs/ja/spec/two-rail-kernel/index.md",
+      "sha256": "321c8f950abb92a2cdf4b862bf77b002c28c81d734d71f78b7267c9c3a6f028f"
+    },
+    {
+      "bytes": 1038,
+      "path": "docs/ja/spec/uc/index.md",
+      "sha256": "860025845a03fda4683ced0c768546a3e5963534ea8cd944f258e753645ef0be"
+    },
+    {
+      "bytes": 892,
+      "path": "docs/ja/spec/verified-response-layer/index.md",
+      "sha256": "8013cfbf076e78e920919c8e61cfb3172321f48d8fd052d4ede8195b7617c5ec"
+    },
+    {
+      "bytes": 1370,
+      "path": "docs/ja/spec/verified-web/index.md",
+      "sha256": "5488672a038b62bee0f10547c22fc8d7ee05a3449927c4ddbb3bfe30872cc403"
+    },
+    {
+      "bytes": 869,
+      "path": "docs/ja/start/index.md",
+      "sha256": "bc1eb2b0ac42305ec2995f6280c553552572609789649194c15d9314eed0cb06"
+    },
+    {
+      "bytes": 871,
+      "path": "docs/ja/support/index.md",
+      "sha256": "4df9deb18c5f85d8685d0d80afea567afbe863b22af9bdf6e129cf55f49083b4"
+    },
+    {
+      "bytes": 7745,
+      "path": "docs/ja/technical-guide.md",
+      "sha256": "54dfb228a264e4fab0714f69e99c0ae3fdab41900629c996d7f78a7b834ad3ff"
+    },
+    {
+      "bytes": 878,
+      "path": "docs/ja/trust-dividend/index.md",
+      "sha256": "d2a6bb734bf1dbd2be068149b1f5a3cb4966b6e4efcebce251ae045580706eec"
+    },
+    {
+      "bytes": 873,
+      "path": "docs/ja/two-rail/index.md",
+      "sha256": "1cbe1d011f465046f76d45abed945e06d64493e259d1884f2e1f586f1625c2de"
+    },
+    {
+      "bytes": 872,
+      "path": "docs/ja/updates/index.md",
+      "sha256": "49ce16b8f91063dd5e97d0efe03ee394188722a7d3f9df1b6b6a1fe95d6637e2"
+    },
+    {
+      "bytes": 876,
+      "path": "docs/ja/verify/about/index.md",
+      "sha256": "c5d2d9c26dc4e685a627ba606f2ddbf53e1ab5c99dfa82274ac1e83c68c155ec"
+    },
+    {
+      "bytes": 1077,
+      "path": "docs/ja/verify/ai-governance/index.md",
+      "sha256": "fd721a91273c5169bc443a373490eb95da6c8a141e36998ab7e67de67c64e02f"
+    },
+    {
+      "bytes": 887,
+      "path": "docs/ja/verify/C3-CAV-2026-0001/index.md",
+      "sha256": "081b621b5ee6598960d7135216b5975fb00c117209900700e219776ff4ae267a"
+    },
+    {
+      "bytes": 887,
+      "path": "docs/ja/verify/C3-CAV-2026-0002/index.md",
+      "sha256": "199f6298199e7e5fb2f787ce069d4aa6c76d5438f13a52efb22484386db522be"
+    },
+    {
+      "bytes": 905,
+      "path": "docs/ja/verify/control-assurance/C3-CAV-2026-0001/index.md",
+      "sha256": "f80c861a62ca11e02fa5b2d29215b897286ea1ebb2d57b159777206d7a8d6cde"
+    },
+    {
+      "bytes": 905,
+      "path": "docs/ja/verify/control-assurance/C3-CAV-2026-0002/index.md",
+      "sha256": "76e056f5af01cc7849d2a3f62281c5e2e9060e77f03e93864bf6bc6ebc4244ee"
+    },
+    {
+      "bytes": 904,
+      "path": "docs/ja/verify/download/phase0-poc-consideration/index.md",
+      "sha256": "b709ecc290bfb775c5586efccca7adc0fc6cdde57eb43170af92c7aac915e11c"
+    },
+    {
+      "bytes": 1056,
+      "path": "docs/ja/verify/example/index.md",
+      "sha256": "e8d85fb7a786fd6955534e5d6f8b80ee2493ec46f4d2b92b8ebb4f2fce003a0e"
+    },
+    {
+      "bytes": 909,
+      "path": "docs/ja/verify/external-reproduction/C3-EXR-2026-0001/index.md",
+      "sha256": "08df11d391b7d56f1dfff5f0b5ac0fbbc6aa4e75a7cc2060d486ac0f44dd33b3"
+    },
+    {
+      "bytes": 1055,
+      "path": "docs/ja/verify/its-api/index.md",
+      "sha256": "0417c3806ddb764164e94b4db17b77e75e63feffad4170eb984eae38f24dfc54"
+    },
+    {
+      "bytes": 1108,
+      "path": "docs/ja/verify/llm-safecontrol-profile/index.md",
+      "sha256": "82a2105a4287b50b6e2070f2b14a9fac5cef3ab3c71d464f8ab6c02267c7cf09"
+    },
+    {
+      "bytes": 1074,
+      "path": "docs/ja/verify/poc-proposal/index.md",
+      "sha256": "d29ad4a6d4e9320fde0e0f79d61d1466d3cf255a2a4315e1235a35840ca1389e"
+    },
+    {
+      "bytes": 889,
+      "path": "docs/ja/verify/safe-referral-gate/index.md",
+      "sha256": "693fa16ed82799ed779e801e5305c73fda774583dfa9f5ff82d9c6038a778345"
+    },
+    {
+      "bytes": 887,
+      "path": "docs/ja/verify/srg-architecture/index.md",
+      "sha256": "cdd2b56793733c77bf427e21447a7dd274794ad10c690780b3fc10ae970b9554"
+    },
+    {
+      "bytes": 1107,
+      "path": "docs/ja/verify/two-rail/index.md",
+      "sha256": "85876262db8e4deb10d75e566309c2a75979ec411aa7c202434db61878eb116b"
+    },
+    {
+      "bytes": 894,
+      "path": "docs/ja/verify/verified-response-layer/index.md",
+      "sha256": "07232f84177495f882558d809b91ab5656d5e3addb788688806dcb607f0dcd00"
+    },
+    {
+      "bytes": 8092,
+      "path": "evidence/README.md",
+      "sha256": "26606883d808ea770c0159bd9ae68758540fe93acea08d9dd10f869f8f70ff27"
+    },
+    {
+      "bytes": 772,
+      "path": "evidence/references/ASSET-001.md",
+      "sha256": "ecfc14421efd426f4f55d2b26b3318c07fcd3bb3db1ac37d88a6e881efbf2d47"
+    },
+    {
+      "bytes": 808,
+      "path": "evidence/references/ASSET-006.md",
+      "sha256": "ed62797e3d893e683c83ceec8467b54bb8b6675b82a2ed004843e1350a0f76d0"
+    },
+    {
+      "bytes": 794,
+      "path": "evidence/references/ASSET-010.md",
+      "sha256": "f632d3fd81f2b762b74c2e67efdf109cac484568949455c50978e796460dbf2c"
+    },
+    {
+      "bytes": 816,
+      "path": "evidence/references/ASSET-011.md",
+      "sha256": "5bb985b68ea94c75b1b84513d721b973eb0e67bb0f95b7998c91268c1d84296f"
+    },
+    {
+      "bytes": 806,
+      "path": "evidence/references/ASSET-012.md",
+      "sha256": "e0f8bc06712c50f1b93489e2350902190e145c4ec365acab10136784de95859d"
+    },
+    {
+      "bytes": 802,
+      "path": "evidence/references/ASSET-014.md",
+      "sha256": "a9c5250cf59e107510c9d7e8c4ec15987589019bd6652c577376483e9cc68d14"
+    },
+    {
+      "bytes": 769,
+      "path": "evidence/references/ASSET-016.md",
+      "sha256": "8fd3c96e0479f79088a3deac4cde19a2bdead631ef99c63a77bded9fee09c172"
+    },
+    {
+      "bytes": 792,
+      "path": "evidence/references/ASSET-017.md",
+      "sha256": "1502a820f296894461e9167b0b2caad3ec5f0eb2c6623dcd224cbd38d50c679d"
+    },
+    {
+      "bytes": 786,
+      "path": "evidence/references/ASSET-018.md",
+      "sha256": "7e58d5b8f3ebe24f2ac9b7d23ec5b293d3b4617ecb4202931c132b7ce3711941"
+    },
+    {
+      "bytes": 782,
+      "path": "evidence/references/ASSET-019.md",
+      "sha256": "d170562458404b123744add55e7f1f982d1eae3cc139571829db9fb58c918979"
+    },
+    {
+      "bytes": 778,
+      "path": "evidence/references/ASSET-020.md",
+      "sha256": "2349ecc005a9a9d493f0dc166e3528f0c74700529a33d1fba146922e2b5a86d9"
+    },
+    {
+      "bytes": 778,
+      "path": "evidence/references/ASSET-021.md",
+      "sha256": "47897c7c1406cf062df21d9b60902ec09b7464a2555dc92d4b460edc81ab936b"
+    },
+    {
+      "bytes": 793,
+      "path": "evidence/references/ASSET-023.md",
+      "sha256": "03e257bebeff601e1a1e2aca685b98780bc7ad07c23084488d69f0c0152d666d"
+    },
+    {
+      "bytes": 788,
+      "path": "evidence/references/ASSET-024.md",
+      "sha256": "3ef2552becb83f8397cd694bb4882f62f5e385c55873577110960bf36c1d88f4"
+    },
+    {
+      "bytes": 784,
+      "path": "evidence/references/ASSET-025.md",
+      "sha256": "f46e27634839ccdbf00647117dec98d658b21330017864097b75d65ada030161"
+    },
+    {
+      "bytes": 779,
+      "path": "evidence/references/ASSET-026.md",
+      "sha256": "1cff7c4b8bdf099861fd851fd0db70bd63ddeabb2e2ac377b6404689b0d581bc"
+    },
+    {
+      "bytes": 780,
+      "path": "evidence/references/ASSET-027.md",
+      "sha256": "7e2708717a97e2822d5c8504ba9fac0258eb5e2155138856409b27253a1d706b"
+    },
+    {
+      "bytes": 802,
+      "path": "evidence/references/ASSET-029.md",
+      "sha256": "e5c0ad9f3e6337314bd0488fef6d31ce266285b8c40f8665119d070a25b8090e"
+    },
+    {
+      "bytes": 808,
+      "path": "evidence/references/ASSET-031.md",
+      "sha256": "994991e26e6c301e93f9782c5dd2c332d578e06f09daf671106efa6ccd54cca3"
+    },
+    {
+      "bytes": 801,
+      "path": "evidence/references/ASSET-032.md",
+      "sha256": "45081651602fe87638e01bfd722cd404e6b504d646b364e195e2d70b5d855969"
+    },
+    {
+      "bytes": 802,
+      "path": "evidence/references/ASSET-033.md",
+      "sha256": "6fa8d4782c0db784ddd64d9cf43c4f24f728cb3f064f5b50097174307d639c8e"
+    },
+    {
+      "bytes": 801,
+      "path": "evidence/references/ASSET-034.md",
+      "sha256": "924def875e9b38526e0dc1727320833f9588e473cee23528c6bbd8a921834117"
+    },
+    {
+      "bytes": 815,
+      "path": "evidence/references/ASSET-035.md",
+      "sha256": "bdb28484ab25337032383d8510e8eec37ae9a1877a590e22254c771e95f0168d"
+    },
+    {
+      "bytes": 815,
+      "path": "evidence/references/ASSET-036.md",
+      "sha256": "f1e441dc2e050ab55a942a5f2726ec273ae75ba5b903af168fc5e007233b8547"
+    },
+    {
+      "bytes": 815,
+      "path": "evidence/references/ASSET-037.md",
+      "sha256": "67055e88c909e3ace990c1393c479f2fce309f1cb671d7222c5a10352a0da52f"
+    },
+    {
+      "bytes": 810,
+      "path": "evidence/references/ASSET-038.md",
+      "sha256": "61de63494c4300b68f3cde5f6a5e9352debcedec66382826f966064402d40170"
+    },
+    {
+      "bytes": 782,
+      "path": "evidence/references/ASSET-047.md",
+      "sha256": "69efbda4423104e671767a02d457400b9632c0225a57fb884b5c6837030a4a85"
+    },
+    {
+      "bytes": 815,
+      "path": "evidence/references/ASSET-051.md",
+      "sha256": "6ff748d4269a61ec22aea6ff3b50768327348ac21d84c1fe3593a7e070144184"
+    },
+    {
+      "bytes": 803,
+      "path": "evidence/references/ASSET-052.md",
+      "sha256": "6c947cd1e5f6c7c2330566f5d1633ae854bc94048d6766be0912c97f4b1959d3"
+    },
+    {
+      "bytes": 803,
+      "path": "evidence/references/ASSET-053.md",
+      "sha256": "29b4054ef57e6726667af137e828f963dfc25fec3bb92baeb2387e7474c84d02"
+    },
+    {
+      "bytes": 787,
+      "path": "evidence/references/ASSET-054.md",
+      "sha256": "859761d1f365c3380efba98e22c6771306ad07bc1aa17bf0b8dfc71f27014122"
+    },
+    {
+      "bytes": 808,
+      "path": "evidence/references/ASSET-057.md",
+      "sha256": "c0aed17fe23ffe466c06df27462a1ea906846bc7959328ad2b060d43adc979ec"
+    },
+    {
+      "bytes": 801,
+      "path": "evidence/references/ASSET-058.md",
+      "sha256": "c4f801a569d47ccf3bcd52392b1c92e0451a47f2fc0ef47a20e1711ae44f1bc1"
+    },
+    {
+      "bytes": 808,
+      "path": "evidence/references/ASSET-059.md",
+      "sha256": "957287cdd688836af622a7bb198308ce092f8c1ce28d21821199f88c1998ba2a"
+    },
+    {
+      "bytes": 801,
+      "path": "evidence/references/ASSET-060.md",
+      "sha256": "d988d4e75353b8606e32fa0d4c87e3ed620ebaeb96f2777dd9231e93f0b072ea"
+    },
+    {
+      "bytes": 773,
+      "path": "evidence/references/ASSET-062.md",
+      "sha256": "dc76f4736b4379a76dfc180b1bf6f56d1276ea9349d9f34083c02c86b66cded4"
+    },
+    {
+      "bytes": 18310,
+      "path": "llms-core.txt",
+      "sha256": "15239d6ae13e13875d7e5e84983e5fe654afeb795a601b4d4ed26cff63925ecb"
+    },
+    {
+      "bytes": 218428,
+      "path": "llms-full-en.txt",
+      "sha256": "31456a9c0144542f0e9e97fe36072f95897fae4278ed892f64f62a159f8d615c"
+    },
+    {
+      "bytes": 188096,
+      "path": "llms-full-ja.txt",
+      "sha256": "039f0a4928f70504035907f48f283bdfd290b954c43d766b0432c28d8ed418b9"
+    },
+    {
+      "bytes": 436359,
+      "path": "llms-full.txt",
+      "sha256": "70fecd6ca04574f59f18799213a5ea0c0753f09cf9a83fbd644ff4c555176a47"
+    },
+    {
+      "bytes": 687,
+      "path": "llms.txt",
+      "sha256": "17d12f0c295ffe0869f315fb8188591ebbfd0fed640dfc7020d244e0be199115"
+    },
+    {
+      "bytes": 9172,
+      "path": "README.md",
+      "sha256": "a55ece7291c0b8e22a94fb179d9fdcd20068dfc0008c3e59201a6aef5f179ed9"
+    },
+    {
+      "bytes": 9100,
+      "path": "README_JA.md",
+      "sha256": "12f80de15e7ffa774057dbd3fb3512841062de9cb2b4ac39b29c890176a5c188"
+    },
+    {
+      "bytes": 1655,
+      "path": "reference-implementations/verified-web-starter-kit/docs/implementation-checklist.md",
+      "sha256": "f3f5a7e69c5e0396ee7d9fef10b0290fb958795defd6d54c385c6a88b672f98d"
+    },
+    {
+      "bytes": 1533,
+      "path": "reference-implementations/verified-web-starter-kit/docs/llmo-and-verified-web.md",
+      "sha256": "627311ae3c81b816c9eb324ca4caf78527e00a4134ec21950ff0960532ee7b2f"
+    },
+    {
+      "bytes": 1540,
+      "path": "reference-implementations/verified-web-starter-kit/docs/verified-web-overview.md",
+      "sha256": "bec95fe87959586fbf663e17c80d3e068f7616f34215c88bcf1d9c0d6122bf10"
+    },
+    {
+      "bytes": 1100,
+      "path": "reference-implementations/verified-web-starter-kit/examples/company-reference-page.md",
+      "sha256": "04ae6df58ea530153ca7c5dbc94690aaa3700516c62ab1998ca20ad0e0064fdb"
+    },
+    {
+      "bytes": 544,
+      "path": "reference-implementations/verified-web-starter-kit/examples/minimal-llms.txt",
+      "sha256": "d16a3079248a380dab4a7f39626b5b99de33f3419f03b676f55679f6b70daabf"
+    },
+    {
+      "bytes": 1151,
+      "path": "reference-implementations/verified-web-starter-kit/examples/verified-answer-card.example.json",
+      "sha256": "1e7ba953e7d6804a2588c06dc74e93e45ff1cd99c172f41983e75182bae23572"
+    },
+    {
+      "bytes": 1059,
+      "path": "reference-implementations/verified-web-starter-kit/LICENSE",
+      "sha256": "9794c80ceb55f597efcd2aa8f3d365f5bb3d638ba32ebc40527c15ed1ac7a2d6"
+    },
+    {
+      "bytes": 3028,
+      "path": "reference-implementations/verified-web-starter-kit/README.md",
+      "sha256": "ae7d49b08b13ac0ca0d28e8f70a664af557046c9479c516893dd6ff707c1ca7a"
+    },
+    {
+      "bytes": 846,
+      "path": "reference-implementations/verified-web-starter-kit/templates/claim-boundary.md",
+      "sha256": "60882dacf9d759d7e0dc2d3fa9aab863ce4b678873ef192419956260e4d717d7"
+    },
+    {
+      "bytes": 1105,
+      "path": "reference-implementations/verified-web-starter-kit/templates/llms.txt.md",
+      "sha256": "57ba19feddefa84fd36e1039ef23aefeeca333a62bbd7b1b8600f3a7074b6002"
+    },
+    {
+      "bytes": 1159,
+      "path": "reference-implementations/verified-web-starter-kit/templates/official-answer-surface.md",
+      "sha256": "55d22247c205f1296fe3a8627f412ebbd3d423e760328885fc83b0ff70073b6c"
+    },
+    {
+      "bytes": 927,
+      "path": "reference-implementations/verified-web-starter-kit/templates/signal-report-lite.md",
+      "sha256": "a6c64027cc99aec6e6a40ba47a0725d7304c8f79564abbeb0e6815ffa1b57ede"
+    },
+    {
+      "bytes": 667,
+      "path": "reference-implementations/verified-web-starter-kit/templates/verified-answer-card.json",
+      "sha256": "00e1f2bc5d5528623343e07320a21b4f02f9df9ebb74a51bf39688372420de49"
+    },
+    {
+      "bytes": 1095,
+      "path": "registry/coverage.json",
+      "sha256": "bf0aa8b267a829e3c794eac3235fb5fd1d348a69f362eaa22d44a582184563bc"
+    },
+    {
+      "bytes": 22325,
+      "path": "registry/github-sources.json",
+      "sha256": "07ec208634a8b93247a1fa33082fd3af266d7b48b1cd4402dca7fee9aeb40603"
+    },
+    {
+      "bytes": 58322,
+      "path": "registry/source-index.md",
+      "sha256": "e2a34e4c3282d4b8d259e8e2be7b691c7e2c49a2f26c2ae430f07514d95fd261"
+    },
+    {
+      "bytes": 438821,
+      "path": "registry/source-manifest.json",
+      "sha256": "d84b72a8228a11f61d1d5ef26bbeaa707c2a68c5f6b8712c2dddd406266a7b19"
+    },
+    {
+      "bytes": 2071,
+      "path": "research/logos-public-ledger-recount.json",
+      "sha256": "7b54e07c1e3860fb4e84bd12a882ca8322bd287e4506a4bc747f2e7483f95941"
+    },
+    {
+      "bytes": 5573,
+      "path": "research/observations.json",
+      "sha256": "d3cf91e35333f634290d50476fea3892ffb36d2ca889d1446720fcb28e8057d8"
+    },
+    {
+      "bytes": 2326,
+      "path": "RIGHTS.md",
+      "sha256": "cd0a02b52735e76af002407588b18b5d8395e8d1dbe625f7f09785d06ac95ca9"
+    },
+    {
+      "bytes": 4378,
+      "path": "tools/verify_snapshot.py",
+      "sha256": "bc16813e22e7cb98b311c0ad12d3b39f005a823bb6aedea809d357ac0015beb7"
+    },
+    {
+      "bytes": 2653,
+      "path": "verification/README.md",
+      "sha256": "4ca7a6d714ab0d5407d5fb0cb7b7289d49c53188d83d2abf71c3b1d8f3f296fc"
+    }
+  ],
+  "format": "c3-public-knowledge-snapshot-0.1-r3",
+  "scope": "dated reference notes and editorial material; exact MIT kit only"
+}

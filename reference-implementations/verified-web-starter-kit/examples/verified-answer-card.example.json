@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1",
+  "organization": {
+    "name": "Northstar Widget Works",
+    "url": "https://example.com"
+  },
+  "answer": {
+    "id": "northstar-what-we-do",
+    "question": "What does Northstar Widget Works do?",
+    "short_answer": "Northstar Widget Works is a fictional company used to demonstrate public reference pages for planning software examples.",
+    "canonical_url": "https://example.com/answers/what-we-do",
+    "last_reviewed": "2026-06-20",
+    "status": "example"
+  },
+  "sources": [
+    {
+      "title": "About Northstar Widget Works",
+      "url": "https://example.com/about",
+      "source_type": "fictional_public_example"
+    }
+  ],
+  "claim_boundary": {
+    "allowed_meaning": [
+      "This is a fictional example.",
+      "The card demonstrates a possible structure for public answer metadata."
+    ],
+    "not_claimed": [
+      "Real company operations",
+      "AI discovery guarantee",
+      "ranking guarantee",
+      "certification",
+      "audit",
+      "legal guarantee",
+      "control over external AI outputs"
+    ]
+  },
+  "hold": {
+    "is_on_hold": false,
+    "reason": "",
+    "next_action": ""
+  }
+}

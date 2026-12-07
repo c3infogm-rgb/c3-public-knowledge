@@ -1,0 +1,16 @@
+# Northstar Widget Works
+
+> Fictional company used only for public-safe examples.
+
+## Official Answers
+
+- [What does Northstar Widget Works do?](https://example.com/answers/what-we-do): Fictional company description for demonstration.
+
+## Reference Pages
+
+- [About](https://example.com/about): Fictional company overview.
+- [Support](https://example.com/support): Fictional support information.
+
+## Boundary
+
+These links are examples only and do not guarantee discovery, ranking, citation, certification, audit status, or external AI behavior.

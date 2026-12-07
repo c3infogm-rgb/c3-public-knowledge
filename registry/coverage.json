@@ -1,0 +1,34 @@
+{
+  "editorial_guides": 2,
+  "evidence_references": 36,
+  "github_public_references": 4,
+  "locale_counts": {
+    "en": 167,
+    "ja": 180
+  },
+  "mit_files": 13,
+  "reference_reasons": {
+    "CONTACT_REDISCLOSURE_UNCONFIRMED": 2,
+    "EVIDENCE_PROVENANCE_REDISCLOSURE_UNCONFIRMED": 6,
+    "EVIDENCE_REDISTRIBUTION_UNCONFIRMED": 30,
+    "LEGAL_INSTRUMENT_REFERENCE": 2,
+    "SITE_BODY_RIGHTS_UNCONFIRMED": 343
+  },
+  "rights": "Website redistribution unconfirmed; source references only. Existing MIT license for its original kit only.",
+  "source_records": 383,
+  "source_records_excluded_after_scope_check": 0,
+  "source_scope_fresh_receipts": {
+    "page_raw_changed": 345,
+    "records": 383,
+    "robots_sha256": "d0208b5e1d15532d8d61d0f0d7705c2335bccc6a51a9c544c3ff150e88327e1f",
+    "sitemap_sha256": "aecc89dec8743aac2812c2ab5f88ee8ebf66ad98ff45af37bf211ec869cd28a6",
+    "sitemap_urls": 354,
+    "statuses": {
+      "PUBLIC_HTTP": 383
+    }
+  },
+  "source_visible_text_changes": 0,
+  "website_body_copies": 0,
+  "website_original_evidence_copies": 0,
+  "website_page_references": 347
+}

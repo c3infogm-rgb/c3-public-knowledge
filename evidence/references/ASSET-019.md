@@ -1,0 +1,12 @@
+# Source reference ASSET-019
+
+REFERENCE_ONLY — 原典参照。原文・原票は収録しない / No source-body or original artifact reproduction.
+
+- Canonical source: https://www.c3-anchor.jp/kit/C3-WEB-ITS-API-0.1/signature.json
+- Original capture (UTC): 2026-12-06T19:52:18.756810+00:00
+- Original HTTP response SHA-256: de655483dd34ad77169eaba6b73a6414d343978ba4f4797af5d19ebbfea92510
+- Original response bytes: 729
+- Public scope checked (UTC): 2026-12-07T10:07:49.251615+00:00; HTTP 200
+- Original HTTP bytes unchanged at scope check: true
+
+Rights status: REDISTRIBUTION_UNCONFIRMED (EVIDENCE_REDISTRIBUTION_UNCONFIRMED). A link is not a grant of copyright, patent, trademark, execution or certification rights. Read the live canonical source for current status and terms.

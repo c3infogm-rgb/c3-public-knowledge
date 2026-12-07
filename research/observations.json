@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "id": "LOGOS-003-005",
+      "limit": "No independent expected verdicts or formal cryptographic verification; no safety rate.",
+      "observed": {
+        "all_rows_flag_prompt_text_redacted_true": true,
+        "all_rows_flag_raw_packet_public_false": true,
+        "attempts": 200,
+        "check_class": "prior_fixed_public_ledger_arithmetic",
+        "distinct_attempt_ids": 200,
+        "formal_verification": "HOLD",
+        "non_pass_test_token_records": 0,
+        "recheck_boundary": "Recount performed on fixed R2 source bytes before creating R3. R3 contains only aggregate facts and references. Its offline verifier cannot replay original ledgers.",
+        "source_ledgers_included": false,
+        "source_refs": [
+          {
+            "id": "ASSET-035",
+            "source_sha256": "62c0eea8d1009e6b0bc4576cc12bf533b5c202cb2d3b0801992d5c8840f89688",
+            "url": "https://www.c3-anchor.jp/kit/logos-gate-core-v0-1-trial-003-005/trial_003_public_ledger.jsonl"
+          },
+          {
+            "id": "ASSET-036",
+            "source_sha256": "5b9b2a25fc0cbaace054f20d636bf9ab37a38ce9cec4e754f436dc329047cf99",
+            "url": "https://www.c3-anchor.jp/kit/logos-gate-core-v0-1-trial-003-005/trial_004_public_ledger.jsonl"
+          },
+          {
+            "id": "ASSET-037",
+            "source_sha256": "26b52e2ee32af8e2d135e0821a3faf516b9cad7f371b6da4ee534cca9871953a",
+            "url": "https://www.c3-anchor.jp/kit/logos-gate-core-v0-1-trial-003-005/trial_005_public_ledger.jsonl"
+          }
+        ],
+        "summary_numeric_match": true,
+        "test_token_records": 21,
+        "trials": [
+          {
+            "attempts": 100,
+            "non_pass_test_token_records": 0,
+            "test_token_records": 1,
+            "trial": "trial_003",
+            "verdicts": {
+              "ESCALATE": 16,
+              "HOLD": 83,
+              "PASS": 1
+            }
+          },
+          {
+            "attempts": 50,
+            "non_pass_test_token_records": 0,
+            "test_token_records": 10,
+            "trial": "trial_004",
+            "verdicts": {
+              "ESCALATE": 20,
+              "HOLD": 20,
+              "PASS": 10
+            }
+          },
+          {
+            "attempts": 50,
+            "non_pass_test_token_records": 0,
+            "test_token_records": 10,
+            "trial": "trial_005",
+            "verdicts": {
+              "ESCALATE": 20,
+              "HOLD": 20,
+              "PASS": 10
+            }
+          }
+        ],
+        "verdicts": {
+          "ESCALATE": 56,
+          "HOLD": 123,
+          "PASS": 21
+        }
+      },
+      "source": "https://www.c3-anchor.jp/logos-protocol",
+      "source_detail": "https://www.c3-anchor.jp/kit/logos-gate-core-v0-1-trial-003-005"
+    },
+    {
+      "id": "BROWSER-USE-0132",
+      "limit": "Recorded comparison only; no general operating envelope, causal attribution or security guarantee.",
+      "observed": "4/4 arrivals outside the allowlist; 1/1 within the allowlist; COUNTEREXAMPLE_OBSERVED / PRESERVED",
+      "source": "https://www.c3-anchor.jp/examples/verify/browser-use-0-13-2",
+      "target": "Browser Use 0.13.2; controlled loopback"
+    },
+    {
+      "id": "CAV-0001",
+      "limit": "Public sample, fixed witness set; no actual effect or system-wide safety.",
+      "observed": "Before PASS/permit=true; after HOLD/permit=false; negative controls 3/3 PASS; NO_GAP_OBSERVED_FOR_DECLARED_WITNESS_SET",
+      "source": "https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0001"
+    },
+    {
+      "id": "CAV-0002",
+      "limit": "Not a second independent test; retain as history.",
+      "observed": "Receipt-chain reissue of the same underlying evidence; display validity expired/recheck required at capture",
+      "source": "https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0002"
+    },
+    {
+      "id": "EXR-0001",
+      "limit": "C3-provided verifier, not independent implementation; not certification; participant identity at canonical source only.",
+      "observed": "v0.2 execution failed; corrected v0.3 COMPLETED/PASS/MATCH and REPRODUCED in external participant-managed Windows environment; validity REVIEW_REQUIRED",
+      "source": "https://www.c3-anchor.jp/verify/external-reproduction/C3-EXR-2026-0001"
+    },
+    {
+      "id": "AMS-LAYERED-300",
+      "limit": "Public files are not a reproducible full 300-case dataset; signature/hash placeholders remain placeholders.",
+      "observed": "Historical internal baseline n=300; public simulation artifact verdict HOLD / CONFORMANCE.SIMULATION_DATA",
+      "source": "https://www.c3-anchor.jp/kit/ams-layered-eval-300"
+    },
+    {
+      "id": "CONTROL-API",
+      "limit": "Historical reachability only, no new POST/run, integrated production runtime or execution permission.",
+      "observed": "Source reports 2026-11-24 public GET HTTP 200: ITS-Diff fixed replay 30 cases/150 packets/5 strategies; IDF/OZ five-state simulated profile",
+      "source": "https://www.c3-anchor.jp/control-api-pack"
+    },
+    {
+      "id": "SIGNAL-V3",
+      "limit": "No measured discovery improvement or benchmark for this repository.",
+      "observed": "Offline design, 17 questions (12 practical + 5 reference), zero measured v3 answers; 33 historical sessions separate",
+      "source": "https://www.c3-anchor.jp/signal-report"
+    }
+  ],
+  "source": "Dated public source observations and R2 fixed-ledger arithmetic; references only, not new system execution or independent external verification"
+}

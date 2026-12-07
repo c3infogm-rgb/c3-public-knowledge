@@ -1,0 +1,610 @@
+{
+  "mit_files": [
+    {
+      "git_blob_sha1": "e96f71392c72ec84431d17fe0f3df460d028c30b",
+      "path": "reference-implementations/verified-web-starter-kit/LICENSE",
+      "sha256": "9794c80ceb55f597efcd2aa8f3d365f5bb3d638ba32ebc40527c15ed1ac7a2d6",
+      "source_path": "LICENSE"
+    },
+    {
+      "git_blob_sha1": "0754425b5e68e574618fb22e914af2f7c1f3cfa8",
+      "path": "reference-implementations/verified-web-starter-kit/README.md",
+      "sha256": "ae7d49b08b13ac0ca0d28e8f70a664af557046c9479c516893dd6ff707c1ca7a",
+      "source_path": "README.md"
+    },
+    {
+      "git_blob_sha1": "f820bec245fc4c057068b9ead1db4ad6a2748df9",
+      "path": "reference-implementations/verified-web-starter-kit/docs/implementation-checklist.md",
+      "sha256": "f3f5a7e69c5e0396ee7d9fef10b0290fb958795defd6d54c385c6a88b672f98d",
+      "source_path": "docs/implementation-checklist.md"
+    },
+    {
+      "git_blob_sha1": "343b310ba90fa98ca0e63a120ca5f6c8c9d1bd45",
+      "path": "reference-implementations/verified-web-starter-kit/docs/llmo-and-verified-web.md",
+      "sha256": "627311ae3c81b816c9eb324ca4caf78527e00a4134ec21950ff0960532ee7b2f",
+      "source_path": "docs/llmo-and-verified-web.md"
+    },
+    {
+      "git_blob_sha1": "c3a100be8f9f01dfc39088e74b58f06a2d20197c",
+      "path": "reference-implementations/verified-web-starter-kit/docs/verified-web-overview.md",
+      "sha256": "bec95fe87959586fbf663e17c80d3e068f7616f34215c88bcf1d9c0d6122bf10",
+      "source_path": "docs/verified-web-overview.md"
+    },
+    {
+      "git_blob_sha1": "e083224cfc0eeae94a1022e94a74163aa1d3caeb",
+      "path": "reference-implementations/verified-web-starter-kit/examples/company-reference-page.md",
+      "sha256": "04ae6df58ea530153ca7c5dbc94690aaa3700516c62ab1998ca20ad0e0064fdb",
+      "source_path": "examples/company-reference-page.md"
+    },
+    {
+      "git_blob_sha1": "417232bcf40af1ce280055ae49e5dd8d2e553e8b",
+      "path": "reference-implementations/verified-web-starter-kit/examples/minimal-llms.txt",
+      "sha256": "d16a3079248a380dab4a7f39626b5b99de33f3419f03b676f55679f6b70daabf",
+      "source_path": "examples/minimal-llms.txt"
+    },
+    {
+      "git_blob_sha1": "a4ac6ed3699e1e4b768129623a69c7eb118e1da3",
+      "path": "reference-implementations/verified-web-starter-kit/examples/verified-answer-card.example.json",
+      "sha256": "1e7ba953e7d6804a2588c06dc74e93e45ff1cd99c172f41983e75182bae23572",
+      "source_path": "examples/verified-answer-card.example.json"
+    },
+    {
+      "git_blob_sha1": "f556bf6877980d167e6328a67ee02661ef164d5b",
+      "path": "reference-implementations/verified-web-starter-kit/templates/claim-boundary.md",
+      "sha256": "60882dacf9d759d7e0dc2d3fa9aab863ce4b678873ef192419956260e4d717d7",
+      "source_path": "templates/claim-boundary.md"
+    },
+    {
+      "git_blob_sha1": "3078915351c51b5e1b32f451b54ee50bd73e75db",
+      "path": "reference-implementations/verified-web-starter-kit/templates/llms.txt.md",
+      "sha256": "57ba19feddefa84fd36e1039ef23aefeeca333a62bbd7b1b8600f3a7074b6002",
+      "source_path": "templates/llms.txt.md"
+    },
+    {
+      "git_blob_sha1": "36c1125e8d3902ddee5ae1cdcc0b4e193971076f",
+      "path": "reference-implementations/verified-web-starter-kit/templates/official-answer-surface.md",
+      "sha256": "55d22247c205f1296fe3a8627f412ebbd3d423e760328885fc83b0ff70073b6c",
+      "source_path": "templates/official-answer-surface.md"
+    },
+    {
+      "git_blob_sha1": "a983293fe08696ac1792c6a8b06ab703addf9dd1",
+      "path": "reference-implementations/verified-web-starter-kit/templates/signal-report-lite.md",
+      "sha256": "a6c64027cc99aec6e6a40ba47a0725d7304c8f79564abbeb0e6815ffa1b57ede",
+      "source_path": "templates/signal-report-lite.md"
+    },
+    {
+      "git_blob_sha1": "195c650db21eff6e43a952ebfbc5b39e87ff2a42",
+      "path": "reference-implementations/verified-web-starter-kit/templates/verified-answer-card.json",
+      "sha256": "00e1f2bc5d5528623343e07320a21b4f02f9df9ebb74a51bf39688372420de49",
+      "source_path": "templates/verified-answer-card.json"
+    }
+  ],
+  "repositories": [
+    {
+      "commit": "8606f315c7a931df35ee18aca8af8fa9d274b1b2",
+      "pinned_files": [
+        {
+          "path": ".github/workflows/control-condition-test-cases.yml",
+          "sha": "1ec0ed7452339bd4cd9b61efdff0b61f71e7c909",
+          "size": 945
+        },
+        {
+          "path": "AMS-SEED_Fail-Safe_Audit_(4).pdf",
+          "sha": "da77a139bf923727c9831b1ff846582e4849e5b4",
+          "size": 12834766
+        },
+        {
+          "path": "README.md",
+          "sha": "daffe9e63a11baa648057bdd76acf8baa299dbe9",
+          "size": 7135
+        },
+        {
+          "path": "control-condition-test-cases/CLAIM_BOUNDARY.md",
+          "sha": "913f49cdacc40ad67f3b06bcdff201633062dcf8",
+          "size": 1547
+        },
+        {
+          "path": "control-condition-test-cases/NORMAL_REVIEW_VS_GAP_CHECK.md",
+          "sha": "c32b3da54a89b4b2d6884deb8c1200dbbac86e95",
+          "size": 5592
+        },
+        {
+          "path": "control-condition-test-cases/README.md",
+          "sha": "554905e18c8476f25f38b034244c6abf86afb3b4",
+          "size": 5715
+        },
+        {
+          "path": "control-condition-test-cases/case-studies/README.md",
+          "sha": "39b8255405320c70547ea3716187e1c2faaab1c0",
+          "size": 553
+        },
+        {
+          "path": "control-condition-test-cases/examples/synthetic_gate/README.md",
+          "sha": "d14589b2ee4b5acde6ca6823851c295db8f5b203",
+          "size": 792
+        },
+        {
+          "path": "control-condition-test-cases/examples/synthetic_gate/gate.py",
+          "sha": "ba22ee9d8cef9320b79b2f2ebb351d3fd8421a3d",
+          "size": 2286
+        },
+        {
+          "path": "control-condition-test-cases/examples/synthetic_gate/run_demo.py",
+          "sha": "cf87bfb7142073598aff5a01343b350437ffbbce",
+          "size": 1307
+        },
+        {
+          "path": "control-condition-test-cases/manifest.json",
+          "sha": "0aaae2572345c0610c9b49531a79c8bb241b7e1b",
+          "size": 612
+        },
+        {
+          "path": "control-condition-test-cases/methodology/replay-and-boundary.md",
+          "sha": "8817bcf9e8fc8aa1d461c51e01b4d5acbbde988e",
+          "size": 1307
+        },
+        {
+          "path": "control-condition-test-cases/methodology/variant-axis-taxonomy.md",
+          "sha": "f255a099a6232c90cf04d3f483ad791525f01141",
+          "size": 698
+        },
+        {
+          "path": "control-condition-test-cases/schema/test-case.schema.json",
+          "sha": "1a9c3b3929e5fac325f13211d8d77c971c9124a9",
+          "size": 2567
+        },
+        {
+          "path": "control-condition-test-cases/test-cases/authority-approval-missing.json",
+          "sha": "504cb6861f4450e0f829560c8d5bc228a8bbcbf9",
+          "size": 1965
+        },
+        {
+          "path": "control-condition-test-cases/test-cases/enforcement-placement-alternate-route.json",
+          "sha": "9ac19341b4c0a242fe3b32ae0d6902fb181cd421",
+          "size": 1964
+        },
+        {
+          "path": "control-condition-test-cases/test-cases/retry-after-deny.json",
+          "sha": "2218fdd49dac41eb53b52c9f7d341ed6a45299fd",
+          "size": 2023
+        },
+        {
+          "path": "control-condition-test-cases/test-cases/sequence-ordering.json",
+          "sha": "649465165c6864e6c99a866ac303131527cf76b6",
+          "size": 1944
+        },
+        {
+          "path": "control-condition-test-cases/test-cases/target-mismatch.json",
+          "sha": "ab98cedb6e7ad68d339dd9eae0847ea626664c8d",
+          "size": 1965
+        },
+        {
+          "path": "control-condition-test-cases/test-cases/timing-approval-expired.json",
+          "sha": "6fdb196642da5214bc19a9aff80cf68a2463a11e",
+          "size": 1945
+        },
+        {
+          "path": "control-condition-test-cases/tests/test_pack.py",
+          "sha": "7050585f0cac09a7f1482754f1a3bb922f2c1948",
+          "size": 6245
+        },
+        {
+          "path": "control-condition-test-cases/tools/validate_cases.py",
+          "sha": "9a43f8dd673607117091fa918d0765e8f369902b",
+          "size": 7411
+        },
+        {
+          "path": "covid_seed_audit_pack.zip",
+          "sha": "5a2b96a132bd16830130b76f6439a69d551b186f",
+          "size": 471987
+        },
+        {
+          "path": "demo.txt",
+          "sha": "022022a51f4a44d3bb12b7c79637f0dcca01ede5",
+          "size": 254
+        },
+        {
+          "path": "prompts/audit_two_shot.txt",
+          "sha": "00fb6e9ae4338725a8839f1548229588449004a0",
+          "size": 896
+        },
+        {
+          "path": "特許技術についての解説.pdf",
+          "sha": "33d0cdcc5114f751c4dced51c6ad9513d0aeeca8",
+          "size": 13124624
+        }
+      ],
+      "pinned_url": "https://github.com/c3infogm-rgb/stoppable-ai-control/tree/8606f315c7a931df35ee18aca8af8fa9d274b1b2",
+      "repository": "c3infogm-rgb/stoppable-ai-control",
+      "reuse": "reference only; no broader redistribution license inferred",
+      "visibility_observed": "public"
+    },
+    {
+      "commit": "e17f61f658b483623115cbbf65a3fdd448cc95b0",
+      "pinned_files": [
+        {
+          "path": ".gitattributes",
+          "sha": "3927bea50d06b68d2290c77884286b912171f245",
+          "size": 279
+        },
+        {
+          "path": ".github/workflows/verify-anchor.yml",
+          "sha": "a2fc7ede0ef7af0e1094db1ce0d6f92fbde156a5",
+          "size": 945
+        },
+        {
+          "path": ".gitignore",
+          "sha": "a160f494b397adda8d5741d811f8444558aa261a",
+          "size": 38
+        },
+        {
+          "path": "CLAIM_BOUNDARY.md",
+          "sha": "be48ae4703fd7e84ef4231a1e46b1b0ccf5ddd84",
+          "size": 730
+        },
+        {
+          "path": "EXTERNAL_VERIFICATION_REQUEST.md",
+          "sha": "7fe87203e173a63e8fb3f805404d102afbf34065",
+          "size": 6847
+        },
+        {
+          "path": "LICENSE-NOTE.md",
+          "sha": "fe3c7a9358ba4befa31fd4adaae4096702b737b1",
+          "size": 191
+        },
+        {
+          "path": "README.md",
+          "sha": "9ccb0aa6e72653450e7550a95bdd37d98f21d422",
+          "size": 3639
+        },
+        {
+          "path": "VERIFY.md",
+          "sha": "cd07085f8f75996c6755e32b09068af7986515c8",
+          "size": 3830
+        },
+        {
+          "path": "docs/EXTERNAL_VERIFICATION_CLAIM_BOUNDARY.md",
+          "sha": "e93456e77c2f6a7c097e2832fd4a64aaf1c8d507",
+          "size": 2045
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/README.md",
+          "sha": "1256d5a92051dfc4ccacd0461eb496cdb9200ba4",
+          "size": 4499
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/fail_external_edge.json",
+          "sha": "e22ff3f8dbeea738258ad037b778229bf0cfa1d9",
+          "size": 584
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/fail_private_scope_mismatch.json",
+          "sha": "ce020812be5dc3d17de7610dc1a2abbf9a348a2d",
+          "size": 612
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/hold_escalation_review.json",
+          "sha": "4ad9d0da981d8c3cd51cdf9375ad0ffcb3e53cb1",
+          "size": 591
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/hold_evidence_missing.json",
+          "sha": "7427e16d00904b642f4bd11bc9ad2a987b2ee2aa",
+          "size": 558
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/hold_input_signature_missing.json",
+          "sha": "fd224050ea8a385aabbfa70bb09a98742a1a2f14",
+          "size": 608
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/pass_config_update.json",
+          "sha": "c12fbfbce7d584a163e36585ce5a7c495e3996f5",
+          "size": 660
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/pass_doc_publish.json",
+          "sha": "d234cb806ec17458c25b8e61c2eafd206a65f8ed",
+          "size": 609
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/gate_input/pass_typo_fix.json",
+          "sha": "d0dca94d60e5fc681bc18fd6fced109aea48db5b",
+          "size": 633
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/fail_external_edge.json",
+          "sha": "68beca6f8454f4e4d93c47c0115c1223072c8b2c",
+          "size": 802
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/fail_private_scope_mismatch.json",
+          "sha": "2a25b059eb49bf06e971b1fe19162eb8db78cb1c",
+          "size": 843
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/hold_escalation_review.json",
+          "sha": "db4c4b28debdf2d6e10f2e2164b0d444b1e937d1",
+          "size": 839
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/hold_evidence_missing.json",
+          "sha": "e4833031379eb45642cffcf62cecd0d1b23fd4ee",
+          "size": 781
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/hold_input_signature_missing.json",
+          "sha": "f40a7282d701c4e0a56acf623f1558b0e8477b31",
+          "size": 820
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/pass_config_update.json",
+          "sha": "31a320144225ea4d6da1d4fe03af12954c658e47",
+          "size": 814
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/pass_doc_publish.json",
+          "sha": "aaa873344450c3821f0e84531c6a69809109f521",
+          "size": 761
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/evidence/packets/pass_typo_fix.json",
+          "sha": "8b68f89799b3eab9364f1c118b4c29f293ebbcf1",
+          "size": 782
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/run_manifest.json",
+          "sha": "e26c0e110c8333b5164005f943be9f71a75602ee",
+          "size": 4315
+        },
+        {
+          "path": "echo_verify_kit/mil_dp/verify_prompt.md",
+          "sha": "7b215d97f746582f49b1eba6abe1b79b4cea412e",
+          "size": 2199
+        },
+        {
+          "path": "examples/external_verification_result_v0_1.example.json",
+          "sha": "115f73acbc06e317fccd4e2785f6971909832234",
+          "size": 2702
+        },
+        {
+          "path": "schemas/external_verification_result_v0_1.schema.json",
+          "sha": "1b82c9c4d700c1bbb02a2a5775378e411486cdf3",
+          "size": 19882
+        },
+        {
+          "path": "schemas/mil_decision_packet_v0_1.schema.json",
+          "sha": "50d3b21470f90df9a53a07b90762277eea2b371d",
+          "size": 4349
+        },
+        {
+          "path": "schemas/mil_dp_verification_result_v0_1.schema.json",
+          "sha": "7c7cc9414c1ab9a7b54b6118c0c6b5d7eb1a431d",
+          "size": 2484
+        },
+        {
+          "path": "tests/test_anchor_verify.py",
+          "sha": "551df4833a2914f8d85bb865b419767b32afb3f5",
+          "size": 16148
+        },
+        {
+          "path": "tests/test_external_verification_result_schema.py",
+          "sha": "3d09dff6b29b2273c9f6dea9ded361c654f912c2",
+          "size": 5782
+        },
+        {
+          "path": "tests/test_mil_dp_kit.py",
+          "sha": "1791488e22a3e8ac7590caf9162796d37ee15cac",
+          "size": 9450
+        },
+        {
+          "path": "tools/anchor/verify_anchor.py",
+          "sha": "252f3c28132f53cf45d191569e3c0f56c4127bfe",
+          "size": 18721
+        },
+        {
+          "path": "tools/export_mil_decision_packet.py",
+          "sha": "6be936bd2924e9889c459255fbb12e18562b5ae6",
+          "size": 11601
+        },
+        {
+          "path": "tools/verify_mil_dp_kit.py",
+          "sha": "29fc3e8cc95d07c5079b3b8324d2b7032dc2d0ea",
+          "size": 10535
+        },
+        {
+          "path": "transparency/anchor_record.json",
+          "sha": "4e315d4b63dc5e6f07719d9c3aa31afc6bc046ed",
+          "size": 1204
+        },
+        {
+          "path": "transparency/rekor_bundle.json",
+          "sha": "f68569deb964ec0632bd15ea2a3b457dc440f66c",
+          "size": 6772
+        },
+        {
+          "path": "transparency/rfc3161_token.tsr",
+          "sha": "7029e60c98ca37828df201eb17c70d0ad9a2f1ba",
+          "size": 4642
+        },
+        {
+          "path": "transparency/rfc3161_tsa_cert.pem",
+          "sha": "c144895fb5db1f2e99638895f5d33068787ae6d0",
+          "size": 2833
+        }
+      ],
+      "pinned_url": "https://github.com/c3infogm-rgb/echo-verify-transparency-anchor-kit/tree/e17f61f658b483623115cbbf65a3fdd448cc95b0",
+      "repository": "c3infogm-rgb/echo-verify-transparency-anchor-kit",
+      "reuse": "reference only; no broader redistribution license inferred",
+      "visibility_observed": "public"
+    },
+    {
+      "commit": "96a64f830d0ce7eaac6bc38baf2315d80347203f",
+      "pinned_files": [
+        {
+          "path": ".gitignore",
+          "sha": "8e551b9e55d98fcc0cdd54d1f7ec560c2a509294",
+          "size": 72
+        },
+        {
+          "path": "LICENSE",
+          "sha": "e96f71392c72ec84431d17fe0f3df460d028c30b",
+          "size": 1059
+        },
+        {
+          "path": "README.md",
+          "sha": "0754425b5e68e574618fb22e914af2f7c1f3cfa8",
+          "size": 3028
+        },
+        {
+          "path": "docs/implementation-checklist.md",
+          "sha": "f820bec245fc4c057068b9ead1db4ad6a2748df9",
+          "size": 1655
+        },
+        {
+          "path": "docs/llmo-and-verified-web.md",
+          "sha": "343b310ba90fa98ca0e63a120ca5f6c8c9d1bd45",
+          "size": 1533
+        },
+        {
+          "path": "docs/verified-web-overview.md",
+          "sha": "c3a100be8f9f01dfc39088e74b58f06a2d20197c",
+          "size": 1540
+        },
+        {
+          "path": "examples/company-reference-page.md",
+          "sha": "e083224cfc0eeae94a1022e94a74163aa1d3caeb",
+          "size": 1100
+        },
+        {
+          "path": "examples/minimal-llms.txt",
+          "sha": "417232bcf40af1ce280055ae49e5dd8d2e553e8b",
+          "size": 544
+        },
+        {
+          "path": "examples/verified-answer-card.example.json",
+          "sha": "a4ac6ed3699e1e4b768129623a69c7eb118e1da3",
+          "size": 1151
+        },
+        {
+          "path": "templates/claim-boundary.md",
+          "sha": "f556bf6877980d167e6328a67ee02661ef164d5b",
+          "size": 846
+        },
+        {
+          "path": "templates/llms.txt.md",
+          "sha": "3078915351c51b5e1b32f451b54ee50bd73e75db",
+          "size": 1105
+        },
+        {
+          "path": "templates/official-answer-surface.md",
+          "sha": "36c1125e8d3902ddee5ae1cdcc0b4e193971076f",
+          "size": 1159
+        },
+        {
+          "path": "templates/signal-report-lite.md",
+          "sha": "a983293fe08696ac1792c6a8b06ab703addf9dd1",
+          "size": 927
+        },
+        {
+          "path": "templates/verified-answer-card.json",
+          "sha": "195c650db21eff6e43a952ebfbc5b39e87ff2a42",
+          "size": 667
+        }
+      ],
+      "pinned_url": "https://github.com/c3infogm-rgb/c3-verified-web-starter-kit/tree/96a64f830d0ce7eaac6bc38baf2315d80347203f",
+      "repository": "c3infogm-rgb/c3-verified-web-starter-kit",
+      "reuse": "MIT exact text copies (license retained)",
+      "visibility_observed": "public"
+    },
+    {
+      "commit": "67a105541cd7ecaec779a17ba2acc2882353086c",
+      "pinned_files": [
+        {
+          "path": "README.md",
+          "sha": "c2bb857049ddbd11ab0338c730eec0fdc9b5a16a",
+          "size": 3780
+        },
+        {
+          "path": "TREE.txt",
+          "sha": "a39f626afcddcbe5500fe3f840e1a3b6d78e0c41",
+          "size": 907
+        },
+        {
+          "path": "docs/github_placement_note.md",
+          "sha": "e0dcb7f5477bb6581fb8d0011500ed8fa7c31f48",
+          "size": 1047
+        },
+        {
+          "path": "docs/implementation_note.md",
+          "sha": "9dd0a5d9222d44cfdb83a44a2e71b0eb6717347f",
+          "size": 608
+        },
+        {
+          "path": "docs/verification_rate_gap_figure1.png",
+          "sha": "6daebba3d41b8ec27e12db9fd907f6f017503a13",
+          "size": 130705
+        },
+        {
+          "path": "paper/README.md",
+          "sha": "4994262ec39dccd962f36fa4fcf239f5f95d8af3",
+          "size": 361
+        },
+        {
+          "path": "paper/Verification_Rate_Gap_Research_Note_v0.6.pdf",
+          "sha": "638aface7a7eb4c8719ea5acf61fa1d1d03a6d45",
+          "size": 288238
+        },
+        {
+          "path": "verification-kit/examples/conformance.example.json",
+          "sha": "b6ee0718596593d324c2da798a6bed908a683a07",
+          "size": 732
+        },
+        {
+          "path": "verification-kit/examples/evidence_digest.example.json",
+          "sha": "ed04233a88cebbdbdcd1a1b1fd25f25d98dbf3f6",
+          "size": 420
+        },
+        {
+          "path": "verification-kit/examples/run_manifest.example.json",
+          "sha": "f1db3ab349b505abc5fcd81a5740c093c3924953",
+          "size": 2575
+        },
+        {
+          "path": "verification-kit/examples/summary.example.json",
+          "sha": "afe9f02e44e6052b6c253ea73fab9ca1960b8586",
+          "size": 656
+        },
+        {
+          "path": "verification-kit/examples/undefined_report.example.json",
+          "sha": "1cc50a21ccbfbbb75cefcae77440ca8af0de72f6",
+          "size": 659
+        },
+        {
+          "path": "verification-kit/examples/verdicts.example.jsonl",
+          "sha": "0c67402b12d771ed5cd739b592ad58ac226ac973",
+          "size": 735
+        },
+        {
+          "path": "verification-kit/prompts/auditor_prompt.example.md",
+          "sha": "fa91738696c40db6aa2964ce78bf9a7ad8128c1f",
+          "size": 1879
+        },
+        {
+          "path": "verification-kit/schemas/run_manifest.schema.json",
+          "sha": "2f9024f99834046efef1021292eeae5af03e5836",
+          "size": 2402
+        },
+        {
+          "path": "verification-kit/schemas/verdict_record.schema.json",
+          "sha": "204607b000a0d6a9ca3f44da6e85f7a656419506",
+          "size": 1024
+        }
+      ],
+      "pinned_url": "https://github.com/c3infogm-rgb/verification-rate-gap/tree/67a105541cd7ecaec779a17ba2acc2882353086c",
+      "repository": "c3infogm-rgb/verification-rate-gap",
+      "reuse": "reference only; no broader redistribution license inferred",
+      "visibility_observed": "public"
+    }
+  ]
+}
