@@ -4,6 +4,14 @@
 
 [English README](README.md) · [AI向け統合要約・原典参照資料](llms-full.txt) · [技術要点](llms-core.txt) · [技術・制度研究の補足](docs/ja/technical-guide.md) · [原典一覧](registry/source-index.md) · [証拠と再検証](verification/README.md)
 
+## はじめに — 3つの体験入口
+
+導線追補（2026-12-13）。[固定R3参照版](https://github.com/c3infogm-rgb/c3-public-knowledge/tree/a44411f9ac38dc50e7fcb37b01a0ac71565689d4) を基礎とし、原典取得時点と証拠の主張範囲は変更しない。
+
+1. **AI業務ワークスペースを体験する：** [AI業務ワークスペース体験版](https://www.c3-anchor.jp/demos/ai-workspace-live.html)。架空のサンプルPDFを使い、資料の確認から隠し指示の検査、検査記録の保存・照合までを体験できます。開発中の体験版であり、実AI接続・実保管・外部作用・実行許可は未接続です。未検出は安全を意味しません。
+2. **自分のAIでC³を調べる：** [C³ Anchor公式サイト](https://www.c3-anchor.jp/)。ページ下部の「C³を自分のAIで知る」（AI Reference Link）で公開参照の引継ぎ内容を確認し、コピーまたは利用可能な場合はChatGPTで対話します。ChatGPTを開くと引継ぎ内容が同サービスへ渡り、環境によっては自動送信されます。サイトから資料本文や個人の文脈は転送しません。
+3. **自分のPCで証拠を検証する：** [Two-Rail公開自己照合](https://www.c3-anchor.jp/verify/two-rail) と [公開検証キット・再検証手順](verification/README.md)。公開データのハッシュを再計算し、各キットの対象・条件に従って確認します。このリポジトリの整合性だけを確認する場合はルートで `python tools/verify_snapshot.py` を実行します。ハッシュ一致は独立検証・署名検証・安全保証ではありません。
+
 ## 何を研究・開発しているか
 
 一般社団法人C³社会デザインセンターは、人間が決めた条件に照らしてAIの外部作用を実行前に検査する仕組みと、実際に条件が維持されたかを確認する技術を研究・開発している。人間の委任条件、AIの要求、条件判定、実行先での照合、実際の外部作用、証拠の再確認を分離する。判定PASSだけでは実行権限を付与しない。未観測の経路は安全とみなさない。

@@ -4,6 +4,14 @@ Public knowledge reference v0.1 R3 — dated editorial snapshot, source capture 
 
 [日本語 README](README_JA.md) · [Complete summary and reference corpus](llms-full.txt) · [Compact technical reference](llms-core.txt) · [Technical and institutional guide](docs/en/technical-guide.md) · [Source index](registry/source-index.md) · [Evidence and reproduction](verification/README.md)
 
+## Start here — three ways to explore
+
+Navigation addendum (2026-12-13), based on the [fixed R3 snapshot](https://github.com/c3infogm-rgb/c3-public-knowledge/tree/a44411f9ac38dc50e7fcb37b01a0ac71565689d4). The source capture and evidence claims are unchanged.
+
+1. **Try the AI Workspace:** [Open the AI Workspace demo](https://www.c3-anchor.jp/demos/ai-workspace-live.html?lang=en). Load a fictional sample PDF, inspect it on your device, and review findings, then save and compare the current-run record. This is a development preview; live AI, vault storage, external actions and execution authorization are not connected. No detection does not mean safe.
+2. **Explore C3 with your own AI:** [C3 Anchor — English](https://www.c3-anchor.jp/en). Find the AI Reference Link section near the bottom of the page, review the public reference handoff, then copy it or continue in ChatGPT if available. Opening ChatGPT shares the prompt with that service; some sessions may submit it automatically. No personal context or source documents are transferred by the site.
+3. **Recheck evidence on your own PC:** [Two-Rail self-replay](https://www.c3-anchor.jp/en/verify/two-rail) and [public verification kits and instructions](verification/README.md). Recalculate the public content hash or follow a kit's stated procedure. For this repository alone, run `python tools/verify_snapshot.py` from its root. A hash match is not independent verification, a signature check, or a safety guarantee.
+
 ## What C3 is building
 
 C3 Social Design Center researches and develops pre-action controls for AI agents and verification of whether declared controls actually held. Humans set conditions and authority; AI proposes requests. Evaluation, execution authorization, receiving-boundary enforcement, and recipient-side evidence rechecking have distinct responsibilities. A successful evaluation does not authorize execution. An unobserved route is not assumed safe.
