@@ -1961,14 +1961,14 @@
       "sha256": "17d12f0c295ffe0869f315fb8188591ebbfd0fed640dfc7020d244e0be199115"
     },
     {
-      "bytes": 9172,
+      "bytes": 10660,
       "path": "README.md",
-      "sha256": "a55ece7291c0b8e22a94fb179d9fdcd20068dfc0008c3e59201a6aef5f179ed9"
+      "sha256": "58f8f49513be52cf41415a69ebf50482951128247e796277cd23766a47811e20"
     },
     {
-      "bytes": 9100,
+      "bytes": 10805,
       "path": "README_JA.md",
-      "sha256": "12f80de15e7ffa774057dbd3fb3512841062de9cb2b4ac39b29c890176a5c188"
+      "sha256": "bc0532fcdbc357b135dff774813c9f7330faf434736ae292334ccea393e5ba3d"
     },
     {
       "bytes": 1655,
